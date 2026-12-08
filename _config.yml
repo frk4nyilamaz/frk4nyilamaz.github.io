@@ -1,0 +1,4 @@
+exclude:
+  - _source
+  - Project Readme files
+  - README.md

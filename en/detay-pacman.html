@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PackmanGame — Graphics programming in C | Furkan Yılmaz</title>
+  <meta name="description" content="Three separate C implementations of a maze game using a terminal renderer, SDL2, and OpenGL.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-pacman.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-pacman.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-pacman.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-pacman.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="PackmanGame — Graphics programming in C | Furkan Yılmaz">
+  <meta property="og:description" content="Three separate C implementations of a maze game using a terminal renderer, SDL2, and OpenGL.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-pacman.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-pacman.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-pacman.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#diger-projeler"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Graphics programming</p>
+        <h1 id="detail-title">PackmanGame — Graphics programming in C</h1>
+        <p class="detail-intro">A C project that renders the same maze layouts in three separate applications: terminal, SDL2, and OpenGL. Each has its own entry point, input handling, and drawing loop.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>C</li><li>POSIX termios</li><li>SDL2</li><li>SDL2_ttf</li><li>OpenGL 2.1</li></ul>
+<a href="https://github.com/frk4nyilamaz/pacman-graphics-lab" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Three independent rendering approaches</a>
+  <a href="#detail-section-2">Game state and timing</a>
+  <a href="#detail-section-3">Build and verification scope</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Three independent rendering approaches</h2>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">Version</th><th scope="col">Input and rendering</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Terminal</th><td>POSIX terminal input, using ANSI sequences and characters for drawing.</td></tr>
+  <tr><th scope="row">SDL2</th><td>Colored shapes in an SDL window, with score and text through SDL2_ttf.</td></tr>
+  <tr><th scope="row">OpenGL</th><td>SDL2 for window and input handling, OpenGL 2.1 for geometry.</td></tr>
+</tbody>
+</table>
+<figure class="project-figure"><img src="../assets/sdl2-gameplay.jpg" width="482" height="266" loading="lazy" alt="SDL2 window showing a blue maze, yellow player, red ghost, and score at the bottom."><figcaption>SDL2 build running under Cygwin/X11. <a href="https://github.com/frk4nyilamaz/pacman-graphics-lab/blob/main/docs/screenshots/sdl2-gameplay.jpg">Screenshot source</a></figcaption></figure>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Game state and timing</h2>
+            <p>The maze is a 20 × 10 grid. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.</p>
+            <p>The terminal version schedules ghost movement after every five processed gameplay inputs. The graphical versions attempt the same step every five gameplay frames, so the window loop affects timing.</p>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Build and verification scope</h2>
+            <p>The README records separate Cygwin builds for all three versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

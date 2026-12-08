@@ -3,74 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AlmaLinux üzerinde kubeadm, containerd, Flannel ve HAProxy ile fiziksel sunucularda Kubernetes kümesi kurulumu.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>Kubernetes HA Cluster | Furkan Yılmaz</title>
+  <meta name="description" content="AlmaLinux üzerinde üç kontrol düzlemi, iki işçi düğümü ve ayrı bir HAProxy yük dengeleyici ile kurulan fiziksel küme.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-devops.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-devops.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-devops.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-devops.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Kubernetes altyapı kurulumu | Furkan Yılmaz">
-  <meta property="og:description" content="AlmaLinux üzerinde kubeadm, containerd, Flannel ve HAProxy ile fiziksel sunucularda Kubernetes kümesi kurulumu.">
-  <title>Kubernetes altyapı kurulumu | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
+  <meta property="og:description" content="AlmaLinux üzerinde üç kontrol düzlemi, iki işçi düğümü ve ayrı bir HAProxy yük dengeleyici ile kurulan fiziksel küme.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-devops.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-devops.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-devops.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#devops"><span aria-hidden="true">←</span> Deneyime dön</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Staj çalışması</p>
-        <h1 id="detail-title">Kubernetes altyapı kurulumu</h1>
-        <p class="detail-intro">Staj sırasında fiziksel sunucularda işletim sistemi ve ağ hazırlığından başlayarak çok düğümlü bir Kubernetes kümesi kurdum.</p>
+        <p class="eyebrow">Staj · Altyapı vaka analizi</p>
+        <h1 id="detail-title">Kubernetes HA Cluster</h1>
+        <p class="detail-intro">ALTAY Yazılım’daki uzun dönem stajımda, mentor eşliğinde fiziksel makineleri hazırlayarak çok düğümlü bir Kubernetes kümesinin uçtan uca kurulumunda görev aldım.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>AlmaLinux</li>
-            <li>Kubernetes</li>
-            <li>kubeadm</li>
-            <li>containerd</li>
-            <li>Flannel</li>
-            <li>HAProxy</li>
-          </ul>
+          <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Amaç ve fiziksel topoloji</a>
+  <a href="#detail-section-2">Linux ve ağ hazırlığı</a>
+  <a href="#detail-section-3">API uç noktası ve küme kurulumu</a>
+  <a href="#sinirlar">Kurulum sonucu ve erişilebilirlik sınırı</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Küme topolojisi</h2>
-            <p>Kurulumda üç kontrol düzlemi, iki işçi, bir yük dengeleyici ve bir yönetim düğümü bulunuyordu. Yönetim düğümünden gelen Kubernetes API istekleri, HAProxy üzerinden kontrol düzlemlerine dağıtılıyordu.</p>
+            <h2 id="detail-section-1">Amaç ve fiziksel topoloji</h2>
+            <p>Çalışma, Kubernetes kontrol düzlemini birden fazla fiziksel düğüme dağıtan bir altyapı kurulumuydu. Üç kontrol düzlemi düğümü küme yönetimini, iki işçi düğümü ise uygulama iş yüklerini üstlendi. Kubernetes API trafiği ayrı bir cihazdaki HAProxy üzerinden kontrol düzlemine dağıtıldı.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Bir HAProxy cihazı API trafiğini üç kontrol düzlemi düğümüne dağıtır. İki işçi düğümü uygulama iş yüklerini çalıştırır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Kontrol düzlemi ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">İşçi düğümü ×2</text></svg></div><figcaption>Beş Kubernetes düğümü ve bir ayrı yük dengeleyici. Toplam altı fiziksel cihaz.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Sunucu hazırlığı</h2>
-            <p>Fiziksel sunuculara AlmaLinux kuruldu. Statik ağ ve SSH ayarlarının ardından günlükler ve çalışma zamanı verileri için ayrı bölümler hazırlandı.</p>
+            <h2 id="detail-section-2">Linux ve ağ hazırlığı</h2>
+            <p>Mentor eşliğinde AlmaLinux kurulumuna, statik ağ ayarlarına ve SSH erişiminin hazırlanmasına katıldım. Düğümlerin birbirine erişebilmesi için ana makine eşlemeleri düzenlendi. Çalışma zamanı verileri için /var/lib, günlükler için /var/log ayrı bölümlere alındı.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Kümenin devreye alınması</h2>
-            <p>Containerd hazırlandıktan sonra kubeadm ile ilk kontrol düzlemi başlatıldı. Flannel pod ağını sağladı. Diğer kontrol düzlemleri ve işçi sunucuları kümeye katıldı.</p>
+            <h2 id="detail-section-3">API uç noktası ve küme kurulumu</h2>
+            <p>Containerd hazırlandıktan sonra ilk kontrol düzlemi kubeadm ile başlatıldı. Ortak Kubernetes API adresi HAProxy üzerinden tanımlandı. Yük dengeleyici TCP 6443 isteklerini kontrol düzlemi düğümlerine iletiyordu. Diğer kontrol düzlemleri ve işçiler bu uç nokta üzerinden kümeye katıldı. Flannel, düğümler arasındaki pod ağını sağladı.</p>
+          </section>
+          <section aria-labelledby="sinirlar">
+            <h2 id="sinirlar">Kurulum sonucu ve erişilebilirlik sınırı</h2>
+            <p>Kurulumda küme düğümleri ortak API adresine bağlandı ve küme kubectl ile yönetildi. Üç kontrol düzlemi düğümü API trafiğinin birden fazla hedefe yönlendirilmesini sağlar. Tek HAProxy cihazı ise ortak API adresi için tek hata noktası olarak kalır. Arıza devri süreleri ve uçtan uca erişilebilirlik için belgelenmiş ölçüm bulunmuyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

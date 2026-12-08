@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>netChat — LAN-based desktop messenger | Furkan Yılmaz</title>
+  <meta name="description" content="Public and private chat, recorded WAV messages, and local history with Tkinter clients and a central TCP server.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-netchat.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-netchat.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="netChat — LAN-based desktop messenger | Furkan Yılmaz">
+  <meta property="og:description" content="Public and private chat, recorded WAV messages, and local history with Tkinter clients and a central TCP server.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-netchat.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-netchat.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-netchat.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Desktop application · Network programming</p>
+        <h1 id="detail-title">netChat — LAN-based desktop messenger</h1>
+        <p class="detail-intro">A Python desktop messenger for multiple clients on a trusted local network. Public and private text, recorded audio clips, and limited file transfers go through a central TCP server.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>Python</li><li>TCP</li><li>Tkinter</li><li>PyAudio</li><li>JSON</li><li>WAV</li></ul>
+<a href="https://github.com/frk4nyilamaz/lan-chat-app-dekstop" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Central TCP server and clients</a>
+  <a href="#sesli-mesajlar">Routing messages and recorded audio</a>
+  <a href="#detail-section-2">Client-side storage</a>
+  <a href="#detail-section-3">Relaying a file already on the server</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Central TCP server and clients</h2>
+            <p>The server handles each TCP connection on its own thread. Nicknames map to active sockets. A PING/PONG loop tracks liveness, and presence events keep the online user list up to date.</p>
+            <p>A background receiver puts incoming messages on a queue. Tkinter’s main event loop drains it and updates the chat window. A thread per connection keeps each session’s control flow straightforward, with thread and memory costs that can grow as more clients connect.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Two Tkinter clients have bidirectional connections to a central TCP server." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4M212 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Tkinter A</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">TCP server</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Tkinter B</text></svg></div><figcaption>The server routes private messages by recipient nickname. Profiles and conversation history stay on the client.</figcaption></figure>
+          </section>
+          <section aria-labelledby="sesli-mesajlar">
+            <h2 id="sesli-mesajlar">Routing messages and recorded audio</h2>
+            <p>Public messages go to the shared chat. For a one-to-one message, the server looks up the recipient’s nickname and echoes a copy to the sender’s window. Private conversations reuse the same TCP connection.</p>
+            <p>The microphone control records a WAV clip. The application sends metadata followed by the audio bytes, and the recipient can play the clip from the conversation window. Local history also records playback state.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Client-side storage</h2>
+            <p>Each client keeps private history and audio in its working directory. The server’s temporary session map determines which connection receives a message.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Data</th><th scope="col">Location</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Profile</th><td>users.json</td></tr>
+  <tr><th scope="row">Private conversation</th><td>A JSON file per conversation in chat_logs/.</td></tr>
+  <tr><th scope="row">Audio clip</th><td>A WAV file in voice_messages/.</td></tr>
+  <tr><th scope="row">Active session</th><td>Nickname-to-socket mapping in server memory.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Relaying a file already on the server</h2>
+            <p>The sender selects a filename and a recipient. The server looks for a file of that name in its own working directory and relays it. The flow requires a server-side copy and imposes a 5 MiB limit.</p>
+            <p>The application can be demonstrated with two clients on one machine or a local network. Recording and playback require Tkinter, PyAudio, and suitable audio devices. Nickname-based sessions are intended for a trusted LAN.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradProject — Local LLM &amp; RAG | Furkan Yılmaz</title>
+  <meta name="description" content="A film-focused RAG application that retrieves English sources for Turkish questions and offers three local generation workflows.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-ai-rag.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-ai-rag.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-ai-rag.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-ai-rag.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="GradProject — Local LLM &amp; RAG | Furkan Yılmaz">
+  <meta property="og:description" content="A film-focused RAG application that retrieves English sources for Turkish questions and offers three local generation workflows.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-ai-rag.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-ai-rag.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-ai-rag.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Capstone project · Applied AI</p>
+        <h1 id="detail-title">GradProject — Local LLM &amp; RAG</h1>
+        <p class="detail-intro">An undergraduate capstone that retrieves passages from film sources, uses them to generate answers, and shows what was retrieved. FastAPI connects multilingual retrieval and local Ollama inference to a browser interface.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>Python</li><li>FastAPI</li><li>Ollama</li><li>Multilingual E5</li><li>NumPy</li><li>Sentence Transformers</li></ul>
+<a href="https://github.com/frk4nyilamaz/local-llm-rag" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">System architecture</a>
+  <a href="#kaynak-indeksi">Data preparation and NumPy retrieval</a>
+  <a href="#sorgu-yonlendirme">Pre-retrieval and query routing</a>
+  <a href="#detail-section-2">Three generation architectures</a>
+  <a href="#detail-section-3">Feedback and request tracing</a>
+  <a href="#calistirma">Local demo scope</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">System architecture</h2>
+            <p>The browser sends a film selection and a question to FastAPI. The API process runs E5 embeddings and NumPy retrieval. Language-model calls go over HTTP to a separate local Ollama process. The interface shows retrieved passages, chunk IDs, and similarity scores.</p>
+            <p>The bundled collection covers Interstellar. Source and index directories are scoped by film ID. Adding another film requires preparing and indexing its sources and reviewing the film selector and routing prompts.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="E5 and NumPy match a Turkish query to English passages. On the RAG route, those passages are supplied to Ollama." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Turkish query</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">E5 + NumPy</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Ollama</text></svg></div><figcaption>The source-grounded path. The router determines whether retrieved passages are included in the generation prompt.</figcaption></figure>
+          </section>
+          <section aria-labelledby="kaynak-indeksi">
+            <h2 id="kaynak-indeksi">Data preparation and NumPy retrieval</h2>
+            <p>The preparation tools produce film metadata, plot material, character descriptions, and transcripts. The indexer splits plain text at paragraph, sentence, or screenplay scene boundaries. Chunks target 300 tokens with 75 tokens of overlap.</p>
+            <p>Multilingual E5 embeds Turkish queries and English passages in the same space. NumPy ranks normalized vectors by dot product, equivalent to cosine similarity. An .npy matrix stores embeddings, while aligned JSONL files store passage text and metadata. A full matrix scan avoids a separate database service. As the index grows, each search scans more vectors.</p>
+          </section>
+          <section aria-labelledby="sorgu-yonlendirme">
+            <h2 id="sorgu-yonlendirme">Pre-retrieval and query routing</h2>
+            <p>A heuristic handles simple greetings and bypasses the model router. For other queries, the system summarizes the first three search results and their types. That summary is added to the router prompt only when the highest similarity score is below 0.7. The threshold governs prompt construction.</p>
+<table class="project-table" aria-labelledby="sorgu-yonlendirme">
+<thead><tr><th scope="col">Route</th><th scope="col">Role</th></tr></thead>
+<tbody>
+  <tr><th scope="row">rag</th><td>Adds up to seven chunks by default, within a 12,000-character context budget.</td></tr>
+  <tr><th scope="row">chitchat</th><td>Produces a short conversational response without source context.</td></tr>
+  <tr><th scope="row">out_of_scope</th><td>Steers the conversation back to films.</td></tr>
+  <tr><th scope="row">clarify</th><td>Asks for a more specific question. This is also the fallback if the router call fails.</td></tr>
+</tbody>
+</table>
+<p class="table-note">Non-RAG routes still run full retrieval for diagnostics. Passage traces identify the material that was retrieved.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Three generation architectures</h2>
+            <p>The user chooses how to generate the answer. The router decides whether that workflow receives retrieved context.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Mode</th><th scope="col">Workflow</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Direct Turkish</th><td>One generator call and one Turkish answer. This is the default.</td></tr>
+  <tr><th scope="row">Generate–Translate</th><td>The source-grounded path generates an English answer. An optional Turkish translation depends on the selected target language.</td></tr>
+  <tr><th scope="row">Dual Sequential</th><td>Two sequential generator calls receive the same Turkish prompt. The independent results appear side by side.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Feedback and request tracing</h2>
+            <p>Router and answer evaluations are linked to conversation and request IDs in JSON. On later RAG requests, ratings from the same conversation and comments on similar questions can guide the prompt. Adaptation happens at prompt level, with model weights unchanged.</p>
+            <p>Request traces can record routing, retrieved material, model output, and elapsed time through the end of generation. The analyzer groups historical requests by model and workflow, reporting sample count, mean, and range. The documentation provides no controlled benchmark results.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Stored evaluations can inform the generation prompt for later similar questions." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Feedback</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">Similar query</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Prompt adaptation</text></svg></div><figcaption>The feedback loop reuses ratings and comments on similar questions.</figcaption></figure>
+          </section>
+          <section aria-labelledby="calistirma">
+            <h2 id="calistirma">Local demo scope</h2>
+            <p>The local demo requires a Python environment, a running Ollama service, the relevant models, and an existing vector index. E5 is still required to embed incoming queries. The repository README documents setup and API endpoints.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

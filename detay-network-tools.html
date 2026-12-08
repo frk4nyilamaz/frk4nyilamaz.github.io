@@ -3,74 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tkinter ağ araçları ve tarayıcıda WebSocket üzerinden mesajlaşan iki bağımsız ders uygulaması.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>Network Tools &amp; Web-Based Chat | Furkan Yılmaz</title>
+  <meta name="description" content="Altı Tkinter ağ aracı ve ayrı bir asyncio WebSocket sohbet uygulaması.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-network-tools.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-network-tools.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-network-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-network-tools.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ağ araçları ve web sohbeti | Furkan Yılmaz">
-  <meta property="og:description" content="Tkinter ağ araçları ve tarayıcıda WebSocket üzerinden mesajlaşan iki bağımsız ders uygulaması.">
-  <title>Ağ araçları ve web sohbeti | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="Network Tools &amp; Web-Based Chat | Furkan Yılmaz">
+  <meta property="og:description" content="Altı Tkinter ağ aracı ve ayrı bir asyncio WebSocket sohbet uygulaması.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-network-tools.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-network-tools.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-network-tools.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#ag-koleksiyonu"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Ağ programlama</p>
-        <h1 id="detail-title">Ağ araçları ve web sohbeti</h1>
-        <p class="detail-intro">Ağ programlama dersi için hazırlanmış iki bağımsız uygulama. Birincisi ağ işlemlerini Tkinter pencerelerinde topluyor. İkincisi tarayıcılar arasında anlık mesaj iletiyor.</p>
+        <p class="eyebrow">Ders projesi · Ağ programlama</p>
+        <h1 id="detail-title">Network Tools &amp; Web-Based Chat</h1>
+        <p class="detail-intro">Aynı depoda yer alan iki bağımsız ders çalışması. Birincisi farklı ağ protokollerini Tkinter araçlarıyla inceliyor. İkincisi HTTP ve WebSocket görevlerini tarayıcı sohbetinde ayırıyor.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>Python</li>
-            <li>Tkinter</li>
-            <li>TCP/UDP</li>
-            <li>WebSocket</li>
-            <li>JavaScript</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/network-tools-and-web-chat">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>Python</li><li>Tkinter</li><li>TCP/UDP</li><li>ICMP</li><li>HTTP</li><li>asyncio</li><li>WebSocket</li></ul>
+<a href="https://github.com/frk4nyilamaz/network-tools-and-web-chat" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Part A · Masaüstü ağ araçları</a>
+  <a href="#detail-section-2">Part B · HTTP ve WebSocket</a>
+  <a href="#detail-section-3">Demo ve doğrulama kapsamı</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Masaüstü araçları</h2>
-            <p>Tkinter menüsünden TCP bağlantı kontrolü, alt ağ için ping, UDP yayın ve dosya aktarımı araçları açılıyor. Tek bir web sayfasından bağlantı çıkarma ve Wikipedia özeti getirme modülleri de bulunuyor.</p>
+            <h2 id="detail-section-1">Part A · Masaüstü ağ araçları</h2>
+            <p>Ana menü altı bağımsız Tkinter penceresi açıyor. Araçların işlevleri, kullanılan protokole ve beklenen çıktıya göre ayrılıyor.</p>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">Araç</th><th scope="col">İşlev</th></tr></thead>
+<tbody>
+  <tr><th scope="row">TCP port taraması</th><td>Bağlantı denemesinin sonucunu raporlar.</td></tr>
+  <tr><th scope="row">Bağlantı çıkarma</th><td>Bir web sayfasındaki bağlantıları dosyaya yazar.</td></tr>
+  <tr><th scope="row">TCP dosya aktarımı</th><td>İstemci tarafından seçilen dosyayı özel bir başlıkla göndermeyi dener.</td></tr>
+  <tr><th scope="row">Wikipedia API</th><td>Başlığı verilen maddenin girişini getirir.</td></tr>
+  <tr><th scope="row">Alt ağ ping</th><td>Seçilen adresler için ICMP tabanlı erişim kontrolü.</td></tr>
+  <tr><th scope="row">UDP broadcast</th><td>Sabit yayın adresine datagram gönderir ve yerel portu dinler.</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Tarayıcı sohbeti</h2>
-            <p>Bir HTTP sunucusu arayüzü sunuyor. Aynı bilgisayarda çalışan WebSocket sunucusu mesajı bağlı tarayıcılara iletiyor. Bağlantı listesi bellekte tutuluyor.</p>
+            <h2 id="detail-section-2">Part B · HTTP ve WebSocket</h2>
+            <p>Bir HTTP iş parçacığı tarayıcı arayüzünü sunuyor. Ayrı asyncio döngüsünde açılan WebSocket, sohbet mesajlarını bellekte takip edilen bağlantılara dağıtıyor. İleti, bağlı tarayıcıların yanında gönderene de dönüyor.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Bağlantı</th><th scope="col">Görev</th></tr></thead>
+<tbody>
+  <tr><th scope="row">HTTP · 8000</th><td>Arayüz dosyalarını sunar.</td></tr>
+  <tr><th scope="row">WebSocket · 8765</th><td>Loopback üzerinden sohbet mesajlarını taşır.</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Demo kapsamı</h2>
-            <p>Tarayıcı sohbeti aynı bilgisayardaki oturumlara göre ayarlanmış. Mesaj geçmişi sayfa oturumunda kalıyor. Masaüstündeki ağ araçları ayrı çalışıyor.</p>
+            <h2 id="detail-section-3">Demo ve doğrulama kapsamı</h2>
+            <p>WebSocket sunucusu ve istemci adresi aynı makinedeki tarayıcı sekmeleri için ayarlanmış. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

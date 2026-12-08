@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes HA Cluster | Furkan Yılmaz</title>
+  <meta name="description" content="A bare-metal AlmaLinux cluster with three control-plane nodes, two workers, and a dedicated HAProxy load balancer.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-devops.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-devops.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-devops.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-devops.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
+  <meta property="og:description" content="A bare-metal AlmaLinux cluster with three control-plane nodes, two workers, and a dedicated HAProxy load balancer.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-devops.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-devops.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-devops.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Internship · Infrastructure case study</p>
+        <h1 id="detail-title">Kubernetes HA Cluster</h1>
+        <p class="detail-intro">During my long-term internship at ALTAY Yazılım, I worked with a mentor to prepare physical machines and set up a multi-node Kubernetes cluster end to end.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Goal and physical topology</a>
+  <a href="#detail-section-2">Linux and network preparation</a>
+  <a href="#detail-section-3">API endpoint and cluster setup</a>
+  <a href="#sinirlar">Setup outcome and availability boundary</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Goal and physical topology</h2>
+            <p>The setup distributed the Kubernetes control plane across several physical nodes. Three control-plane nodes managed the cluster, and two worker nodes ran application workloads. A dedicated HAProxy appliance distributed Kubernetes API traffic to the control plane.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="One HAProxy appliance distributes API traffic to three control-plane nodes. Two worker nodes run application workloads." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Control plane ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">Worker nodes ×2</text></svg></div><figcaption>Five Kubernetes nodes plus one dedicated load balancer, for six physical machines.</figcaption></figure>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Linux and network preparation</h2>
+            <p>Working with a mentor, I helped install AlmaLinux, set static network configuration, and prepare SSH access. Host mappings gave the nodes consistent names for reaching one another. Runtime data under /var/lib and logs under /var/log were assigned separate partitions.</p>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">API endpoint and cluster setup</h2>
+            <p>Once containerd was configured, kubeadm bootstrapped the first control-plane node. HAProxy provided the shared Kubernetes API endpoint and forwarded TCP traffic on port 6443 to the control-plane nodes. The remaining control-plane and worker nodes joined through that endpoint. Flannel provided the cross-node pod network.</p>
+          </section>
+          <section aria-labelledby="sinirlar">
+            <h2 id="sinirlar">Setup outcome and availability boundary</h2>
+            <p>The nodes joined through the shared API endpoint, and the cluster was managed with kubectl. Three control-plane nodes give API traffic multiple destinations. The single HAProxy appliance remains a single point of failure for the shared endpoint. Failover timing and end-to-end availability figures were not recorded in the available documentation.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

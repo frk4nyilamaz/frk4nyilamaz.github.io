@@ -3,74 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tkinter istemcileri arasında metin ve kayıtlı ses ileten, sohbet geçmişini yerelde tutan TCP uygulaması.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>netChat — Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz</title>
+  <meta name="description" content="Tkinter ve merkezi TCP sunucusu ile genel ve özel sohbet, kayıtlı WAV iletileri ve yerel sohbet geçmişi.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-netchat.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-netchat.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz">
-  <meta property="og:description" content="Tkinter istemcileri arasında metin ve kayıtlı ses ileten, sohbet geçmişini yerelde tutan TCP uygulaması.">
-  <title>Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="netChat — Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz">
+  <meta property="og:description" content="Tkinter ve merkezi TCP sunucusu ile genel ve özel sohbet, kayıtlı WAV iletileri ve yerel sohbet geçmişi.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-netchat.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-netchat.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Ağ programlama</p>
-        <h1 id="detail-title">Yerel ağda masaüstü mesajlaşma</h1>
-        <p class="detail-intro">Aynı yerel ağdaki kullanıcıları merkezi bir TCP sunucusunda buluşturan masaüstü uygulaması. Ortak sohbet, bire bir mesaj, kısa ses kayıtları ve dosya iletimi tek arayüzde toplanıyor.</p>
+        <p class="eyebrow">Masaüstü uygulaması · Ağ programlama</p>
+        <h1 id="detail-title">netChat — Yerel ağda masaüstü mesajlaşma</h1>
+        <p class="detail-intro">Güvenilen bir yerel ağda birden fazla masaüstü istemcisini bağlayan Python uygulaması. Metin, kayıtlı ses klipleri ve sınırlı dosya iletimi, merkezi TCP sunucusundan geçiyor.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>Python</li>
-            <li>TCP soketleri</li>
-            <li>Tkinter</li>
-            <li>PyAudio</li>
-            <li>JSON</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/lan-chat-app-dekstop">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>Python</li><li>TCP</li><li>Tkinter</li><li>PyAudio</li><li>JSON</li><li>WAV</li></ul>
+<a href="https://github.com/frk4nyilamaz/lan-chat-app-dekstop" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Merkezi TCP sunucusu ve istemciler</a>
+  <a href="#sesli-mesajlar">Mesaj yönlendirme ve kayıtlı ses</a>
+  <a href="#detail-section-2">İstemcide saklama</a>
+  <a href="#detail-section-3">Sunucudaki dosyayı iletme</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">İstemci ve sunucu</h2>
-            <p>Sunucu her bağlantı için ayrı bir iş parçacığı açıyor ve aktif kullanıcıları izliyor. Tkinter istemcisi gelen iletileri bir kuyruğa alıyor. Ekran güncellemelerini arayüzün ana döngüsü işliyor.</p>
+            <h2 id="detail-section-1">Merkezi TCP sunucusu ve istemciler</h2>
+            <p>Sunucu, her TCP bağlantısını ayrı bir iş parçacığında ele alıyor. Takma adlar aktif soketlerle eşleştiriliyor. PING/PONG döngüsü bağlantıların canlılığını, kullanıcı listesi olayları ise çevrimiçi durumu izliyor.</p>
+            <p>İstemci, iletileri bir arka plan iş parçacığında alıp kuyruğa koyuyor. Tkinter’ın ana olay döngüsü bu kuyruğu işleyerek sohbet penceresini güncelliyor. Bağlantı başına iş parçacığı iş akışını açık tutuyor. Bağlantı sayısı arttıkça iş parçacığı ve bellek kullanımı da artabiliyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="İki Tkinter istemcisi merkezi TCP sunucusuna çift yönlü bağlantı kurar." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4M212 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Tkinter A</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">TCP sunucu</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Tkinter B</text></svg></div><figcaption>Sunucu, alıcı takma adına göre özel iletileri yönlendirir. Profil ve konuşma kayıtları istemcide tutulur.</figcaption></figure>
+          </section>
+          <section aria-labelledby="sesli-mesajlar">
+            <h2 id="sesli-mesajlar">Mesaj yönlendirme ve kayıtlı ses</h2>
+            <p>Genel mesajlar ortak sohbet alanına dağıtılıyor. Bire bir iletide sunucu, hedef takma adıyla alıcıyı buluyor ve gönderenin ekranına da bir kopya döndürüyor. Özel sohbet aynı TCP bağlantısını kullanıyor.</p>
+            <p>Mikrofon düğmesi WAV klibi kaydediyor. Klip metaveri ve ses baytları olarak iletiliyor, ardından alıcı pencere içinden oynatabiliyor. Yerel kayıt oynatma durumunu da saklıyor.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Sohbet ve yerel geçmiş</h2>
-            <p>Genel ve özel metin mesajları aynı merkezi sunucu üzerinden iletiliyor. Bire bir görüşmelerin geçmişi istemcide JSON, ses kayıtları ise WAV dosyaları olarak saklanıyor.</p>
+            <h2 id="detail-section-2">İstemcide saklama</h2>
+            <p>Her istemci özel konuşma geçmişini ve ses dosyalarını kendi çalışma dizininde tutuyor. Sunucudaki geçici oturum haritası mesajların hangi bağlantıya gideceğini belirliyor.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Veri</th><th scope="col">Konum</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Profil</th><td>users.json</td></tr>
+  <tr><th scope="row">Özel konuşma</th><td>chat_logs/ altında konuşma başına JSON dosyası.</td></tr>
+  <tr><th scope="row">Ses klibi</th><td>voice_messages/ altında WAV dosyası.</td></tr>
+  <tr><th scope="row">Aktif oturum</th><td>Sunucu belleğinde takma ad ve soket eşlemesi.</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Dosya iletiminin kapsamı</h2>
-            <p>Dosya aktarımı modunda sunucu, kendi çalışma dizininde bulunan bir dosyayı seçilen kullanıcıya iletiyor. Oturumlar takma ada dayanıyor ve uygulama güvenilen bir yerel ağ için tasarlandı.</p>
+            <h2 id="detail-section-3">Sunucudaki dosyayı iletme</h2>
+            <p>Gönderen dosya adını ve alıcıyı seçiyor. Sunucu kendi çalışma dizinindeki eş adlı dosyayı bulup alıcıya aktarıyor. Bu akışta dosyanın önceden sunucuda bulunması gerekiyor ve aktarım sınırı 5 MiB.</p>
+            <p>İki istemciyle yerel demo yapılabiliyor. Ses özelliği için Tkinter ve PyAudio ortamının yanı sıra uygun ses aygıtları gerekiyor. Takma ad temelli oturumlar güvenilen bir LAN kullanımına yönelik.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

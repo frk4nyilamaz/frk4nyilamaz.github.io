@@ -1,20 +1,16 @@
 const filters = document.getElementById('project-filters');
 const buttons = [...filters.querySelectorAll('button[data-filter]')];
 const projects = [...document.querySelectorAll('#project-list [data-area]')];
-const resultCount = document.getElementById('project-count');
 const projectsById = new Map(projects.map(project => [project.id, project]));
 const areas = new Set(buttons.map(button => button.dataset.filter));
 
 function showProjects(area) {
-  let visibleCount = 0;
   for (const project of projects) {
     project.hidden = area !== 'all' && project.dataset.area !== area;
-    if (!project.hidden) visibleCount += 1;
   }
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === area));
   }
-  resultCount.textContent = `${visibleCount} proje`;
 }
 
 function showFromUrl() {

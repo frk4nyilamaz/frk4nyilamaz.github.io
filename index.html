@@ -3,157 +3,156 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Furkan Yılmaz’ın yapay zekâ, görüntü işleme, ağ programlama ve yazılım projeleri.">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Furkan Yılmaz | Bilgisayar Mühendisi">
-  <meta property="og:description" content="Furkan Yılmaz’ın yapay zekâ, görüntü işleme, ağ programlama ve yazılım projeleri.">
   <title>Furkan Yılmaz | Bilgisayar Mühendisi</title>
+  <meta name="description" content="Furkan Yılmaz’ın sistem altyapısı, yerel yapay zekâ ve ağ programlama çalışmaları.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="Furkan Yılmaz | Bilgisayar Mühendisi">
+  <meta property="og:description" content="Furkan Yılmaz’ın sistem altyapısı, yerel yapay zekâ ve ağ programlama çalışmaları.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
-  <script defer src="assets/projects.js"></script>
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="#summary" class="wordmark" aria-current="page">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
-      <nav class="site-nav" aria-label="Ana menü">
-        <a href="#projeler">Projeler</a>
-        <a href="#devops">Deneyim</a>
-      </nav>
-    </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell">
+  <main class="shell" id="icerik" tabindex="-1">
     <section class="hero" id="summary" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Bilgisayar Mühendisi</p>
-        <h1 id="hero-title">Furkan<br class="hero-break"> Yılmaz</h1>
-        <p class="hero-description">Yerel yapay zekâ uygulamaları, kamera sistemleri ve ağ yazılımları geliştiriyorum.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projeler">Projeleri incele <span aria-hidden="true">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/frk4nyilamaz">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <article class="feature" aria-labelledby="feature-title">
-        <p class="eyebrow feature-label">Bitirme projesi</p>
-        <h2 id="feature-title">Film odaklı<br> RAG chatbot</h2>
-        <ol class="pipeline" role="list" aria-label="Kaynaklı yanıt akışı">
-          <li><span>Türkçe soru</span><span class="pipeline-tech">Girdi</span></li>
-          <li><span>Kaynak arama</span><span class="pipeline-tech">E5 + NumPy</span></li>
-          <li><span>Yanıt üretimi</span><span class="pipeline-tech">Ollama</span></li>
-        </ol>
-        <a class="feature-link" href="detay-ai-rag.html">RAG projesini aç <span aria-hidden="true">→</span></a>
-      </article>
+      <div class="profile-top"><p class="eyebrow">Bilgisayar Mühendisi</p><nav class="language-selector" aria-label="Dil seçimi">
+  <a href="index.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/index.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav></div>
+      <h1 id="hero-title">Furkan Yılmaz</h1>
+      <p class="hero-description">Fiziksel altyapıdan uygulama katmanına uzanan sistemler geliştiriyorum. Çalışmalarım Linux ve Kubernetes altyapısını, yerelde çalışan yapay zekâ uygulamalarını ve ağ tabanlı yazılımları kapsıyor.</p>
+      <div class="hero-actions"><a href="https://www.linkedin.com/in/furkancs" class="button button-primary">LinkedIn</a>
+<a href="https://github.com/frk4nyilamaz" class="button button-secondary">GitHub</a></div>
     </section>
-    <section class="projects-section" id="projeler" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Projeler</h2>
-        <p class="result-count" id="project-count" role="status" aria-atomic="true">10 proje</p>
-      </div>
-      <div class="project-filters" id="project-filters" role="group" aria-label="Projeleri alana göre filtrele" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
-        <button type="button" data-filter="ai" aria-pressed="false">Yapay zekâ</button>
-        <button type="button" data-filter="vision" aria-pressed="false">Görüntü işleme</button>
-        <button type="button" data-filter="network" aria-pressed="false">Ağ programlama</button>
-        <button type="button" data-filter="other" aria-pressed="false">Diğer yazılımlar</button>
-      </div>
-      <ul class="project-grid" id="project-list" role="list">
-        <li class="project-card" id="ai-rag" data-area="ai">
-          <span class="card-category">Yapay zekâ</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-ai-rag.html">Film odaklı RAG chatbot</a></h3>
-          <p>Türkçe soruları İngilizce film kaynaklarında arayan ve üç yerel model akışını karşılaştıran chatbot.</p>
-          <span class="card-tech">Python · FastAPI · Ollama</span>
-        </li>
-        <li class="project-card" id="hardware" data-area="vision">
-          <span class="card-category">Görüntü işleme</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-donanim.html">Gerçek zamanlı nesne tespiti</a></h3>
-          <p>Kamera akışında YOLOv8 çıkarımı, CPU/CUDA geçişi ve Türkçe nesne etiketleri.</p>
-          <span class="card-tech">Python · YOLOv8 · OpenCV</span>
-        </li>
-        <li class="project-card" id="network" data-area="network">
-          <span class="card-category">Ağ programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-netchat.html">Yerel ağda masaüstü mesajlaşma</a></h3>
-          <p>Tkinter istemcileri arasında metin ve kayıtlı ses ileten, sohbet geçmişini yerelde tutan TCP uygulaması.</p>
-          <span class="card-tech">Python · TCP soketleri · Tkinter</span>
-        </li>
-        <li class="project-card" id="car-gallery" data-area="other">
-          <span class="card-category">Web uygulaması</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-car-gallery.html">Oto galeri yönetimi</a></h3>
-          <p>Araç envanteri ile alıcı ve satıcı kayıtlarını ilişkisel veritabanında yöneten ASP.NET MVC uygulaması.</p>
-          <span class="card-tech">C# · ASP.NET MVC 5 · Entity Framework</span>
-        </li>
-        <li class="project-card" id="network-tools" data-area="network">
-          <span class="card-category">Ağ programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-network-tools.html">Ağ araçları ve web sohbeti</a></h3>
-          <p>Tkinter ağ araçları ve tarayıcıda WebSocket üzerinden mesajlaşan iki bağımsız ders uygulaması.</p>
-          <span class="card-tech">Python · Tkinter · TCP/UDP</span>
-        </li>
-        <li class="project-card" id="simple-chat" data-area="network">
-          <span class="card-category">Ağ programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-simple-chat.html">Çok kullanıcılı terminal sohbeti</a></h3>
-          <p>Python standart kütüphanesiyle eşzamanlı TCP istemcileri, özel mesajlar ve spam sınırlaması.</p>
-          <span class="card-tech">Python · TCP soketleri · threading</span>
-        </li>
-        <li class="project-card" id="network-toolkit" data-area="network">
-          <span class="card-category">Ağ programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-network-toolkit.html">Ağ tanılama araç seti</a></h3>
-          <p>Ağ arayüzü inceleme, TCP echo, IPv4 dönüşümü ve SNTP ölçümü için menülü komut satırı aracı.</p>
-          <span class="card-tech">Python · socket · psutil</span>
-        </li>
-        <li class="project-card" id="pacman" data-area="other">
-          <span class="card-category">Grafik programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-pacman.html">Pac-Man grafik denemeleri</a></h3>
-          <p>Aynı labirent oyununu konsol, SDL2 ve OpenGL ile ayrı ayrı uygulayan C projesi.</p>
-          <span class="card-tech">C · POSIX · SDL2</span>
-        </li>
-        <li class="project-card" id="file-tools" data-area="other">
-          <span class="card-category">Sistem programlama</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-file-tools.html">POSIX dosya araçları</a></h3>
-          <p>C ve POSIX çağrılarıyla dosya oluşturma, kopyalama, taşıma ve içerik düzenleme.</p>
-          <span class="card-tech">C · POSIX · GCC</span>
-        </li>
-        <li class="project-card" id="web-automation" data-area="other">
-          <span class="card-category">Web otomasyonu</span>
-          <span class="card-arrow" aria-hidden="true">→</span>
-          <h3><a href="detay-web-automation.html">Selenium ile web otomasyonu</a></h3>
-          <p>Instagram yorumlarını tarayıcı otomasyonu ile toplamayı deneyen iki Python betiği.</p>
-          <span class="card-tech">Python · Selenium · Chrome</span>
-        </li>
+    <section class="home-section experience-section" id="devops" aria-labelledby="experience-title">
+      <h2 id="experience-title">Profesyonel deneyim</h2>
+      <article class="experience-item"><div>
+        <p class="card-category">Uzun dönem mühendislik stajı</p>
+        <h3>ALTAY Yazılım</h3>
+        <p>Linux sistem hazırlığı, ağ yapılandırması ve BT altyapısı çalışmalarına katıldım. Mentor eşliğinde fiziksel cihazlar üzerinde bir Kubernetes kümesinin uçtan uca kurulumunda görev aldım. Staj kapsamında bilgisayarlı görü ve kamera sistemleri üzerine de teknik çalışmalar yürüttüm.</p>
+      </div><a href="detay-devops.html" class="button button-secondary">Vaka analizini incele</a></article>
+    </section>
+    <section class="home-section projects-section" id="projeler" aria-labelledby="featured-title">
+      <h2 id="featured-title">Öne çıkan çalışmalar</h2>
+      <ul class="showcase-grid" id="project-list" role="list">
+<li class="showcase-card" id="kubernetes">
+  <div class="diagram-panel diagram-cluster"><svg class="engineering-svg" role="img" aria-label="Bir HAProxy cihazı API trafiğini üç kontrol düzlemi düğümüne dağıtır. İki işçi düğümü uygulama iş yüklerini çalıştırır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Kontrol düzlemi ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">İşçi düğümü ×2</text></svg></div>
+  <div class="showcase-copy">
+    <p class="card-category">Staj · Altyapı vaka analizi</p>
+    <h3>Kubernetes HA Cluster</h3>
+    <p class="showcase-summary">AlmaLinux üzerinde üç kontrol düzlemi, iki işçi düğümü ve ayrı bir HAProxy yük dengeleyici ile kurulan fiziksel küme.</p>
+    <p class="card-tech">AlmaLinux · Kubernetes · HAProxy</p>
+    <div class="project-links"><a href="detay-devops.html" class="button button-primary" aria-label="Vaka analizini incele: Kubernetes HA Cluster">Vaka analizini incele</a></div>
+  </div>
+</li>
+<li class="showcase-card" id="ai-rag">
+  <div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Türkçe soru, E5 ve NumPy ile İngilizce pasajlara eşleştirilir. Kaynaklı yanıtta pasajlar Ollama istemine eklenir." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Türkçe soru</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">E5 + NumPy</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Ollama</text></svg></div>
+  <div class="showcase-copy">
+    <p class="card-category">Bitirme projesi · Yapay zekâ</p>
+    <h3 id="feature-title">GradProject — Local LLM &amp; RAG</h3>
+    <p class="showcase-summary">Türkçe film sorularını İngilizce kaynaklarla eşleştiren, üç yerel yanıt üretim akışı sunan RAG uygulaması.</p>
+    <p class="card-tech">FastAPI · Ollama · NumPy</p>
+    <div class="project-links"><a href="detay-ai-rag.html" class="button button-primary" aria-label="Proje detayını incele: GradProject — Local LLM &amp; RAG">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/local-llm-rag" aria-label="GitHub: GradProject — Local LLM &amp; RAG">GitHub</a></div>
+  </div>
+</li>
+<li class="showcase-card" id="hardware">
+  <div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="OpenCV kameradan kare alır, YOLOv8 nesneleri tespit eder ve uygulama sonuçları kareye çizer." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Kamera</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">YOLOv8</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Etiketli kare</text></svg></div>
+  <div class="showcase-copy">
+    <p class="card-category">Deneysel proje · Bilgisayarlı görü</p>
+    <h3>objDetection — Gerçek zamanlı nesne tespiti</h3>
+    <p class="showcase-summary">Linux kamera yakalama, YOLOv8 CPU/CUDA çıkarımı ve Türkçe etiketleri birleştiren uygulama ve bağımsız USB kamera tanılama aracı.</p>
+    <p class="card-tech">OpenCV · YOLOv8 · PyTorch</p>
+    <div class="project-links"><a href="detay-donanim.html" class="button button-primary" aria-label="Proje detayını incele: objDetection — Gerçek zamanlı nesne tespiti">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/realtime-object-detection" aria-label="GitHub: objDetection — Gerçek zamanlı nesne tespiti">GitHub</a></div>
+  </div>
+</li>
+<li class="showcase-card" id="network">
+  <div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="İki Tkinter istemcisi merkezi TCP sunucusuna çift yönlü bağlantı kurar." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4M212 30h18m-5-4 5 4-5 4m-8-8-5 4 5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Tkinter A</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">TCP sunucu</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Tkinter B</text></svg></div>
+  <div class="showcase-copy">
+    <p class="card-category">Masaüstü uygulaması · Ağ programlama</p>
+    <h3>netChat — Yerel ağda masaüstü mesajlaşma</h3>
+    <p class="showcase-summary">Tkinter ve merkezi TCP sunucusu ile genel ve özel sohbet, kayıtlı WAV iletileri ve yerel sohbet geçmişi.</p>
+    <p class="card-tech">Python · TCP · Tkinter</p>
+    <div class="project-links"><a href="detay-netchat.html" class="button button-primary" aria-label="Proje detayını incele: netChat — Yerel ağda masaüstü mesajlaşma">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/lan-chat-app-dekstop" aria-label="GitHub: netChat — Yerel ağda masaüstü mesajlaşma">GitHub</a></div>
+  </div>
+</li>
       </ul>
     </section>
-    <section class="experience-section" id="devops" aria-labelledby="experience-title">
-      <h2 id="experience-title">Deneyim</h2>
-      <article class="experience-item">
-        <div>
-          <p class="card-category">Staj çalışması</p>
-          <h3>Kubernetes altyapı kurulumu</h3>
-          <p>Fiziksel sunucularda AlmaLinux kurulumu, kubeadm ile çok düğümlü küme oluşturma ve HAProxy ile API trafiğini yönlendirme.</p>
-        </div>
-        <a class="button button-secondary" href="detay-devops.html">Kurulumu incele <span aria-hidden="true">→</span></a>
-      </article>
+    <section class="home-section" id="diger-projeler" aria-labelledby="projects-title">
+      <h2 id="projects-title">Diğer projeler</h2>
+      <ul class="compact-grid" role="list">
+<li class="compact-card network-collection" id="ag-koleksiyonu">
+  <h3>Ağ Programlama Koleksiyonu</h3>
+  <p>Masaüstü araçları, tarayıcı sohbeti ve TCP istemcileri üzerine üç bağımsız çalışma.</p>
+  <ul class="collection-list" role="list">
+    <li id="simple-chat">
+      <h4>simpleChat — Terminal sohbeti</h4>
+      <p>Python TCP soketleriyle çok kullanıcılı terminal sohbeti, özel mesajlar ve mesaj sıklığı kontrolü.</p>
+      <div class="project-links"><a href="detay-simple-chat.html" aria-label="Proje detayını incele: simpleChat — Terminal sohbeti">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/simpleChat" aria-label="GitHub: simpleChat — Terminal sohbeti">GitHub</a></div>
+    </li>
+    <li id="network-toolkit">
+      <h4>NetworkToolkit — Ağ tanılama araçları</h4>
+      <p>Arayüz inceleme, TCP echo ve SNTP ile saat farkı karşılaştırması dahil sekiz menü tabanlı araç.</p>
+      <div class="project-links"><a href="detay-network-toolkit.html" aria-label="Proje detayını incele: NetworkToolkit — Ağ tanılama araçları">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/network-diagnostics-toolkit" aria-label="GitHub: NetworkToolkit — Ağ tanılama araçları">GitHub</a></div>
+    </li>
+    <li id="network-tools">
+      <h4>Network Tools &amp; Web-Based Chat</h4>
+      <p>Altı Tkinter ağ aracı ve ayrı bir asyncio WebSocket sohbet uygulaması.</p>
+      <div class="project-links"><a href="detay-network-tools.html" aria-label="Proje detayını incele: Network Tools &amp; Web-Based Chat">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/network-tools-and-web-chat" aria-label="GitHub: Network Tools &amp; Web-Based Chat">GitHub</a></div>
+    </li>
+  </ul>
+</li>
+<li class="compact-card" id="car-gallery">
+  <p class="card-category">Akademik web uygulaması</p>
+  <h3>CarGallery — Oto galeri yönetimi</h3>
+  <p>ASP.NET MVC 5 ve SQL Server ile araç, alıcı ve satıcı kayıtları.</p>
+  <div class="project-links"><a href="detay-car-gallery.html" aria-label="Proje detayını incele: CarGallery — Oto galeri yönetimi">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/auto-gallery-mvc" aria-label="GitHub: CarGallery — Oto galeri yönetimi">GitHub</a></div>
+</li>
+<li class="compact-card" id="pacman">
+  <p class="card-category">Grafik programlama</p>
+  <h3>PackmanGame — C ile grafik programlama</h3>
+  <p>Bir labirent oyununu konsol, SDL2 ve OpenGL ile üç bağımsız C uygulamasında ele alan çalışma.</p>
+  <div class="project-links"><a href="detay-pacman.html" aria-label="Proje detayını incele: PackmanGame — C ile grafik programlama">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/pacman-graphics-lab" aria-label="GitHub: PackmanGame — C ile grafik programlama">GitHub</a></div>
+</li>
+<li class="compact-card" id="file-tools">
+  <p class="card-category">Sistem programlama</p>
+  <h3>FileSystem — POSIX dosya araçları</h3>
+  <p>C standart dosya işlemlerini ve POSIX dosya tanımlayıcılarını bir terminal menüsünde kullanan çalışma.</p>
+  <div class="project-links"><a href="detay-file-tools.html" aria-label="Proje detayını incele: FileSystem — POSIX dosya araçları">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/posix-file-tools" aria-label="GitHub: FileSystem — POSIX dosya araçları">GitHub</a></div>
+</li>
+<li class="compact-card" id="web-automation">
+  <p class="card-category">Deneysel öğrenme çalışması</p>
+  <h3>WebScrap — Selenium ile web otomasyonu</h3>
+  <p>Instagram Reels yorumlarını DOM üzerinden okuyup UTF-8 dosyalarına aktarmayı deneyen iki betik.</p>
+  <div class="project-links"><a href="detay-web-automation.html" aria-label="Proje detayını incele: WebScrap — Selenium ile web otomasyonu">Proje detayını incele</a><a href="https://github.com/frk4nyilamaz/WebScrap" aria-label="GitHub: WebScrap — Selenium ile web otomasyonu">GitHub</a></div>
+</li>
+      </ul>
+    </section>
+    <section class="home-section" id="yetkinlikler" aria-labelledby="skills-title">
+      <h2 id="skills-title">Teknik yetkinlikler</h2>
+      <dl class="skills-list">
+<div><dt><a href="detay-devops.html">Sistem ve altyapı</a></dt><dd>Linux kurulumu ve yapılandırması, SSH, Kubernetes, kubeadm, HAProxy ve Flannel.</dd></div>
+<div><dt><a href="detay-ai-rag.html">Yapay zekâ ve bilgisayarlı görü</a></dt><dd>Ollama ile yerel çıkarım, çok dilli bilgi erişimi, YOLOv8 ve OpenCV ile kamera işleme.</dd></div>
+<div><dt><a href="#ag-koleksiyonu">Ağ programlama</a></dt><dd>TCP/UDP soketleri, eşzamanlı istemciler, WebSocket ve ağ tanılama.</dd></div>
+<div><dt><a href="detay-file-tools.html">Yazılım geliştirme</a></dt><dd>Python ile API ve masaüstü uygulamaları, C ile sistem programlama ve C# ile web uygulamaları.</dd></div>
+<div><dt><a href="detay-car-gallery.html">Veri tabanları ve veri yönetimi</a></dt><dd>SQL Server ile ilişkisel modelleme, Entity Framework ve dosya tabanlı veri saklama.</dd></div>
+      </dl>
+    </section>
+    <section class="home-section contact-section" id="iletisim" aria-labelledby="contact-title">
+      <h2 id="contact-title">İletişim</h2>
+      <div class="contact-links"><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
+<a href="https://github.com/frk4nyilamaz">GitHub</a></div>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

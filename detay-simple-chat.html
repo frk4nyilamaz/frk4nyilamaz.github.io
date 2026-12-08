@@ -3,72 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Python standart kütüphanesiyle eşzamanlı TCP istemcileri, özel mesajlar ve spam sınırlaması.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>simpleChat — Terminal sohbeti | Furkan Yılmaz</title>
+  <meta name="description" content="Python TCP soketleriyle çok kullanıcılı terminal sohbeti, özel mesajlar ve mesaj sıklığı kontrolü.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-simple-chat.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-simple-chat.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-simple-chat.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-simple-chat.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Çok kullanıcılı terminal sohbeti | Furkan Yılmaz">
-  <meta property="og:description" content="Python standart kütüphanesiyle eşzamanlı TCP istemcileri, özel mesajlar ve spam sınırlaması.">
-  <title>Çok kullanıcılı terminal sohbeti | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="simpleChat — Terminal sohbeti | Furkan Yılmaz">
+  <meta property="og:description" content="Python TCP soketleriyle çok kullanıcılı terminal sohbeti, özel mesajlar ve mesaj sıklığı kontrolü.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-simple-chat.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-simple-chat.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-simple-chat.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#ag-koleksiyonu"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
         <p class="eyebrow">Ağ programlama</p>
-        <h1 id="detail-title">Çok kullanıcılı terminal sohbeti</h1>
-        <p class="detail-intro">Birden çok terminal istemcisinin bağlanabildiği TCP sohbet uygulaması. Sunucu ortak ve özel iletileri yönlendiriyor, bağlı kullanıcıları izliyor ve olayları günlüğe yazıyor.</p>
+        <h1 id="detail-title">simpleChat — Terminal sohbeti</h1>
+        <p class="detail-intro">Birden fazla terminal istemcisinin bağlanabildiği TCP sohbeti. Mesaj yönlendirme, ortak durumun kilitlerle korunması ve olay günlükleri Python standart kütüphanesiyle uygulanıyor.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>Python</li>
-            <li>TCP soketleri</li>
-            <li>threading</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/simpleChat">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>Python</li><li>socket</li><li>TCP</li><li>threading</li><li>Lock</li></ul>
+<a href="https://github.com/frk4nyilamaz/simpleChat" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Bağlantı ve ortak durum</a>
+  <a href="#detail-section-2">Mesaj türleri ve komutlar</a>
+  <a href="#detail-section-3">Mesaj sıklığı ve gözlem</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Eşzamanlı bağlantılar</h2>
-            <p>Sunucu her istemciyi ayrı bir iş parçacığında işliyor. Paylaşılan duruma kilitle erişiliyor. Terminal istemcisi arka planda ileti alırken kullanıcı yeni mesaj yazabiliyor.</p>
+            <h2 id="detail-section-1">Bağlantı ve ortak durum</h2>
+            <p>Sunucu her bağlantı için bir iş parçacığı ayırıyor. Kullanıcı listesi ve sayaçlar kilitlerle korunuyor. İstemci arka planda mesaj alırken kullanıcı terminale yazmaya devam edebiliyor. Bağlanma ve ayrılma olayları genel kanala bildiriliyor.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Mesajlaşma ve oturum yönetimi</h2>
-            <p>Kullanıcılar genel alana yazabiliyor, takma ad ile özel mesaj gönderebiliyor ve çevrimiçi kişileri listeleyebiliyor. Sunucu yinelenen takma adları yönetiyor, mesaj sıklığını sınırlandırıyor ve düzenli kullanım istatistikleri gösteriyor.</p>
+            <h2 id="detail-section-2">Mesaj türleri ve komutlar</h2>
+            <p>Bir takma ad çakıştığında sunucu yeni bir ad atıyor. Hedef yazılmadığında mesaj genel sohbete gidiyor.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Girdi</th><th scope="col">İşlem</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Genel metin</th><td>Bağlı kullanıcılara iletir.</td></tr>
+  <tr><th scope="row">@nickname</th><td>Hedef takma ada özel ileti gönderir.</td></tr>
+  <tr><th scope="row">/listUsers</th><td>Çevrimiçi kullanıcıları listeler.</td></tr>
+  <tr><th scope="row">/help · /exit</th><td>Yardımı açar veya bağlantıyı kapatır.</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Çalıştırma kapsamı</h2>
-            <p>Varsayılan adres yerel makineyi işaret ediyor. İki veya daha fazla terminal açılarak aynı bilgisayarda çok kullanıcılı bir demo yapılabiliyor.</p>
+            <h2 id="detail-section-3">Mesaj sıklığı ve gözlem</h2>
+            <p>Kullanıcı başına saniyede bir mesaj sınırı var. İlk iki ihlalde uyarı, üçüncü ihlalde bağlantının sonlandırılması uygulanıyor. Sunucu beş saniyede bir bağlı kullanıcıları, toplam mesaj sayısını ve gönderim istatistiklerini gösteriyor. Olaylar log.txt dosyasına yazılıyor.</p>
+            <p>Demo aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisiyle çalışacak şekilde belgelenmiş. Beş saniyelik çıktı uygulama etkinliğini özetliyor. Azami bağlantı kapasitesi için ölçüm paylaşılmamış.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

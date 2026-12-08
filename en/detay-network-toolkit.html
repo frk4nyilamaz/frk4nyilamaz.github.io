@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetworkToolkit — Network diagnostics | Furkan Yılmaz</title>
+  <meta name="description" content="Eight menu-driven utilities, including interface inspection, TCP echo, and SNTP clock-offset comparison.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-network-toolkit.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-network-toolkit.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-network-toolkit.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-network-toolkit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="NetworkToolkit — Network diagnostics | Furkan Yılmaz">
+  <meta property="og:description" content="Eight menu-driven utilities, including interface inspection, TCP echo, and SNTP clock-offset comparison.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-network-toolkit.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-network-toolkit.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-network-toolkit.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#ag-koleksiyonu"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Network programming</p>
+        <h1 id="detail-title">NetworkToolkit — Network diagnostics</h1>
+        <p class="detail-intro">A Python command-line project for inspecting machine addresses, socket options, and basic network behavior from one menu.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>Python</li><li>socket</li><li>psutil</li><li>TCP</li><li>SNTP</li></ul>
+<a href="https://github.com/frk4nyilamaz/network-diagnostics-toolkit" class="button button-primary">View on GitHub</a>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Eight diagnostic modules</h2>
+            <p>The hostname lookup and addresses assigned to network interfaces are reported separately. Other modules expose basic transport behavior and logging.</p>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">Utility</th><th scope="col">Output or role</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Local host</th><td>Hostname and its resolved IPv4 address.</td></tr>
+  <tr><th scope="row">Network interfaces</th><td>IPv4, IPv6, and MAC information via psutil.</td></tr>
+  <tr><th scope="row">TCP echo</th><td>Checks that the local client receives the same message back.</td></tr>
+  <tr><th scope="row">IPv4 conversion</th><td>Converts an address to binary and hexadecimal representations.</td></tr>
+  <tr><th scope="row">SNTP</th><td>Reports the difference between the local clock and the server timestamp.</td></tr>
+  <tr><th scope="row">Turn-based TCP chat</th><td>Alternating messages and a session transcript for two terminals.</td></tr>
+  <tr><th scope="row">Socket settings</th><td>Blocking and timeout options on a temporary socket.</td></tr>
+  <tr><th scope="row">Error review</th><td>The last five matching errors in the log.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section id="detail-section-3" aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Logs and platform boundaries</h2>
+            <p>The automatic echo test opens Windows Command Prompt as a separate process. The socket timeout is 10 seconds and the receive buffer is 2,048 bytes. SNTP reports a clock difference. If the time server cannot be reached, logging falls back to local time.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

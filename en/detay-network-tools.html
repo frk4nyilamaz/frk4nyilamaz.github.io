@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Tools &amp; Web-Based Chat | Furkan Yılmaz</title>
+  <meta name="description" content="Six Tkinter network utilities and a separate asyncio WebSocket chat application.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-network-tools.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-network-tools.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-network-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-network-tools.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="Network Tools &amp; Web-Based Chat | Furkan Yılmaz">
+  <meta property="og:description" content="Six Tkinter network utilities and a separate asyncio WebSocket chat application.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-network-tools.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-network-tools.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-network-tools.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#ag-koleksiyonu"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Course project · Network programming</p>
+        <h1 id="detail-title">Network Tools &amp; Web-Based Chat</h1>
+        <p class="detail-intro">Two independent course projects in one repository. The Tkinter tools explore several network protocols, while the browser chat separates HTTP page delivery from WebSocket messaging.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>Python</li><li>Tkinter</li><li>TCP/UDP</li><li>ICMP</li><li>HTTP</li><li>asyncio</li><li>WebSocket</li></ul>
+<a href="https://github.com/frk4nyilamaz/network-tools-and-web-chat" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Part A · Desktop network tools</a>
+  <a href="#detail-section-2">Part B · HTTP and WebSocket</a>
+  <a href="#detail-section-3">Demo and verification scope</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Part A · Desktop network tools</h2>
+            <p>The main menu opens six separate Tkinter windows. Each tool has its own protocol and output.</p>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">Tool</th><th scope="col">Role</th></tr></thead>
+<tbody>
+  <tr><th scope="row">TCP port checks</th><td>Reports the outcome of connection attempts.</td></tr>
+  <tr><th scope="row">Link extraction</th><td>Writes links extracted from a webpage to a file.</td></tr>
+  <tr><th scope="row">TCP file transfer</th><td>Attempts to send a client-selected file using a custom header.</td></tr>
+  <tr><th scope="row">Wikipedia API</th><td>Retrieves the introduction for a named article.</td></tr>
+  <tr><th scope="row">Subnet ping</th><td>Uses ICMP to check reachability for selected addresses.</td></tr>
+  <tr><th scope="row">UDP broadcast</th><td>Sends datagrams to a fixed broadcast address and listens on a local port.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Part B · HTTP and WebSocket</h2>
+            <p>An HTTP thread serves the browser interface. A WebSocket running on a separate asyncio event loop broadcasts chat messages to connections tracked in memory. The sender also receives the broadcast.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Connection</th><th scope="col">Role</th></tr></thead>
+<tbody>
+  <tr><th scope="row">HTTP · 8000</th><td>Serves the interface files.</td></tr>
+  <tr><th scope="row">WebSocket · 8765</th><td>Carries chat messages over loopback.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Demo and verification scope</h2>
+            <p>The WebSocket server and browser client are configured for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>

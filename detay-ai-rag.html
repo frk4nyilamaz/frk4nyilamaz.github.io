@@ -3,78 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Türkçe soruları İngilizce film kaynaklarında arayan ve üç yerel model akışını karşılaştıran chatbot.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>GradProject — Local LLM &amp; RAG | Furkan Yılmaz</title>
+  <meta name="description" content="Türkçe film sorularını İngilizce kaynaklarla eşleştiren, üç yerel yanıt üretim akışı sunan RAG uygulaması.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-ai-rag.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-ai-rag.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-ai-rag.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-ai-rag.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Film odaklı RAG chatbot | Furkan Yılmaz">
-  <meta property="og:description" content="Türkçe soruları İngilizce film kaynaklarında arayan ve üç yerel model akışını karşılaştıran chatbot.">
-  <title>Film odaklı RAG chatbot | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="GradProject — Local LLM &amp; RAG | Furkan Yılmaz">
+  <meta property="og:description" content="Türkçe film sorularını İngilizce kaynaklarla eşleştiren, üç yerel yanıt üretim akışı sunan RAG uygulaması.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-ai-rag.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-ai-rag.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-ai-rag.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Yapay zekâ <span>·</span> Bitirme projesi</p>
-        <h1 id="detail-title">Film odaklı RAG chatbot</h1>
-        <p class="detail-intro">Türkçe bir film sorusunu İngilizce kaynak pasajlarıyla eşleştiren ve yanıtın dayandığı metin parçalarını gösteren bir bitirme projesi. Üç farklı yanıt üretim akışı tarayıcıdan denenebiliyor.</p>
+        <p class="eyebrow">Bitirme projesi · Yapay zekâ</p>
+        <h1 id="detail-title">GradProject — Local LLM &amp; RAG</h1>
+        <p class="detail-intro">Film kaynaklarından ilgili pasajları bulan, bunları yanıt üretiminde kullanan ve ziyaretçiye hangi pasajların getirildiğini gösteren lisans bitirme projesi. FastAPI, bilgi erişimini ve yerel Ollama model çağrılarını aynı arayüzde birleştiriyor.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>Python</li>
-            <li>FastAPI</li>
-            <li>Ollama</li>
-            <li>Sentence Transformers</li>
-            <li>NumPy</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/local-llm-rag">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>Python</li><li>FastAPI</li><li>Ollama</li><li>Multilingual E5</li><li>NumPy</li><li>Sentence Transformers</li></ul>
+<a href="https://github.com/frk4nyilamaz/local-llm-rag" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Sistem mimarisi</a>
+  <a href="#kaynak-indeksi">Veri hazırlama ve NumPy araması</a>
+  <a href="#sorgu-yonlendirme">Ön arama ve sorgu yönlendirme</a>
+  <a href="#detail-section-2">Üç yanıt üretim mimarisi</a>
+  <a href="#detail-section-3">Geri bildirim ve istek izleme</a>
+  <a href="#calistirma">Yerel demo kapsamı</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Sorgudan yanıta</h2>
-            <p>Çok dilli E5 modeli soruyu ve kaynak parçalarını vektörlere dönüştürüyor. NumPy üzerinden benzerlik puanına göre bulunan parçalar, yönlendirici kaynaklı yanıtı seçtiğinde üretim istemine ekleniyor. Arayüz pasajları, benzerlik puanlarını ve parça kimliklerini gösteriyor.</p>
+            <h2 id="detail-section-1">Sistem mimarisi</h2>
+            <p>Tarayıcı, film seçimini ve soruyu FastAPI’ye gönderiyor. API süreci E5 gömmelerini ve NumPy aramasını çalıştırıyor. Dil modeli çağrıları HTTP üzerinden ayrı bir yerel Ollama sürecine gidiyor. Aynı arayüz kaynak pasajlarını, parça kimliklerini ve benzerlik skorlarını gösteriyor.</p>
+            <p>Hazır koleksiyon Interstellar üzerine. Dosya ve indeks dizinleri film kimliğine göre ayrılıyor. Başka bir film eklemek için kaynak verisi ve indeks hazırlanıyor, film seçicisi ve yönlendirme istemleri gözden geçiriliyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Türkçe soru, E5 ve NumPy ile İngilizce pasajlara eşleştirilir. Kaynaklı yanıtta pasajlar Ollama istemine eklenir." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Türkçe soru</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">E5 + NumPy</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Ollama</text></svg></div><figcaption>Kaynaklı yanıt yolu. Yönlendirici, bulunan pasajların üretim istemine eklenip eklenmeyeceğini belirler.</figcaption></figure>
+          </section>
+          <section aria-labelledby="kaynak-indeksi">
+            <h2 id="kaynak-indeksi">Veri hazırlama ve NumPy araması</h2>
+            <p>Veri hazırlama araçları film bilgileri, olay örgüsü, karakter açıklamaları ve transkriptler üretiyor. İndeksleyici düz metni paragraf, cümle ve senaryo sahnesi sınırlarında bölüyor. Hedef 300 token, bitişik parçalar için örtüşme 75 token.</p>
+            <p>Çok dilli E5 Türkçe sorguyu ve İngilizce pasajları aynı uzaya kodluyor. NumPy normalize edilmiş vektörlerin iç çarpımını kosinüs benzerliği olarak sıralıyor. Vektörler .npy matrisinde, pasajlar ve üstveri hizalı JSONL dosyalarında tutuluyor. Tam matris araması ayrı bir veritabanı hizmeti gereksinimini ortadan kaldırıyor. İndeks büyüdükçe sorgu başına taranan vektör sayısı da artıyor.</p>
+          </section>
+          <section aria-labelledby="sorgu-yonlendirme">
+            <h2 id="sorgu-yonlendirme">Ön arama ve sorgu yönlendirme</h2>
+            <p>Basit selamlaşmalar kuralla yakalanıyor ve model tabanlı yönlendirici atlanıyor. Diğer sorgular için ilk üç arama sonucunun skorları ve türleri özetleniyor. Bu özet yalnızca en yüksek benzerlik skoru 0,7’nin altındaysa yönlendiricinin istemine giriyor. Eşik, özeti ekleme koşulu.</p>
+<table class="project-table" aria-labelledby="sorgu-yonlendirme">
+<thead><tr><th scope="col">Rota</th><th scope="col">İşlevi</th></tr></thead>
+<tbody>
+  <tr><th scope="row">rag</th><td>Varsayılan en çok yedi parçayı 12.000 karakterlik bağlam bütçesi içinde isteme ekler.</td></tr>
+  <tr><th scope="row">chitchat</th><td>Kaynak bağlamı olmadan kısa sohbet yanıtı verir.</td></tr>
+  <tr><th scope="row">out_of_scope</th><td>Konuşmayı film alanına yönlendirir.</td></tr>
+  <tr><th scope="row">clarify</th><td>Daha açık bir soru ister. Yönlendirici çağrısı başarısız olduğunda da bu rota kullanılır.</td></tr>
+</tbody>
+</table>
+<p class="table-note">RAG dışındaki yollarda tanılama için tam arama yine çalıştırılır. Pasaj izleri, getirilen kaynakları gösterir.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Üç yanıt üretim akışı</h2>
-            <ul>
-              <li>Doğrudan Türkçe. Bir model, Türkçe yanıt üretiyor.</li>
-              <li>Üretim ve çeviri. Model kaynak bağlamıyla İngilizce yanıt üretiyor. İstenirse ikinci model Türkçeye çeviriyor.</li>
-              <li>İkili sıralı üretim. İki model aynı Türkçe istemle sırayla çağrılıyor. Yanıtlar yan yana gösteriliyor.</li>
-            </ul>
+            <h2 id="detail-section-2">Üç yanıt üretim mimarisi</h2>
+            <p>Kullanıcı üretim biçimini seçer. Yönlendirici ise seçilen akışın kaynak bağlamı alıp almayacağına karar verir.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Mod</th><th scope="col">İşlem</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Direct Turkish</th><td>Tek üretici çağrısı, tek Türkçe yanıt. Varsayılan mod.</td></tr>
+  <tr><th scope="row">Generate–Translate</th><td>Kaynaklı yolda İngilizce yanıt üretilir. Hedef dile göre isteğe bağlı Türkçe çeviri eklenir.</td></tr>
+  <tr><th scope="row">Dual Sequential</th><td>Aynı Türkçe istem iki ardışık üretici çağrısına gider. Bağımsız sonuçlar yan yana görünür.</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Geri bildirim ve süre takibi</h2>
-            <p>Kullanıcıların yönlendirmeye ve yanıta verdiği puanlar sonraki RAG istemlerine rehberlik edebiliyor. Model ağırlıkları sabit kalıyor. Süre ekranı geçmiş istek günlüklerinden ortalama, aralık ve örnek sayısını çıkarıyor. Hazır demo Interstellar kaynaklarını kullanıyor.</p>
+            <h2 id="detail-section-3">Geri bildirim ve istek izleme</h2>
+            <p>Yönlendirme ve yanıt değerlendirmeleri istek ve konuşma kimliğiyle JSON kayıtlarına bağlanıyor. Sonraki RAG isteklerinde aynı konuşmadaki puanlar ve benzer sorulara ait yorumlar isteme rehberlik edebiliyor. Uyarlama istem düzeyinde gerçekleşiyor, model ağırlıkları sabit kalıyor.</p>
+            <p>İstek izleri yönlendirmeyi, getirilen kaynakları, model çıktısını ve üretim sonuna kadar geçen süreyi kaydedebiliyor. Analizör geçmiş istekleri model ve akışa göre grupluyor. Örnek sayısı, ortalama ve süre aralığı bu kayıtların özeti. Belge kontrollü karşılaştırma ölçümü sunmuyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Kaydedilen değerlendirmeler, sonraki benzer sorularda üretim istemini uyarlamak için kullanılabilir." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Değerlendirme</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">Benzer sorgu</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">İstem uyarlama</text></svg></div><figcaption>Geri bildirim döngüsü benzer sorulara verilen puanları ve yorumları yeniden kullanır.</figcaption></figure>
+          </section>
+          <section aria-labelledby="calistirma">
+            <h2 id="calistirma">Yerel demo kapsamı</h2>
+            <p>Demo Python ortamı, çalışan Ollama servisi, ilgili modeller ve hazır vektör indeksi ile yerelde açılıyor. E5 modeli, hazır indeks kullanıldığında da sorgu üretmek için gerekli. GitHub bağlantısındaki README kurulum ve API uç noktalarını belgeliyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

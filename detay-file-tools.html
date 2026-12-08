@@ -3,72 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="C ve POSIX çağrılarıyla dosya oluşturma, kopyalama, taşıma ve içerik düzenleme.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>FileSystem — POSIX dosya araçları | Furkan Yılmaz</title>
+  <meta name="description" content="C standart dosya işlemlerini ve POSIX dosya tanımlayıcılarını bir terminal menüsünde kullanan çalışma.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-file-tools.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-file-tools.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-file-tools.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-file-tools.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="POSIX dosya araçları | Furkan Yılmaz">
-  <meta property="og:description" content="C ve POSIX çağrılarıyla dosya oluşturma, kopyalama, taşıma ve içerik düzenleme.">
-  <title>POSIX dosya araçları | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="FileSystem — POSIX dosya araçları | Furkan Yılmaz">
+  <meta property="og:description" content="C standart dosya işlemlerini ve POSIX dosya tanımlayıcılarını bir terminal menüsünde kullanan çalışma.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-file-tools.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-file-tools.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-file-tools.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#diger-projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
         <p class="eyebrow">Sistem programlama</p>
-        <h1 id="detail-title">POSIX dosya araçları</h1>
-        <p class="detail-intro">C standart kütüphanesini ve POSIX dosya çağrılarını aynı Türkçe komut satırı menüsünde deneyen bir öğrenme çalışması.</p>
+        <h1 id="detail-title">FileSystem — POSIX dosya araçları</h1>
+        <p class="detail-intro">C ile dosya oluşturma, silme, kopyalama, taşıma, yeniden adlandırma, okuma ve yazma işlemlerini bir araya getiren Türkçe terminal aracı.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>C</li>
-            <li>POSIX</li>
-            <li>GCC</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/posix-file-tools">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>C</li><li>C Standard I/O</li><li>POSIX</li><li>GCC</li></ul>
+<a href="https://github.com/frk4nyilamaz/posix-file-tools" class="button button-primary">GitHub’da incele</a>
         </aside>
         <div class="detail-body">
-          <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Dosya işlemleri</h2>
-            <p>Menüden dosya oluşturulabiliyor, silinebiliyor, kopyalanabiliyor, taşınabiliyor ve yeniden adlandırılabiliyor. Dosya içeriğini okuma ve terminalden metin ekleme de destekleniyor.</p>
-          </section>
-          <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">İki giriş/çıkış düzeyi</h2>
-            <p>Kopyalama gibi işlemlerde standart C akışları kullanılıyor. İçerik okuma ve yazmada POSIX dosya tanımlayıcılarıyla open, read ve write çağrıları deneniyor.</p>
+          <section id="detail-section-2" aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Dosya akışları ve tanımlayıcılar</h2>
+            <p>Kullanıcı mevcut dosya sistemindeki işlemleri menüden seçiyor. Kopyalama standart C akışlarıyla içeriği yeni hedefe yazıyor. Taşıma ve yeniden adlandırma ise rename ile dosya yolunu değiştiriyor. POSIX okuma ve yazma adımlarında açık dosya tanımlayıcısı kullanılıyor.</p>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">İşlem</th><th scope="col">API</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Oluşturma ve kopyalama</th><td>fopen, fgetc, fputc</td></tr>
+  <tr><th scope="row">Silme, taşıma ve yeniden adlandırma</th><td>remove, rename</td></tr>
+  <tr><th scope="row">İçerik okuma ve yazma</th><td>open, read, write, close</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Çalışmanın kapsamı</h2>
-            <p>Dizin listeleme menüde yer alıyor ancak geliştirme aşamasında. Bu seçenek şu anda dosya içeriği görüntüleme adımını çağırıyor.</p>
+            <h2 id="detail-section-3">Çalıştırma kapsamı</h2>
+            <p>POSIX uyumlu ortamda gcc main.c -o filesystem ile derleniyor. Yazma adımı “bitti” girdisiyle sonlanıyor. Dizin listeleme menüde yer alıyor, ancak mevcut kodda dosya içeriğini gösteren işleve bağlı.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

@@ -3,74 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aynı labirent oyununu konsol, SDL2 ve OpenGL ile ayrı ayrı uygulayan C projesi.">
-  <meta name="theme-color" content="#f7f8f4">
+  <title>PackmanGame — C ile grafik programlama | Furkan Yılmaz</title>
+  <meta name="description" content="Bir labirent oyununu konsol, SDL2 ve OpenGL ile üç bağımsız C uygulamasında ele alan çalışma.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-pacman.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-pacman.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-pacman.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-pacman.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pac-Man grafik denemeleri | Furkan Yılmaz">
-  <meta property="og:description" content="Aynı labirent oyununu konsol, SDL2 ve OpenGL ile ayrı ayrı uygulayan C projesi.">
-  <title>Pac-Man grafik denemeleri | Furkan Yılmaz</title>
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="PackmanGame — C ile grafik programlama | Furkan Yılmaz">
+  <meta property="og:description" content="Bir labirent oyununu konsol, SDL2 ve OpenGL ile üç bağımsız C uygulamasında ele alan çalışma.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-pacman.html">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="index.html" class="wordmark">
-        <span class="wordmark-symbol" aria-hidden="true">FY</span>
-        <span>Furkan Yılmaz</span>
-      </a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
-        <a href="index.html#projeler">Projeler</a>
-        <a href="index.html#devops">Deneyim</a>
+        <a href="index.html#projeler">Öne çıkan çalışmalar</a>
       </nav>
+<nav class="language-selector" aria-label="Dil seçimi">
+  <a href="detay-pacman.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
+  <a href="en/detay-pacman.html" hreflang="en" aria-label="EN | İngilizce sürüm">EN</a>
+</nav>
     </div>
-  </header>
-  <main id="icerik" tabindex="-1" class="shell detail">
-    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#diger-projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
         <p class="eyebrow">Grafik programlama</p>
-        <h1 id="detail-title">Pac-Man grafik denemeleri</h1>
-        <p class="detail-intro">Tek bir oyun fikrini üç farklı çizim yaklaşımıyla uygulayan C çalışması. Konsol karakterleri, SDL2 penceresi ve OpenGL çizimleri ayrı programlar olarak geliştirildi.</p>
+        <h1 id="detail-title">PackmanGame — C ile grafik programlama</h1>
+        <p class="detail-intro">Aynı labirent düzenlerini terminal, SDL2 ve OpenGL ile üç ayrı uygulamada işleyen C projesi. Her uygulamanın kendi giriş noktası, girdi işleme ve çizim döngüsü var.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list">
-            <li>C</li>
-            <li>POSIX</li>
-            <li>SDL2</li>
-            <li>SDL2_ttf</li>
-            <li>OpenGL</li>
-          </ul>
-          <a class="button button-primary" href="https://github.com/frk4nyilamaz/pacman-graphics-lab">GitHub’da incele <span aria-hidden="true">↗</span></a>
+          <ul role="list"><li>C</li><li>POSIX termios</li><li>SDL2</li><li>SDL2_ttf</li><li>OpenGL 2.1</li></ul>
+<a href="https://github.com/frk4nyilamaz/pacman-graphics-lab" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Üç bağımsız çizim yaklaşımı</a>
+  <a href="#detail-section-2">Oyun durumu ve zamanlama</a>
+  <a href="#detail-section-3">Derleme ve doğrulama kapsamı</a>
+</nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Üç bağımsız uygulama</h2>
-            <p>Konsol sürümü ANSI terminal dizileri ve POSIX girişini kullanıyor. SDL2 sürümü pencere, şekil ve metin çiziyor. OpenGL sürümü animasyonlu karakterler oluşturuyor ve durum metinlerini terminale yazıyor.</p>
+            <h2 id="detail-section-1">Üç bağımsız çizim yaklaşımı</h2>
+<table class="project-table" aria-labelledby="detail-section-1">
+<thead><tr><th scope="col">Sürüm</th><th scope="col">Girdi ve görüntü</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Konsol</th><td>POSIX terminal kontrolü ile tuş okuma, ANSI ve karakterlerle çizim.</td></tr>
+  <tr><th scope="row">SDL2</th><td>Pencerede renkli şekiller, SDL2_ttf ile skor ve metin.</td></tr>
+  <tr><th scope="row">OpenGL</th><td>SDL2 pencere ve girdi, OpenGL 2.1 ile geometrik çizim.</td></tr>
+</tbody>
+</table>
+<figure class="project-figure"><img src="assets/sdl2-gameplay.jpg" width="482" height="266" loading="lazy" alt="SDL2 penceresinde mavi labirent, sarı oyuncu, kırmızı hayalet ve altta skor."><figcaption>Cygwin/X11 ortamında çalışan SDL2 sürümü. <a href="https://github.com/frk4nyilamaz/pacman-graphics-lab/blob/main/docs/screenshots/sdl2-gameplay.jpg">Ekran görüntüsünün kaynağı</a></figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Oyun mantığı</h2>
-            <p>Üç uygulama aynı on labirenti paylaşıyor. Oyuncu noktaları topluyor, duvarlar hareketi engelliyor ve bir çarpışma o seviyeyi yeniden başlatıyor.</p>
+            <h2 id="detail-section-2">Oyun durumu ve zamanlama</h2>
+            <p>Labirent 20 × 10 hücrelik bir ızgara. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.</p>
+            <p>Konsol sürümü hayalet hareketini işlenen her beş oyun girdisine bağlıyor. Grafik sürümleri aynı adımı her beş oyun karesinde deniyor. Pencere döngüsünün işleyişi grafik sürümlerinin hızını etkiliyor.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Doğrulama kapsamı</h2>
-            <p>README, Cygwin üzerinde üç sürümün derlendiğini ve konsol ile SDL2 sürümlerinin çalıştırıldığını kaydediyor. OpenGL sürümünün oyun mantığı grafik bağlamı açılmadan sınanmış.</p>
+            <h2 id="detail-section-3">Derleme ve doğrulama kapsamı</h2>
+            <p>README, üç sürümün Cygwin’de ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>Furkan Yılmaz</span>
-      <nav aria-label="Profil bağlantıları">
-        <a href="https://github.com/frk4nyilamaz">GitHub</a>
-        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
-      </nav>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
 </body>
 </html>

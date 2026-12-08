@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>simpleChat — Terminal chat | Furkan Yılmaz</title>
+  <meta name="description" content="Multi-user terminal chat over Python TCP sockets, with private messages and per-user rate limits.">
+  <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-simple-chat.html">
+  <link rel="alternate" hreflang="tr" href="https://frk4nyilamaz.github.io/detay-simple-chat.html">
+  <link rel="alternate" hreflang="en" href="https://frk4nyilamaz.github.io/en/detay-simple-chat.html">
+  <link rel="alternate" hreflang="x-default" href="https://frk4nyilamaz.github.io/detay-simple-chat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Furkan Yılmaz">
+  <meta property="og:title" content="simpleChat — Terminal chat | Furkan Yılmaz">
+  <meta property="og:description" content="Multi-user terminal chat over Python TCP sockets, with private messages and per-user rate limits.">
+  <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-simple-chat.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <div class="header-links">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#projeler">Featured work</a>
+      </nav>
+<nav class="language-selector" aria-label="Language switcher">
+  <a href="../detay-simple-chat.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
+  <a href="../en/detay-simple-chat.html" hreflang="en" aria-label="EN | English version" aria-current="page">EN</a>
+</nav>
+    </div>
+  </div>
+</header>
+  <main class="shell detail" id="icerik" tabindex="-1">
+    <a class="back-link" href="index.html#ag-koleksiyonu"><span aria-hidden="true">←</span> Back to work</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Network programming</p>
+        <h1 id="detail-title">simpleChat — Terminal chat</h1>
+        <p class="detail-intro">A TCP chat application for multiple terminal clients. It uses the Python standard library for routing, locked shared state, and event logging.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Technologies</h2>
+          <ul role="list"><li>Python</li><li>socket</li><li>TCP</li><li>threading</li><li>Lock</li></ul>
+<a href="https://github.com/frk4nyilamaz/simpleChat" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Connections and shared state</a>
+  <a href="#detail-section-2">Messages and commands</a>
+  <a href="#detail-section-3">Rate limits and monitoring</a>
+</nav>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Connections and shared state</h2>
+            <p>The server assigns a thread to each connection. Locks protect the user list and counters. A background receiver lets clients keep typing while messages arrive. Join and leave events are announced to the shared channel.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Messages and commands</h2>
+            <p>The server assigns a fresh nickname when a name is already taken. Messages without an explicit recipient go to public chat.</p>
+<table class="project-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
+<tbody>
+  <tr><th scope="row">Plain text</th><td>Broadcasts to connected users.</td></tr>
+  <tr><th scope="row">@nickname</th><td>Sends a private message to the named recipient.</td></tr>
+  <tr><th scope="row">/listUsers</th><td>Lists online users.</td></tr>
+  <tr><th scope="row">/help · /exit</th><td>Shows help or closes the connection.</td></tr>
+</tbody>
+</table>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Rate limits and monitoring</h2>
+            <p>Clients are limited to one message per second. The first two violations trigger warnings, and the third terminates the connection. Every five seconds the server reports connected users, total messages, and sender statistics. Events are written to log.txt.</p>
+            <p>The documented demo runs one server and several terminal clients on the same computer. The five-second output summarizes application activity. The project documents no maximum connection capacity.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+</body>
+</html>
