@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes HA Cluster | Furkan Yılmaz</title>
-  <meta name="description" content="A bare-metal AlmaLinux cluster with three control-plane nodes, two workers, and a dedicated HAProxy load balancer.">
+  <meta name="description" content="A bare-metal AlmaLinux cluster with three Master Nodes, two Worker Nodes, and a dedicated HAProxy load balancer.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-devops.html">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
-  <meta property="og:description" content="A bare-metal AlmaLinux cluster with three control-plane nodes, two workers, and a dedicated HAProxy load balancer.">
+  <meta property="og:description" content="A bare-metal AlmaLinux cluster with three Master Nodes, two Worker Nodes, and a dedicated HAProxy load balancer.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-devops.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
@@ -28,7 +28,7 @@
     <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html#projeler">Featured work</a>
+        <a href="index.html#projeler">Projects</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-devops.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -41,7 +41,7 @@
     <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Internship · Infrastructure case study</p>
+        <p class="eyebrow">Internship · Infrastructure project</p>
         <h1 id="detail-title">Kubernetes HA Cluster</h1>
         <p class="detail-intro">During my long-term internship at ALTAY Yazılım, I worked with a mentor to prepare physical machines and set up a multi-node Kubernetes cluster end to end.</p>
       </header>
@@ -60,8 +60,8 @@
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Goal and physical topology</h2>
-            <p>The setup distributed the Kubernetes control plane across several physical nodes. Three control-plane nodes managed the cluster, and two worker nodes ran application workloads. A dedicated HAProxy appliance distributed Kubernetes API traffic to the control plane.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="One HAProxy appliance distributes API traffic to three control-plane nodes. Two worker nodes run application workloads." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Control plane ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">Worker nodes ×2</text></svg></div><figcaption>Five Kubernetes nodes plus one dedicated load balancer, for six physical machines.</figcaption></figure>
+            <p>Three Master Nodes managed the cluster, and two Worker Nodes ran application workloads. HAProxy ran on a separate physical machine and distributed Kubernetes API traffic across the Master Nodes.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HAProxy distributes Kubernetes API traffic across three Master Nodes. Two Worker Nodes run application workloads." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Master Node ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">Worker Node ×2</text></svg></div><figcaption>Five Kubernetes nodes plus one dedicated load balancer, for six physical machines.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Linux and network preparation</h2>
@@ -69,11 +69,11 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">API endpoint and cluster setup</h2>
-            <p>Once containerd was configured, kubeadm bootstrapped the first control-plane node. HAProxy provided the shared Kubernetes API endpoint and forwarded TCP traffic on port 6443 to the control-plane nodes. The remaining control-plane and worker nodes joined through that endpoint. Flannel provided the cross-node pod network.</p>
+            <p>Once containerd was configured, kubeadm bootstrapped the first Master Node. HAProxy provided the shared Kubernetes API endpoint and forwarded TCP traffic on port 6443 to the Master Nodes. The remaining Master Nodes and Worker Nodes joined through that endpoint. Flannel provided the cross-node pod network.</p>
           </section>
           <section aria-labelledby="sinirlar">
             <h2 id="sinirlar">Setup outcome and availability boundary</h2>
-            <p>The nodes joined through the shared API endpoint, and the cluster was managed with kubectl. Three control-plane nodes give API traffic multiple destinations. The single HAProxy appliance remains a single point of failure for the shared endpoint. Failover timing and end-to-end availability figures were not recorded in the available documentation.</p>
+            <p>The nodes joined through the shared API endpoint, and the cluster was managed with kubectl. HAProxy has three Master Nodes available as API targets. The single HAProxy appliance remains a single point of failure for the shared endpoint. Failover timing and end-to-end availability figures were not recorded in the available documentation.</p>
           </section>
         </div>
       </div>

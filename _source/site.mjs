@@ -13,12 +13,12 @@ export const site = {
     'Furkan Yılmaz’s portfolio of infrastructure, local AI, and network programming work.'
   ),
   profile: l(
-    'Fiziksel altyapıdan uygulama katmanına uzanan sistemler geliştiriyorum. Çalışmalarım Linux ve Kubernetes altyapısını, yerelde çalışan yapay zekâ uygulamalarını ve ağ tabanlı yazılımları kapsıyor.',
-    'I build systems from physical infrastructure through to the application layer. My work spans Linux and Kubernetes infrastructure, locally run AI applications, and networked software.'
+    'Teknolojiyi yalnızca uygulama geliştirme düzeyinde değil, altyapısından mimarisine kadar bütüncül bir mühendislik perspektifiyle ele alıyorum. Çalışmalarımı sistem mühendisliği, yapay zekâ ve ağ teknolojileri etrafında şekillendiriyorum.',
+    'I take an engineering approach to technology across infrastructure, system architecture, and application development. My work focuses on systems engineering, artificial intelligence, and networking.'
   ),
   internship: {
     name: 'ALTAY Yazılım',
-    role: l('Uzun dönem mühendislik stajı', 'Long-term engineering internship'),
+    role: l('Uzun Dönem Staj', 'Long-term internship'),
     summary: l(
       'Linux sistem hazırlığı, ağ yapılandırması ve BT altyapısı çalışmalarına katıldım. Mentor eşliğinde fiziksel cihazlar üzerinde bir Kubernetes kümesinin uçtan uca kurulumunda görev aldım. Staj kapsamında bilgisayarlı görü ve kamera sistemleri üzerine de teknik çalışmalar yürüttüm.',
       'I contributed to Linux systems preparation, network configuration, and IT infrastructure work. With a mentor, I helped set up a Kubernetes cluster on physical machines from initial preparation through deployment. I also worked on computer vision and camera systems during the internship.'
@@ -40,14 +40,14 @@ export const ui = {
   languageTR: l('Türkçe sürüm','Turkish version'),
   languageEN: l('İngilizce sürüm','English version'),
   experience: l('Profesyonel deneyim','Professional experience'),
-  featured: l('Öne çıkan çalışmalar','Featured work'),
-  projects: l('Diğer projeler','Other projects'),
+  featured: l('Projeler','Projects'),
+  projects: l('Uygulamalar ve araçlar','Applications and tools'),
   skills: l('Teknik yetkinlikler','Technical skills'),
   contact: l('İletişim','Contact'),
   contactEmail: l('E-posta','Email'),
   cv: l('CV’yi görüntüle','View résumé'),
   cvDownload: l('CV’yi indir','Download résumé'),
-  case: l('Vaka analizini incele','Read the case study'),
+  clusterSetup: l('Kubernetes kurulumunu incele','Explore the Kubernetes setup'),
   detail: l('Proje detayını incele','Read project details'),
   back: l('Çalışmalara dön','Back to work'),
   tech: l('Teknolojiler','Technologies'),

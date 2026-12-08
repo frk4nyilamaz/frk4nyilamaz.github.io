@@ -121,7 +121,7 @@ function labeledLink(label, href, className = '', labelContext = '') {
 
 function projectLinks(project, lang, button = false) {
   return '<div class="project-links">' +
-    labeledLink(content(project.repo ? ui.detail : ui.case, lang), project.file, button ? 'button button-primary' : '', content(project.name, lang)) +
+    labeledLink(content(ui.detail, lang), project.file, button ? 'button button-primary' : '', content(project.name, lang)) +
     (project.repo ? labeledLink('GitHub', repoUrl(project), '', content(project.name, lang)) : '') + '</div>';
 }
 
@@ -206,7 +206,7 @@ function home(lang) {
       '        <p class="card-category">' + content(site.internship.role, lang) + '</p>',
       '        <h3>' + escape(site.internship.name) + '</h3>',
       '        <p>' + content(site.internship.summary, lang) + '</p>',
-      '      </div>' + labeledLink(content(ui.case, lang), cluster.file, 'button button-secondary') + '</article>',
+      '      </div>' + labeledLink(content(ui.clusterSetup, lang), cluster.file, 'button button-secondary') + '</article>',
       '    </section>',
       '    <section class="home-section projects-section" id="projeler" aria-labelledby="featured-title">',
       '      <h2 id="featured-title">' + content(ui.featured, lang) + '</h2>',

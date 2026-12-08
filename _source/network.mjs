@@ -3,9 +3,9 @@ import { l } from './site.mjs';
 export const network = [
   {
     file:'detay-simple-chat.html', anchor:'simple-chat', repo:'simpleChat',
-    name:l('simpleChat — Terminal sohbeti','simpleChat — Terminal chat'),
+    name:l('simpleChat — CLI mesajlaşma uygulaması','simpleChat — CLI messaging app'),
     kind:l('Ağ programlama','Network programming'),
-    summary:l('Python TCP soketleriyle çok kullanıcılı terminal sohbeti, özel mesajlar ve mesaj sıklığı kontrolü.','Multi-user terminal chat over Python TCP sockets, with private messages and per-user rate limits.'),
+    summary:l('Python TCP soketleriyle çalışan, özel mesajlaşma ve mesaj sıklığı kontrolü sunan çok kullanıcılı CLI uygulaması.','A multi-user CLI messaging app built on Python TCP sockets, with private messages and per-user rate limits.'),
     intro:l('Birden fazla terminal istemcisinin bağlanabildiği TCP sohbeti. Mesaj yönlendirme, ortak durumun kilitlerle korunması ve olay günlükleri Python standart kütüphanesiyle uygulanıyor.','A TCP chat application for multiple terminal clients. It uses the Python standard library for routing, locked shared state, and event logging.'),
     tech:['Python','socket','TCP','threading','Lock'],
     sections:[
