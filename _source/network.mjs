@@ -25,7 +25,7 @@ export const network = [
       ]},
     {id:'sistem-gozlemi',title:l('Sistem gözlemi','System monitoring'),paragraphs:[
       l('Sunucu beş saniyede bir aktif kullanıcı sayısını, toplam mesaj sayısını ve kullanıcı bazında gönderim istatistiklerini gösteriyor. Bağlantı ve mesaj olayları zaman damgasıyla log.txt dosyasına yazılıyor.','Every five seconds, the server reports active users, total message count, and per-user sending activity. Connection and message events are written to log.txt with timestamps.'),
-      l('Demo aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisiyle çalışacak şekilde belgelenmiş. Beş saniyelik çıktı uygulama etkinliğini özetliyor. Azami bağlantı kapasitesi için ölçüm paylaşılmamış.','The documented demo runs one server and several terminal clients on the same computer. The five-second output summarizes application activity. The project documents no maximum connection capacity.')
+      l('Demoda aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisi kullanılıyor. Beş saniyelik özet bağlı istemcileri ve mesaj trafiğini gösteriyor.','The demo uses one server and several terminal clients on the same computer. The five-second summary shows connected clients and message activity.')
       ]}
     ]
   },
@@ -85,7 +85,7 @@ export const network = [
         ['WebSocket · 8765',l('Loopback üzerinden sohbet mesajlarını taşır.','Carries chat messages over loopback.')]
       ]}},
       {id:'detail-section-3',title:l('Demo ve doğrulama kapsamı','Demo and verification scope'),paragraphs:[
-        l('Yerel demoda arayüz http://localhost:8000 adresinden açılıyor. Tarayıcı mesajlaşmak için ws://localhost:8765 adresine bağlanıyor. Bu yapılandırma aynı bilgisayardaki tarayıcı sekmelerine yönelik. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.','The demo interface is served at http://localhost:8000 and the browser connects to ws://localhost:8765. The configuration is intended for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.')
+        l('Yerel demoda arayüz http://localhost:8000 adresinden açılıyor. Tarayıcı mesajlaşmak için ws://localhost:8765 adresine bağlanıyor. Bu yapılandırma aynı bilgisayardaki tarayıcı sekmelerine yönelik. Masaüstü dosya aktarımında bağlantı, aktarım tamamlanmadan kapanabiliyor. Python ve JavaScript kontrolleri sözdizimiyle sınırlıydı.','The demo interface is served at http://localhost:8000 and the browser connects to ws://localhost:8765. The configuration is intended for tabs on the same machine. In the desktop file transfer, the connection can close before all data arrives. Python and JavaScript checks were limited to syntax.')
       ]}
     ]
   }

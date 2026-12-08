@@ -16,10 +16,16 @@
   <meta property="og:title" content="objDetection — Gerçek zamanlı nesne tespiti | Furkan Yılmaz">
   <meta property="og:description" content="Linux kamera yakalama, CPU/CUDA üzerinde YOLOv8 model karşılaştırması ve Türkçe nesne etiketleri. Bağımsız USB kamera tanılama aracı da içeriyor.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-donanim.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Bilgisayar Mühendisi. Sistem mühendisliği, yapay zekâ ve ağ teknolojileri.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -69,7 +75,7 @@
           <section aria-labelledby="goruntu-hatti">
             <h2 id="goruntu-hatti">Görüntü işleme hattı</h2>
             <p>Görüntü yakalama katmanı kameradan bir BGR kare alıyor. YOLOv8 nesne tahminleri üretiyor. Uygulama tahmin kutularını ve seçilen dildeki etiketleri kareye çiziyor. İşlenen kare canlı pencerede gösterilebiliyor ve istenirse dosyaya yazılıyor.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Kamera karesi OpenCV ile yakalanır, YOLOv8 ile işlenir, etiketlenir ve görüntülenir veya kaydedilir." viewBox="0 0 330 120" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M94 28H114m-5-4 5 4-5 4"/><path class="diagram-line" d="M210 28H230m-5-4 5 4-5 4"/><path class="diagram-line" d="M280 46V74m-4-5 4 5 4-5"/><path class="diagram-line" d="M232 94H212m5-4-5 4 5 4"/><rect class="diagram-node" x="2" y="10" width="92" height="36" rx="5"/><text x="48" y="28">Kamera</text><rect class="diagram-node" x="116" y="10" width="94" height="36" rx="5"/><text x="163" y="28">Kare yakalama</text><rect class="diagram-node diagram-node-accent" x="232" y="10" width="96" height="36" rx="5"/><text x="280" y="28">YOLOv8</text><rect class="diagram-node" x="232" y="76" width="96" height="36" rx="5"/><text x="280" y="94">Etiketleme</text><rect class="diagram-node" x="108" y="76" width="102" height="36" rx="5"/><text x="159" y="94"><tspan x="159" dy="-6">Görüntüleme</tspan><tspan x="159" dy="12">ve kayıt</tspan></text></svg></div><figcaption>Yakalama ve çizim OpenCV tarafında, model çıkarımı PyTorch tarafında yürür.</figcaption></figure>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Kamera karesi OpenCV ile yakalanır, YOLOv8 ile işlenir, etiketlenir ve görüntülenir veya kaydedilir." viewBox="0 0 330 120" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M94 28H114m-5-4 5 4-5 4"/><path class="diagram-line" d="M210 28H230m-5-4 5 4-5 4"/><path class="diagram-line" d="M280 46V74m-4-5 4 5 4-5"/><path class="diagram-line" d="M232 94H212m5-4-5 4 5 4"/><rect class="diagram-node" x="2" y="10" width="92" height="36" rx="5"/><text x="48" y="28">Kamera</text><rect class="diagram-node" x="116" y="10" width="94" height="36" rx="5"/><text x="163" y="28">Kare yakalama</text><rect class="diagram-node diagram-node-accent" x="232" y="10" width="96" height="36" rx="5"/><text x="280" y="28">YOLOv8</text><rect class="diagram-node" x="232" y="76" width="96" height="36" rx="5"/><text x="280" y="94">Etiketleme</text><rect class="diagram-node" x="108" y="76" width="102" height="36" rx="5"/><text x="159" y="94"><tspan x="159" y="88">Görüntüleme</tspan><tspan x="159" y="100">ve kayıt</tspan></text></svg></div><figcaption>Yakalama ve çizim OpenCV tarafında, model çıkarımı PyTorch tarafında yürür.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Kamera yakalama altyapısı</h2>

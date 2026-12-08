@@ -16,10 +16,16 @@
   <meta property="og:title" content="netChat — LAN-based desktop messenger | Furkan Yılmaz">
   <meta property="og:description" content="Public and one-to-one messaging for concurrent Tkinter clients, with recorded WAV messages and client-side conversation history.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-netchat.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Computer Engineer. Systems engineering, AI, and networking.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="../assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
@@ -66,12 +72,12 @@
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Central TCP server</h2>
-            <p>The server handles each TCP connection on its own thread. Nicknames map to active sockets. A PING/PONG loop tracks liveness, and presence events keep the online user list up to date.</p>
+            <p>The server handles each TCP connection on its own thread. Nicknames map to active sockets. A PING/PONG loop tracks liveness, and presence events keep the online user list up to date. A thread per connection keeps each session’s control flow straightforward, with thread and memory costs that can grow as more clients connect.</p>
 <figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Text and WAV messages pass through a TCP server between two Tkinter clients. Each client stores conversation history locally." viewBox="0 0 330 105" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 36H114m-5-4 5 4-5 4m-8-8-5 4 5 4"/><path class="diagram-line" d="M212 36H230m-5-4 5 4-5 4m-8-8-5 4 5 4"/><path class="diagram-line diagram-secondary" d="M48 54V67"/><path class="diagram-line diagram-secondary" d="M280 54V67"/><rect class="diagram-node" x="2" y="18" width="92" height="36" rx="5"/><text x="48" y="36">Tkinter A</text><rect class="diagram-node diagram-node-accent" x="116" y="18" width="94" height="36" rx="5"/><text x="163" y="36">TCP server</text><rect class="diagram-node" x="232" y="18" width="96" height="36" rx="5"/><text x="280" y="36">Tkinter B</text><rect class="diagram-node" x="2" y="67" width="92" height="36" rx="5"/><text x="48" y="85">Local history</text><rect class="diagram-node" x="232" y="67" width="96" height="36" rx="5"/><text x="280" y="85">Local history</text><text class="diagram-note" x="164" y="8">Text and WAV</text></svg></div><figcaption>The server routes private messages by recipient nickname. Profiles and conversation history stay on the client.</figcaption></figure>
           </section>
           <section aria-labelledby="istemci-mimarisi">
             <h2 id="istemci-mimarisi">Tkinter client architecture</h2>
-            <p>A background receiver puts incoming messages on a queue. Tkinter’s main event loop drains it and updates the chat window. A thread per connection keeps each session’s control flow straightforward, with thread and memory costs that can grow as more clients connect.</p>
+            <p>A background receiver puts incoming messages on a queue. Tkinter’s main event loop drains it and updates the chat window.</p>
           </section>
           <section aria-labelledby="mesaj-yonlendirme">
             <h2 id="mesaj-yonlendirme">Message routing</h2>

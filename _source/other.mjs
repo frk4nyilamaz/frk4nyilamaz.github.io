@@ -11,6 +11,7 @@ export const other = [
     cardTech:['C#','ASP.NET MVC 5','SQL Server'],
     preview:{
       nodes:['Razor','HomeController','SQL Server'],
+      mobileNodes:['Razor','Controller','SQL Server'],
       label:l('Razor arayüzünden gelen istekleri HomeController karşılar. SQL Server verisine Entity Framework ve parametreli SQL üzerinden erişilir.','HomeController handles requests from the Razor interface and accesses SQL Server through Entity Framework and parameterized SQL.'),
       caption:l('HomeController, görünüm ile Database-First veri modeli arasındaki istek akışını yönetiyor.','HomeController coordinates the request between the view and the Database-First data model.')
     },
@@ -65,7 +66,7 @@ export const other = [
         alt:l('SDL2 penceresinde mavi labirent, sarı oyuncu, kırmızı hayalet ve altta skor.','SDL2 window showing a blue maze, yellow player, red ghost, and score at the bottom.'),
         caption:l('Cygwin/X11 ortamında çalışan SDL2 sürümü.','SDL2 build running under Cygwin/X11.')
       }},
-      {id:'detail-section-2',title:l('Oyun durumu ve zamanlama','Game state and timing'),paragraphs:[
+      {id:'detail-section-2',title:l('Oyun durumu ve kurallar','Game state and mechanics'),paragraphs:[
         l('Oyun on farklı 20 × 10 labirenti kullanıyor. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.','The game uses ten distinct 20 × 10 mazes. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.'),
       ]},
       {id:'grafik-zamanlama',title:l('Grafik ve zamanlama','Rendering and timing'),paragraphs:[
@@ -73,7 +74,7 @@ export const other = [
       l('Konsol sürümü hayalet hareketini işlenen her beş oyun girdisine bağlıyor. Grafik sürümleri aynı adımı her beş oyun karesinde deniyor. Pencere döngüsünün işleyişi grafik sürümlerinin hızını etkiliyor.','The terminal version schedules ghost movement after every five processed gameplay inputs. The graphical versions attempt the same step every five gameplay frames, so the window loop affects timing.')
       ]},
       {id:'detail-section-3',title:l('Derleme ve doğrulama kapsamı','Build and verification scope'),paragraphs:[
-        l('README, konsol, SDL2 ve OpenGL sürümlerinin Cygwin ortamında GCC ile ayrı ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.','The README records separate GCC builds under Cygwin for the terminal, SDL2, and OpenGL versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.')
+        l('Konsol, SDL2 ve OpenGL sürümleri Cygwin ortamında GCC ile ayrı ayrı derlendi. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edildi. OpenGL derlendi ve oyun mantığı grafik bağlamı açılmadan kontrol edildi. Seviye değişiminde skor sıfırlanıyor.','The terminal, SDL2, and OpenGL versions were built separately with GCC under Cygwin. Terminal input and SDL2 gameplay were checked interactively. The OpenGL build and game logic were checked without opening a graphics context. The score resets at each level transition.')
       ]}
     ]
   },
@@ -116,7 +117,7 @@ export const other = [
         ['instagramComments.py',l('Reels akışından yorum alanlarını ve yanıtları okumayı dener. Çıktılar generalComments2.txt ve Yanıtlar2.txt.','Attempts to read comment fields and replies from the Reels feed. Output files are generalComments2.txt and Yanıtlar2.txt.')]
       ]}},
       {id:'detail-section-3',title:l('Deneyin kapsamı','Experimental scope'),paragraphs:[
-        l('Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Son doğrulama statik inceleme ve sözdizimiyle sınırlı. Güncel Instagram arayüzünde çalışma durumu teyit edilmemiş.','Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The latest checks were static review and syntax checks. Compatibility with the current Instagram interface has not been verified.')
+        l('Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Betikler statik olarak incelendi ve sözdizimi kontrol edildi. Güncel Instagram arayüzüyle uyumluluk henüz teyit edilmedi.','Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The scripts were reviewed statically and checked for syntax. Compatibility with the current Instagram interface has yet to be verified.')
       ]}
     ]
   }
@@ -130,7 +131,7 @@ export const legacy = {
   intro:l('Önceki portföy sürümünde FastAPI, WebSocket ve SQLite WAL ile anlatılan bir mesajlaşma kaydının özeti. Sayfanın özgün adresi korunuyor.','The earlier portfolio described a messaging entry using FastAPI, WebSocket, and SQLite WAL. This archive keeps the original address.'),
   tech:['FastAPI','WebSocket','SQLite WAL'],
   sections:[
-    {id:'detail-section-1',previousId:'detail-section-2',title:l('Önceki sayfada belgelenen kapsam','Scope described in the previous portfolio'),paragraphs:[
+    {id:'detail-section-1',previousId:'detail-section-2',title:l('Arşivdeki proje kapsamı','Archived project scope'),paragraphs:[
       l('Önceki sayfa, WebSocket üzerinden mesaj alıp göndermeyi ve mesaj geçmişini SQLite üzerinde tutmayı tarif ediyordu. Bu anlatım eski portföy metnine dayanıyor. İlgili kaynak deposu ve uygulamanın bağımsız kapsamı doğrulanamadı.','The previous page described sending and receiving messages over WebSocket and storing message history in SQLite. That account comes from the earlier portfolio text. The source repository and the entry’s status as a separate project could not be verified.')
     ]}
   ]

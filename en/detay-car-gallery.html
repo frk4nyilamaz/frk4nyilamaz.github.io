@@ -16,10 +16,16 @@
   <meta property="og:title" content="CarGallery — Dealership management | Furkan Yılmaz">
   <meta property="og:description" content="An academic vehicle and customer management application built around relational database design, MVC, and ORM-based data access.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-car-gallery.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Computer Engineer. Systems engineering, AI, and networking.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="../assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
@@ -70,7 +76,7 @@
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">MVC request flow</h2>
             <p>HomeController handles the HTTP request, accesses the model, and supplies data to a Razor view. The views share a common layout. Record operations use Post-Redirect-Get to take the browser back to the appropriate listing after a form POST.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HomeController handles requests from the Razor interface and accesses SQL Server through Entity Framework and parameterized SQL." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Razor</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">HomeController</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">SQL Server</text></svg></div><figcaption>HomeController coordinates the request between the view and the Database-First data model.</figcaption></figure>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HomeController handles requests from the Razor interface and accesses SQL Server through Entity Framework and parameterized SQL." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30"><tspan class="diagram-label-desktop" x="48" y="30">Razor</tspan><tspan class="diagram-label-mobile" x="48" y="30">Razor</tspan></text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30"><tspan class="diagram-label-desktop" x="163" y="30">HomeController</tspan><tspan class="diagram-label-mobile" x="163" y="30">Controller</tspan></text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30"><tspan class="diagram-label-desktop" x="280" y="30">SQL Server</tspan><tspan class="diagram-label-mobile" x="280" y="30">SQL Server</tspan></text></svg></div><figcaption>HomeController coordinates the request between the view and the Database-First data model.</figcaption></figure>
           </section>
           <section aria-labelledby="veri-erisimi">
             <h2 id="veri-erisimi">ORM and parameterized data access</h2>

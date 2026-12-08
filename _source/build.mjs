@@ -28,6 +28,8 @@ const canonical = (file, lang) => new URL(
   site.origin
 ).href;
 const repoUrl = project => site.github + '/' + project.repo;
+const shareImage = new URL('assets/portfolio-share.png', site.origin).href;
+const shareImageAlt = l('Furkan Yılmaz — Bilgisayar Mühendisi. Sistem mühendisliği, yapay zekâ ve ağ teknolojileri.','Furkan Yılmaz — Computer Engineer. Systems engineering, AI, and networking.');
 
 function languageLinks(file, lang) {
   return '<nav class="language-selector" aria-label="' + content(ui.languages, lang) + '">\n' +
@@ -79,6 +81,12 @@ function page({file, lang, title, description, main, archived = false}) {
     '  <meta property="og:title" content="' + textTitle + '">\n' +
     '  <meta property="og:description" content="' + textDescription + '">\n' +
     '  <meta property="og:url" content="' + canonical(file, lang) + '">\n' +
+    '  <meta property="og:image" content="' + shareImage + '">\n' +
+    '  <meta property="og:image:width" content="1200">\n' +
+    '  <meta property="og:image:height" content="630">\n' +
+    '  <meta property="og:image:alt" content="' + content(shareImageAlt, lang) + '">\n' +
+    '  <meta name="twitter:card" content="summary_large_image">\n' +
+    '  <meta name="twitter:image" content="' + shareImage + '">\n' +
     '  <meta property="og:locale" content="' + (lang === 'tr' ? 'tr_TR' : 'en_US') + '">\n' +
     '  <meta property="og:locale:alternate" content="' + (lang === 'tr' ? 'en_US' : 'tr_TR') + '">\n' +
     '  <link rel="icon" type="image/png" href="' + assets + 'favicon.png">\n' +
@@ -92,11 +100,17 @@ function page({file, lang, title, description, main, archived = false}) {
     '</div></footer>\n</body>\n</html>\n';
 }
 
-function svgBox(x, y, width, label, accent = false) {
+function svgBox(x, y, width, label, accent = false, mobileLabel) {
   const center = x + width / 2;
   const lines = Array.isArray(label) ? label : [label];
-  const text = lines.length === 1 ? lines[0] : lines.map((line, index) =>
-    '<tspan x="' + center + '" dy="' + (index ? 12 : -6) + '">' + line + '</tspan>').join('');
+  const renderLines = (entries, className = '') => entries.map((line, index) =>
+    '<tspan' + (className ? ' class="' + className + '"' : '') + ' x="' + center +
+    '" y="' + (y + 18 + (entries.length === 1 ? 0 : index ? 6 : -6)) + '">' + line + '</tspan>'
+  ).join('');
+  const text = mobileLabel
+    ? renderLines(lines, 'diagram-label-desktop') + renderLines(
+      Array.isArray(mobileLabel) ? mobileLabel : [mobileLabel], 'diagram-label-mobile')
+    : lines.length === 1 ? lines[0] : renderLines(lines);
   return '<rect class="diagram-node' + (accent ? ' diagram-node-accent' : '') + '" x="' + x +
     '" y="' + y + '" width="' + width + '" height="36" rx="5"/>' +
     '<text x="' + center + '" y="' + (y + 18) + '">' + text + '</text>';
@@ -112,12 +126,14 @@ function diagram(data, lang) {
         const [path, dashed] = typeof edge === 'string' ? [edge, false] : edge;
         return '<path class="diagram-line' + (dashed ? ' diagram-secondary' : '') + '" d="' + path + '"/>';
       }).join('') +
-      boxes.map(([x, y, width, value, accent]) => svgBox(x, y, width, labels(value), accent)).join('') +
+      boxes.map(([x, y, width, value, accent, mobile]) =>
+        svgBox(x, y, width, labels(value), accent, mobile ? labels(mobile) : undefined)).join('') +
       notes.map(([x, y, value]) => '<text class="diagram-note" x="' + x + '" y="' + y + '">' +
         content(value, lang) + '</text>').join('') +
       '</svg>';
   }
   const nodes = data.nodes.map(labels);
+  const mobileNodes = data.mobileNodes?.map(labels) ?? [];
   if (data.type === 'cluster') {
     return '<svg ' + props + ' viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg">' +
       '<path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/>' +
@@ -130,7 +146,8 @@ function diagram(data, lang) {
     : 'M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4';
   return '<svg ' + props + ' viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg">' +
     '<path class="diagram-line" d="' + connectors + '"/>' +
-    svgBox(2,12,92,nodes[0]) + svgBox(116,12,94,nodes[1],true) + svgBox(232,12,96,nodes[2]) +
+    svgBox(2,12,92,nodes[0],false,mobileNodes[0]) +
+    svgBox(116,12,94,nodes[1],true,mobileNodes[1]) + svgBox(232,12,96,nodes[2],false,mobileNodes[2]) +
     '</svg>';
 }
 
@@ -275,7 +292,8 @@ function table(data, heading, lang) {
     '  <tr><th scope="row">' + content(head, lang) + '</th>' +
     values.map(value => '<td>' + content(value, lang) + '</td>').join('') + '</tr>'
   ).join('\n');
-  return '<table class="project-table' + (data.numeric ? ' numeric-table' : '') + '" aria-labelledby="' + heading +
+  const layout = data.numeric ? ' numeric-table' : data.keyValue ? ' key-value-table' : '';
+  return '<table class="project-table' + layout + '" aria-labelledby="' + heading +
     '">\n<thead><tr>' + cells + '</tr></thead>\n<tbody>\n' + rows + '\n</tbody>\n</table>' +
     (data.note ? '\n<p class="table-note">' + content(data.note, lang) + '</p>' : '');
 }

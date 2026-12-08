@@ -16,10 +16,16 @@
   <meta property="og:title" content="netChat — Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz">
   <meta property="og:description" content="Eşzamanlı Tkinter istemcileri için genel ve bire bir sohbet, kayıtlı WAV iletileri ve istemcide tutulan konuşma geçmişi.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-netchat.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Bilgisayar Mühendisi. Sistem mühendisliği, yapay zekâ ve ağ teknolojileri.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -66,12 +72,12 @@
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Merkezi TCP sunucusu</h2>
-            <p>Sunucu, her TCP bağlantısını ayrı bir iş parçacığında ele alıyor. Takma adlar aktif soketlerle eşleştiriliyor. PING/PONG döngüsü bağlantıların canlılığını, kullanıcı listesi olayları ise çevrimiçi durumu izliyor.</p>
+            <p>Sunucu, her TCP bağlantısını ayrı bir iş parçacığında ele alıyor. Takma adlar aktif soketlerle eşleştiriliyor. PING/PONG döngüsü bağlantıların canlılığını, kullanıcı listesi olayları ise çevrimiçi durumu izliyor. Bağlantı başına iş parçacığı iş akışını açık tutuyor. Bağlantı sayısı arttıkça iş parçacığı ve bellek kullanımı da artabiliyor.</p>
 <figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Metin ve WAV iletileri iki Tkinter istemcisi arasında TCP sunucusundan geçer. Konuşma geçmişi her istemcide yerel olarak saklanır." viewBox="0 0 330 105" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 36H114m-5-4 5 4-5 4m-8-8-5 4 5 4"/><path class="diagram-line" d="M212 36H230m-5-4 5 4-5 4m-8-8-5 4 5 4"/><path class="diagram-line diagram-secondary" d="M48 54V67"/><path class="diagram-line diagram-secondary" d="M280 54V67"/><rect class="diagram-node" x="2" y="18" width="92" height="36" rx="5"/><text x="48" y="36">Tkinter A</text><rect class="diagram-node diagram-node-accent" x="116" y="18" width="94" height="36" rx="5"/><text x="163" y="36">TCP sunucu</text><rect class="diagram-node" x="232" y="18" width="96" height="36" rx="5"/><text x="280" y="36">Tkinter B</text><rect class="diagram-node" x="2" y="67" width="92" height="36" rx="5"/><text x="48" y="85">Yerel geçmiş</text><rect class="diagram-node" x="232" y="67" width="96" height="36" rx="5"/><text x="280" y="85">Yerel geçmiş</text><text class="diagram-note" x="164" y="8">Metin ve WAV</text></svg></div><figcaption>Sunucu, alıcı takma adına göre özel iletileri yönlendirir. Profil ve konuşma kayıtları istemcide tutulur.</figcaption></figure>
           </section>
           <section aria-labelledby="istemci-mimarisi">
             <h2 id="istemci-mimarisi">Tkinter istemci mimarisi</h2>
-            <p>İstemci, iletileri bir arka plan iş parçacığında alıp kuyruğa koyuyor. Tkinter’ın ana olay döngüsü bu kuyruğu işleyerek sohbet penceresini güncelliyor. Bağlantı başına iş parçacığı iş akışını açık tutuyor. Bağlantı sayısı arttıkça iş parçacığı ve bellek kullanımı da artabiliyor.</p>
+            <p>İstemci, iletileri bir arka plan iş parçacığında alıp kuyruğa koyuyor. Tkinter’ın ana olay döngüsü bu kuyruğu işleyerek sohbet penceresini güncelliyor.</p>
           </section>
           <section aria-labelledby="mesaj-yonlendirme">
             <h2 id="mesaj-yonlendirme">Mesaj yönlendirme</h2>

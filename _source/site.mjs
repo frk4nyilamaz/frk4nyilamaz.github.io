@@ -32,7 +32,7 @@ export const site = {
     [l('Sistem ve altyapı','Systems and infrastructure'), l('Linux kurulumu ve yapılandırması, SSH, Kubernetes, kubeadm, HAProxy ve Flannel.','Linux installation and configuration, SSH, Kubernetes, kubeadm, HAProxy, and Flannel.'), [['Kubernetes','detay-devops.html']]],
     [l('Yapay zekâ ve bilgisayarlı görü','AI and computer vision'), l('Ollama ile yerel çıkarım, çok dilli bilgi erişimi, YOLOv8 ve OpenCV ile kamera işleme.','Local inference with Ollama, multilingual retrieval, and camera processing with YOLOv8 and OpenCV.'), [['GradProject','detay-ai-rag.html'],['objDetection','detay-donanim.html']]],
     [l('Ağ programlama','Network programming'), l('TCP/UDP soketleri, eşzamanlı istemciler, WebSocket ve ağ tanılama.','TCP and UDP sockets, concurrent clients, WebSocket, and network diagnostics.'), [['netChat','detay-netchat.html'],[l('Ağ Programlama Koleksiyonu','Network Programming Collection'),'#ag-koleksiyonu']]],
-    [l('Yazılım geliştirme','Software development'), l('Python ile API ve masaüstü uygulamaları, C ile sistem programlama ve C# ile web uygulamaları.','Python APIs and desktop applications, systems programming in C, and web development in C#.'), [['CarGallery','detay-car-gallery.html'],['FileSystem','detay-file-tools.html']]],
+    [l('Yazılım geliştirme','Software development'), l('Python ile API ve masaüstü uygulamaları, C ile sistem programlama ve C# ile web uygulamaları.','Python APIs and desktop applications, systems programming in C, and web development in C#.'), [['GradProject','detay-ai-rag.html'],['CarGallery','detay-car-gallery.html'],['FileSystem','detay-file-tools.html']]],
     [l('Veri tabanları ve veri yönetimi','Databases and data management'), l('SQL Server ile ilişkisel modelleme, Entity Framework ve dosya tabanlı veri saklama.','Relational modeling with SQL Server, Entity Framework, and file-based storage.'), [['CarGallery','detay-car-gallery.html'],['GradProject','detay-ai-rag.html']]]
   ]
 };
@@ -44,7 +44,7 @@ export const ui = {
   languageTR: l('Türkçe sürüm','Turkish version'),
   languageEN: l('İngilizce sürüm','English version'),
   experience: l('Profesyonel deneyim','Professional experience'),
-  featured: l('Öne Çıkan Çalışmalar','Featured Work'),
+  featured: l('Öne çıkan çalışmalar','Featured work'),
   navExperience: l('Deneyim','Experience'),
   navProjects: l('Projeler','Projects'),
   navSkills: l('Yetkinlikler','Skills'),

@@ -20,7 +20,7 @@ export default {
     ],diagram:{
       label:l('Tarayıcı FastAPI’ye bağlanır. FastAPI, Ollama’daki yönlendirici ve üreticileri çağırır; E5 ve NumPy araması dosya tabanlı indeksi kullanır.','The browser connects to FastAPI. FastAPI calls routing and generation models through Ollama. E5 and NumPy retrieval use the file-backed index.'),
       caption:l('FastAPI sorguyu, bilgi erişimini ve yerel model çağrılarını koordine eder. Vektör indeksi diskte saklanır.','FastAPI coordinates queries, retrieval, and local model calls. The vector index is stored on disk.'),
-      graph:{height:128,boxes:[[2,13,87,l('Tarayıcı','Browser')],[112,13,103,'FastAPI',true],[237,13,91,[l('Ollama','Ollama'),l('Router / üretici','Router / LLM')]],
+      graph:{height:128,boxes:[[2,13,87,l('Tarayıcı','Browser')],[112,13,103,'FastAPI',true],[237,13,91,['Ollama',l('Router / üretici','Router / LLM')],false,['Ollama','Router / LLM']],
         [112,82,103,'E5 + NumPy'],[237,82,91,'.npy / JSONL']],
         edges:['M89 31H110m-5-4 5 4-5 4','M215 31H235m-5-4 5 4-5 4','M164 49V80m-4-5 4 5 4-5','M215 100H235m-5-4 5 4-5 4'],
         notes:[]}
@@ -57,7 +57,7 @@ export default {
       label:l('Doğrudan Türkçe tek çağrıdır. Üretim ve çeviride İngilizce kaynaklı yanıt isteğe bağlı Türkçeye çevrilir. İkili sıralı akış aynı istemi A ve B modellerine sırayla gönderir.','Direct Turkish uses one call. Generate–Translate optionally translates the English source-grounded answer into Turkish. Dual Sequential sends the same prompt to models A and B in sequence.'),
       caption:l('Üç satır birbirinden bağımsız akışları gösterir. İkili üretimde B, A’nın yanıtı yerine aynı başlangıç istemini alır.','Each row is a separate workflow. In dual generation, B receives the same input prompt as A.'),
       graph:{height:159,boxes:[[2,4,104,'Direct Turkish'],[130,4,195,l('Üretici → Türkçe yanıt','Generator → Turkish answer'),true],
-        [2,60,104,['Generate','Translate']],[130,60,86,l('EN üretim','EN generation')],[241,60,84,[l('TR çeviri','TR translation'),l('İsteğe bağlı','Optional')]],
+        [2,60,104,['Generate','Translate']],[130,60,86,l('EN üretim','EN generation'),false,l('EN üretim','Generate EN')],[241,60,84,[l('TR çeviri','TR translation'),l('İsteğe bağlı','Optional')],false,[l('TR çeviri','Translate TR'),l('İsteğe bağlı','Optional')]],
         [2,116,104,'Dual Sequential'],[130,116,86,l('Üretici A','Generator A')],[241,116,84,l('Üretici B','Generator B')]],
         edges:['M106 22H128m-5-4 5 4-5 4','M106 78H128m-5-4 5 4-5 4',['M216 78H239m-5-4 5 4-5 4',true],'M106 134H128m-5-4 5 4-5 4','M216 134H239m-5-4 5 4-5 4']}
     },table:{
@@ -72,6 +72,7 @@ export default {
       l('Yönlendirme ve yanıt değerlendirmeleri istek ve konuşma kimliğiyle JSON kayıtlarına bağlanıyor. Sonraki RAG isteklerinde aynı konuşmadaki puanlar ve benzer sorulara ait yorumlar isteme rehberlik edebiliyor. Uyarlama istem düzeyinde gerçekleşiyor, model ağırlıkları sabit kalıyor.','Router and answer evaluations are linked to conversation and request IDs in JSON. On later RAG requests, ratings from the same conversation and comments on similar questions can guide the prompt. Adaptation happens at prompt level, with model weights unchanged.')
     ],diagram:{
       nodes:[l('Değerlendirme','Feedback'),l('Benzer sorgu','Similar query'),l('İstem uyarlama','Adapt prompt')],
+      mobileNodes:[l('Geri bildirim','Feedback'),l('Benzer sorgu','Similar query'),l('İstemi uyarla','Adapt prompt')],
       label:l('Kaydedilen değerlendirmeler, sonraki benzer sorularda üretim istemini uyarlamak için kullanılabilir.','Stored evaluations can inform the generation prompt for later similar questions.'),
       caption:l('Geri bildirim döngüsü benzer sorulara verilen puanları ve yorumları yeniden kullanır.','The feedback loop reuses ratings and comments on similar questions.')
     }},
@@ -80,7 +81,7 @@ export default {
       l('Yerel analizör geçmiş istekleri model ve yanıt üretim akışına göre grupluyor. Örnek sayısı, ortalama ve aralık gerçek kullanım günlüklerinin özetini verir.','The local analyzer groups historical requests by model and generation workflow and reports sample count, mean, and range for the recorded requests.')
     ]},
     {id:'calistirma',title:l('Yerel demo kapsamı','Local demo scope'),paragraphs:[
-      l('Demo Python ortamı, çalışan Ollama servisi, ilgili modeller ve hazır vektör indeksi ile yerelde açılıyor. E5 modeli, hazır indeks kullanıldığında da sorgu üretmek için gerekli. GitHub bağlantısındaki README kurulum ve API uç noktalarını belgeliyor.','The local demo requires a Python environment, a running Ollama service, the relevant models, and an existing vector index. E5 is still required to embed incoming queries. The repository README documents setup and API endpoints.')
+      l('Demo Python ortamı, çalışan Ollama servisi, ilgili modeller ve hazır vektör indeksi ile yerelde açılıyor. E5 modeli, hazır indeks kullanıldığında da sorgu vektörü üretmek için gerekli. Kurulum adımları ve API uç noktaları proje deposunda yer alıyor.','The local demo requires a Python environment, a running Ollama service, the relevant models, and an existing vector index. E5 is still required to embed incoming queries. Setup steps and API endpoints are available in the project repository.')
     ]}
   ]
 };

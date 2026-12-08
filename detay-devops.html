@@ -16,10 +16,16 @@
   <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
   <meta property="og:description" content="AlmaLinux tabanlı altı fiziksel cihaz üzerinde, üç control plane düğümü, iki worker düğümü ve HAProxy yük dengeleyicisiyle kurulan Kubernetes altyapısı.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-devops.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Bilgisayar Mühendisi. Sistem mühendisliği, yapay zekâ ve ağ teknolojileri.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
@@ -51,7 +57,7 @@
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
+          <ul role="list"><li>AlmaLinux</li><li>Kubernetes v1.33</li><li>kubeadm</li><li>containerd</li><li>etcd</li><li>HAProxy</li><li>Flannel</li></ul>
 <nav class="reading-nav" aria-label="Bu sayfada">
   <h2>Bu sayfada</h2>
   <a href="#detail-section-1">Çalışmanın amacı ve sorumluluk</a>
@@ -69,21 +75,29 @@
           </section>
           <section aria-labelledby="fiziksel-topoloji">
             <h2 id="fiziksel-topoloji">Fiziksel altyapı ve topoloji</h2>
-            <p>Altı fiziksel cihazın üçü Control Plane, ikisi Worker ve biri HAProxy için ayrıldı. Control Plane düğümleri kümenin yönetim bileşenlerini, Worker düğümleri uygulama iş yüklerini çalıştırdı. HAProxy istemcilere tek bir Kubernetes API adresi sundu.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl, ortak API adresine erişir. HAProxy tek fiziksel cihazdır ve TCP 6443 trafiğini üç Control Plane düğümüne dağıtır. İki Worker düğümü kümenin Flannel pod ağına katılır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>Kesintisiz çizgi API istek yolunu, kesikli çizgi Flannel pod ağını gösterir. kubectl burada yönetim istemcisini temsil eder.</figcaption></figure>
+            <p>Altı fiziksel cihazın üçü Control Plane, ikisi Worker ve biri HAProxy için ayrıldı. Control Plane düğümleri kümenin yönetim bileşenlerini, Worker düğümleri uygulama iş yüklerini çalıştırdı. HAProxy istemcilere tek bir Kubernetes API adresi sundu. Kubernetes v1.33 kümesinde stacked etcd kullanıldı. Her Control Plane düğümünde bir etcd üyesi çalıştı.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl, ortak API adresine erişir. HAProxy tek fiziksel cihazdır ve TCP 6443 trafiğini üç Control Plane düğümüne dağıtır. İki Worker düğümü kümenin Flannel pod ağına katılır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>Kesintisiz çizgi API istek yolunu, kesikli çizgi Flannel pod ağını gösterir. kubectl ayrı yönetim cihazında çalışır.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Linux ve sistem hazırlığı</h2>
             <p>Cihazlara AlmaLinux kurdum. Disk bölümlemesinde çalışma zamanı verileri için /var/lib, günlükler için /var/log ayrı bölümlere alındı. Statik ağ ayarları, düğüm adlarının çözümlenmesi için ana makine eşlemeleri ve SSH erişimi hazırlandı.</p>
-            <p>Küme kurulumu öncesinde işletim sistemi ön koşulları ve containerd servisi hazırlandı.</p>
+            <p>Kurulumdan önce overlay ve br_netfilter çekirdek modülleri etkinleştirildi. SELinux Permissive moduna alındı. Kubernetes servis portları için güvenlik duvarı kuralları düğüm rollerine göre düzenlendi. containerd çalışma zamanında SystemdCgroup=true ayarlandı.</p>
+<table class="project-table key-value-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Sysctl parametresi</th><th scope="col">Değer</th></tr></thead>
+<tbody>
+  <tr><th scope="row">net.bridge.bridge-nf-call-iptables</th><td>1</td></tr>
+  <tr><th scope="row">net.bridge.bridge-nf-call-ip6tables</th><td>1</td></tr>
+  <tr><th scope="row">net.ipv4.ip_forward</th><td>1</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Kubernetes kurulum süreci</h2>
-            <p>İlk Control Plane düğümünü kubeadm ile başlattım. HAProxy, ortak uç noktadaki TCP 6443 isteklerini Control Plane düğümlerine dağıtacak şekilde yapılandırıldı. Diğer Control Plane ve Worker düğümleri bu uç nokta üzerinden kümeye katıldı. Flannel CNI düğümler arası pod ağını sağladı.</p>
+            <p>İlk Control Plane düğümünü kubeadm ile başlattım. HAProxy, mode tcp ile ortak uç noktadaki TCP 6443 isteklerini TLS’i sonlandırmadan Katman 4’te Control Plane düğümlerine yönlendirdi. Diğer Control Plane ve Worker düğümleri bu uç nokta üzerinden kümeye katıldı. Flannel CNI düğümler arası pod ağını sağladı.</p>
           </section>
           <section aria-labelledby="sinirlar">
             <h2 id="sinirlar">Kurulum sonucu</h2>
-            <p>Beş Kubernetes düğümü ortak API uç noktası üzerinden çalıştı. Küme kubectl ile yönetildi ve HAProxy, API trafiğini üç Control Plane düğümüne dağıttı. Tek HAProxy cihazı, ortak API erişimi için tek hata noktası olarak kaldı.</p>
+            <p>Beş Kubernetes düğümü ortak API uç noktası üzerinden çalıştı. Küme ayrı bir yönetim cihazından kubectl ile yönetildi ve doğrulandı. Üç üyeli etcd kümesi çoğunluk için iki üyeye ihtiyaç duyar. Bir üye kaybedildiğinde kalan iki üye çoğunluğu koruyabilir. Tek HAProxy cihazı, ortak API erişimi için tek hata noktası olarak kaldı.</p>
           </section>
         </div>
       </div>

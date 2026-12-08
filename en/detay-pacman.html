@@ -16,10 +16,16 @@
   <meta property="og:title" content="PackmanGame — Graphics programming in C | Furkan Yılmaz">
   <meta property="og:description" content="Three separate C implementations of a maze game using a terminal renderer, SDL2, and OpenGL.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-pacman.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Computer Engineer. Systems engineering, AI, and networking.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="../assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
@@ -56,7 +62,7 @@
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
   <a href="#detail-section-1">Three independent rendering approaches</a>
-  <a href="#detail-section-2">Game state and timing</a>
+  <a href="#detail-section-2">Game state and mechanics</a>
   <a href="#grafik-zamanlama">Rendering and timing</a>
   <a href="#detail-section-3">Build and verification scope</a>
 </nav>
@@ -75,7 +81,7 @@
 <figure class="project-figure"><img src="../assets/sdl2-gameplay.jpg" width="482" height="266" loading="lazy" alt="SDL2 window showing a blue maze, yellow player, red ghost, and score at the bottom."><figcaption>SDL2 build running under Cygwin/X11. <a href="https://github.com/frk4nyilamaz/pacman-graphics-lab/blob/main/docs/screenshots/sdl2-gameplay.jpg">Screenshot source</a></figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Game state and timing</h2>
+            <h2 id="detail-section-2">Game state and mechanics</h2>
             <p>The game uses ten distinct 20 × 10 mazes. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.</p>
           </section>
           <section aria-labelledby="grafik-zamanlama">
@@ -85,7 +91,7 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Build and verification scope</h2>
-            <p>The README records separate GCC builds under Cygwin for the terminal, SDL2, and OpenGL versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.</p>
+            <p>The terminal, SDL2, and OpenGL versions were built separately with GCC under Cygwin. Terminal input and SDL2 gameplay were checked interactively. The OpenGL build and game logic were checked without opening a graphics context. The score resets at each level transition.</p>
           </section>
         </div>
       </div>

@@ -16,10 +16,16 @@
   <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
   <meta property="og:description" content="Kubernetes infrastructure on six physical AlmaLinux machines: three control plane nodes, two workers, and one HAProxy load balancer.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-devops.html">
+  <meta property="og:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Furkan Yılmaz — Computer Engineer. Systems engineering, AI, and networking.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://frk4nyilamaz.github.io/assets/portfolio-share.png">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
+  <link rel="stylesheet" href="../assets/common.css?v=870744ad09">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
@@ -51,7 +57,7 @@
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Technologies</h2>
-          <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
+          <ul role="list"><li>AlmaLinux</li><li>Kubernetes v1.33</li><li>kubeadm</li><li>containerd</li><li>etcd</li><li>HAProxy</li><li>Flannel</li></ul>
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
   <a href="#detail-section-1">Project goal and responsibilities</a>
@@ -69,21 +75,29 @@
           </section>
           <section aria-labelledby="fiziksel-topoloji">
             <h2 id="fiziksel-topoloji">Physical infrastructure and topology</h2>
-            <p>Of the six physical machines, three hosted the control plane, two ran worker workloads, and one ran HAProxy. The control plane nodes hosted the cluster management components. HAProxy provided clients with a shared Kubernetes API endpoint.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl accesses the shared API endpoint. One HAProxy appliance distributes TCP 6443 traffic to three control plane nodes. Two workers join the cluster’s Flannel pod network." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>The solid line shows the API request path. The dashed line represents the Flannel pod network. kubectl denotes the management client.</figcaption></figure>
+            <p>Of the six physical machines, three hosted the control plane, two ran worker workloads, and one ran HAProxy. The control plane nodes hosted the cluster management components. HAProxy provided one shared Kubernetes API endpoint. The Kubernetes v1.33 cluster used stacked etcd, with one etcd member on each control plane node.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl accesses the shared API endpoint. One HAProxy appliance distributes TCP 6443 traffic to three control plane nodes. Two workers join the cluster’s Flannel pod network." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>The solid line shows the API request path. The dashed line represents the Flannel pod network. kubectl runs on a separate management machine.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Linux and system preparation</h2>
             <p>I installed AlmaLinux on the machines. Disk partitioning set aside separate volumes for runtime data under /var/lib and logs under /var/log. I configured static networking, host mappings for node names, and SSH access.</p>
-            <p>Before bootstrapping the cluster, the operating system prerequisites and the containerd service were prepared.</p>
+            <p>Before setup, the overlay and br_netfilter kernel modules were enabled, SELinux was set to Permissive, and firewall rules for Kubernetes service ports were configured according to node role. The containerd runtime used SystemdCgroup=true.</p>
+<table class="project-table key-value-table" aria-labelledby="detail-section-2">
+<thead><tr><th scope="col">Sysctl parameter</th><th scope="col">Value</th></tr></thead>
+<tbody>
+  <tr><th scope="row">net.bridge.bridge-nf-call-iptables</th><td>1</td></tr>
+  <tr><th scope="row">net.bridge.bridge-nf-call-ip6tables</th><td>1</td></tr>
+  <tr><th scope="row">net.ipv4.ip_forward</th><td>1</td></tr>
+</tbody>
+</table>
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Kubernetes setup</h2>
-            <p>I bootstrapped the first control plane node with kubeadm. HAProxy was configured to distribute TCP 6443 requests from the shared endpoint to the control plane nodes. The remaining control plane nodes and workers joined through that endpoint. Flannel CNI provided cross-node pod networking.</p>
+            <p>I bootstrapped the first control plane node with kubeadm. HAProxy used mode tcp for Layer 4 forwarding from the shared TCP 6443 endpoint to the control plane nodes without terminating TLS. The remaining control plane nodes and workers joined through that endpoint. Flannel CNI provided cross-node pod networking.</p>
           </section>
           <section aria-labelledby="sinirlar">
             <h2 id="sinirlar">Setup outcome</h2>
-            <p>Five Kubernetes nodes operated through the shared API endpoint. The cluster was managed with kubectl, and HAProxy distributed API traffic across three control plane nodes. The single HAProxy appliance remained a single point of failure for shared API access.</p>
+            <p>Five Kubernetes nodes operated through the shared API endpoint. I used kubectl from a separate management machine to administer and verify the cluster. Three-member etcd requires two members for quorum, allowing the cluster to tolerate the loss of one etcd member. The single HAProxy appliance remained a single point of failure for shared API access.</p>
           </section>
         </div>
       </div>

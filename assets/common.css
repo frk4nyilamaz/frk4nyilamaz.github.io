@@ -520,6 +520,14 @@ button { font: inherit; }
 }
 .diagram-node-accent + text { fill: var(--on-primary); }
 
+.diagram-label-mobile { display: none; }
+
+@media (max-width: 40rem) {
+  .engineering-svg text, .engineering-svg .diagram-note { font-size: 12.5px; }
+  .diagram-label-desktop { display: none; }
+  .diagram-label-mobile { display: inline; }
+}
+
 .flow-figure {
   margin: .95rem 0 0;
 }
@@ -567,6 +575,8 @@ button { font: inherit; }
   background: var(--stripe);
 }
 
+
+.key-value-table tbody th { width: 80%; }
 
 .numeric-table tbody th {
   width: 42%;
