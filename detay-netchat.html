@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tkinter istemcileri arasında metin ve kayıtlı ses ileten, sohbet geçmişini yerelde tutan TCP uygulaması.">
+  <meta name="theme-color" content="#f7f8f4">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz">
+  <meta property="og:description" content="Tkinter istemcileri arasında metin ve kayıtlı ses ileten, sohbet geçmişini yerelde tutan TCP uygulaması.">
+  <title>Yerel ağda masaüstü mesajlaşma | Furkan Yılmaz</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/common.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="index.html" class="wordmark">
+        <span class="wordmark-symbol" aria-hidden="true">FY</span>
+        <span>Furkan Yılmaz</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#devops">Deneyim</a>
+      </nav>
+    </div>
+  </header>
+  <main id="icerik" tabindex="-1" class="shell detail">
+    <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Tüm projeler</a>
+    <article aria-labelledby="detail-title">
+      <header class="detail-header">
+        <p class="eyebrow">Ağ programlama</p>
+        <h1 id="detail-title">Yerel ağda masaüstü mesajlaşma</h1>
+        <p class="detail-intro">Aynı yerel ağdaki kullanıcıları merkezi bir TCP sunucusunda buluşturan masaüstü uygulaması. Ortak sohbet, bire bir mesaj, kısa ses kayıtları ve dosya iletimi tek arayüzde toplanıyor.</p>
+      </header>
+      <div class="detail-layout">
+        <aside class="detail-meta" aria-labelledby="tech-title">
+          <h2 id="tech-title">Teknolojiler</h2>
+          <ul role="list">
+            <li>Python</li>
+            <li>TCP soketleri</li>
+            <li>Tkinter</li>
+            <li>PyAudio</li>
+            <li>JSON</li>
+          </ul>
+          <a class="button button-primary" href="https://github.com/frk4nyilamaz/lan-chat-app-dekstop">GitHub’da incele <span aria-hidden="true">↗</span></a>
+        </aside>
+        <div class="detail-body">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">İstemci ve sunucu</h2>
+            <p>Sunucu her bağlantı için ayrı bir iş parçacığı açıyor ve aktif kullanıcıları izliyor. Tkinter istemcisi gelen iletileri bir kuyruğa alıyor. Ekran güncellemelerini arayüzün ana döngüsü işliyor.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Sohbet ve yerel geçmiş</h2>
+            <p>Genel ve özel metin mesajları aynı merkezi sunucu üzerinden iletiliyor. Bire bir görüşmelerin geçmişi istemcide JSON, ses kayıtları ise WAV dosyaları olarak saklanıyor.</p>
+          </section>
+          <section aria-labelledby="detail-section-3">
+            <h2 id="detail-section-3">Dosya iletiminin kapsamı</h2>
+            <p>Dosya aktarımı modunda sunucu, kendi çalışma dizininde bulunan bir dosyayı seçilen kullanıcıya iletiyor. Oturumlar takma ada dayanıyor ve uygulama güvenilen bir yerel ağ için tasarlandı.</p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Furkan Yılmaz</span>
+      <nav aria-label="Profil bağlantıları">
+        <a href="https://github.com/frk4nyilamaz">GitHub</a>
+        <a href="https://www.linkedin.com/in/furkancs">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
