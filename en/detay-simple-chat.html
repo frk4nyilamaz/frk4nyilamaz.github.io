@@ -19,16 +19,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-simple-chat.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -52,18 +55,19 @@
 <a href="https://github.com/frk4nyilamaz/simpleChat" class="button button-primary">View on GitHub</a>
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
-  <a href="#detail-section-1">Connections and shared state</a>
-  <a href="#detail-section-2">Messages and commands</a>
-  <a href="#detail-section-3">Rate limits and monitoring</a>
+  <a href="#detail-section-1">Connection management and concurrency</a>
+  <a href="#detail-section-2">Messaging protocol and commands</a>
+  <a href="#detail-section-3">Traffic management</a>
+  <a href="#sistem-gozlemi">System monitoring</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Connections and shared state</h2>
+            <h2 id="detail-section-1">Connection management and concurrency</h2>
             <p>The server assigns a thread to each connection. Locks protect the user list and counters. A background receiver lets clients keep typing while messages arrive. Join and leave events are announced to the shared channel.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Messages and commands</h2>
+            <h2 id="detail-section-2">Messaging protocol and commands</h2>
             <p>The server assigns a fresh nickname when a name is already taken. Messages without an explicit recipient go to public chat.</p>
 <table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Input</th><th scope="col">Action</th></tr></thead>
@@ -76,14 +80,18 @@
 </table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Rate limits and monitoring</h2>
-            <p>Clients are limited to one message per second. The first two violations trigger warnings, and the third terminates the connection. Every five seconds the server reports connected users, total messages, and sender statistics. Events are written to log.txt.</p>
+            <h2 id="detail-section-3">Traffic management</h2>
+            <p>The server tracks each user’s last message time and violation count. Each user is limited to one message per second. The first two violations trigger warnings, and the third terminates the connection.</p>
+          </section>
+          <section aria-labelledby="sistem-gozlemi">
+            <h2 id="sistem-gozlemi">System monitoring</h2>
+            <p>Every five seconds, the server reports active users, total message count, and per-user sending activity. Connection and message events are written to log.txt with timestamps.</p>
             <p>The documented demo runs one server and several terminal clients on the same computer. The five-second output summarizes application activity. The project documents no maximum connection capacity.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

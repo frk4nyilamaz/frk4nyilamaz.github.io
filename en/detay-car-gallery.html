@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CarGallery — Dealership management | Furkan Yılmaz</title>
-  <meta name="description" content="Vehicle, buyer, and seller records with ASP.NET MVC 5 and SQL Server.">
+  <meta name="description" content="An academic vehicle and customer management application built around relational database design, MVC, and ORM-based data access.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-car-gallery.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="CarGallery — Dealership management | Furkan Yılmaz">
-  <meta property="og:description" content="Vehicle, buyer, and seller records with ASP.NET MVC 5 and SQL Server.">
+  <meta property="og:description" content="An academic vehicle and customer management application built around relational database design, MVC, and ORM-based data access.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-car-gallery.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-car-gallery.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -48,46 +51,56 @@
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Technologies</h2>
-          <ul role="list"><li>C#</li><li>ASP.NET MVC 5.2.9</li><li>.NET Framework 4.7.2</li><li>Entity Framework 5.0.0</li><li>SQL Server</li><li>Razor</li></ul>
+          <ul role="list"><li>C#</li><li>ASP.NET MVC 5.2.9</li><li>.NET Framework 4.7.2</li><li>Entity Framework 5.0.0</li><li>SQL Server</li><li>Razor 3.2.9</li></ul>
 <a href="https://github.com/frk4nyilamaz/auto-gallery-mvc" class="button button-primary">View on GitHub</a>
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
   <a href="#detail-section-1">Vehicle and customer records</a>
-  <a href="#detail-section-2">MVC and Database-First data access</a>
-  <a href="#veri-modeli">Relational data model</a>
-  <a href="#detail-section-3">Inventory management and prototype scope</a>
+  <a href="#detail-section-2">MVC request flow</a>
+  <a href="#veri-erisimi">ORM and parameterized data access</a>
+  <a href="#veri-modeli">Relational database design</a>
+  <a href="#detail-section-3">Record management and business rules</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Vehicle and customer records</h2>
-            <p>The inventory lists make, model, price, sale status, and related customers. Buyer and seller views filter the same people table by role. Record management shares a Razor layout.</p>
+            <p>Separate screens handle creation, listing, editing, and deletion of vehicle and customer records. The inventory shows make, model, price, sale status, and related people. Buyer and seller views filter a shared People table by role.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">MVC and Database-First data access</h2>
-            <p>ASP.NET MVC 5.2.9 runs on .NET Framework 4.7.2. The Entity Framework 5.0.0 model is generated from Deneme.edmx, which describes the existing SQL Server schema. The controller uses DbContext for standard CRUD and parameterized SQL for selected queries and updates.</p>
+            <h2 id="detail-section-2">MVC request flow</h2>
+            <p>HomeController handles the HTTP request, accesses the model, and supplies data to a Razor view. The views share a common layout. Record operations use Post-Redirect-Get to take the browser back to the appropriate listing after a form POST.</p>
 <figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HomeController handles requests from the Razor interface and accesses SQL Server through Entity Framework and parameterized SQL." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Razor</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">HomeController</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">SQL Server</text></svg></div><figcaption>HomeController coordinates the request between the view and the Database-First data model.</figcaption></figure>
           </section>
+          <section aria-labelledby="veri-erisimi">
+            <h2 id="veri-erisimi">ORM and parameterized data access</h2>
+            <p>ASP.NET MVC 5.2.9 runs on .NET Framework 4.7.2. The Entity Framework 5.0.0 model is generated from Deneme.edmx, which describes the existing SQL Server schema. The controller uses DbContext for standard CRUD and parameterized SQL for selected queries and updates.</p>
+          </section>
           <section aria-labelledby="veri-modeli">
-            <h2 id="veri-modeli">Relational data model</h2>
+            <h2 id="veri-modeli">Relational database design</h2>
+            <p>People entries are classified through State. BuyerId and SellerId in Cars may reference separate People records. Transactions and Sales store the vehicle ID and the IDs of the parties.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="State classifies people. Cars and Transactions reference People for buyers and sellers, and Transactions also references Cars." viewBox="0 0 330 122" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M86 26H111"/><path class="diagram-line" d="M209 26H239"/><path class="diagram-line" d="M160 44V79"/><path class="diagram-line" d="M280 44V62H239V79"/><rect class="diagram-node" x="8" y="8" width="78" height="36" rx="5"/><text x="47" y="26">State</text><rect class="diagram-node diagram-node-accent" x="111" y="8" width="98" height="36" rx="5"/><text x="160" y="26">People</text><rect class="diagram-node" x="239" y="8" width="83" height="36" rx="5"/><text x="280.5" y="26">Cars</text><rect class="diagram-node" x="144" y="79" width="115" height="36" rx="5"/><text x="201.5" y="97">Transactions</text><text class="diagram-note" x="245" y="65">CarId</text></svg></div><figcaption>Main relationships in the EDMX model. Cars and Transactions use distinct People references for buyer and seller.</figcaption></figure>
 <table class="project-table" aria-labelledby="veri-modeli">
 <thead><tr><th scope="col">Table</th><th scope="col">Role</th></tr></thead>
 <tbody>
   <tr><th scope="row">Cars</th><td>Inventory with separate buyer and seller references.</td></tr>
   <tr><th scope="row">People</th><td>Shared person records for buyers and sellers.</td></tr>
   <tr><th scope="row">State</th><td>Classifies people as buyers or sellers.</td></tr>
-  <tr><th scope="row">Transactions</th><td>Transaction data for the prototype sales flow.</td></tr>
+  <tr><th scope="row">Transactions</th><td>Vehicle, buyer, seller, transaction date, and price.</td></tr>
+  <tr><th scope="row">Sales</th><td>Separate sales table in the model. The current controller does not use it.</td></tr>
+  <tr><th scope="row">Users</th><td>Account records queried by the login form.</td></tr>
 </tbody>
 </table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Inventory management and prototype scope</h2>
+            <h2 id="detail-section-3">Record management and business rules</h2>
+            <p>Creating a vehicle records its acceptance date. Editing updates vehicle attributes and price. Marking it as sold sets the sale date, and marking it as unsold clears that field. A separate role field controls customer classification.</p>
             <p>The login form looks up a user record. Authenticated sessions and page authorization are not implemented. Field names in purchase and sale forms do not match some controller parameters. A local demo requires manually setting up the SQL Server schema described in the README.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

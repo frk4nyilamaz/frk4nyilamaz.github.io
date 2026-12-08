@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes HA Cluster | Furkan Yılmaz</title>
-  <meta name="description" content="AlmaLinux üzerinde 3 Master Node, 2 Worker Node ve ayrı bir HAProxy yük dengeleyiciyle kurulan fiziksel küme.">
+  <meta name="description" content="AlmaLinux tabanlı altı fiziksel cihaz üzerinde, üç control plane düğümü, iki worker düğümü ve HAProxy yük dengeleyicisiyle kurulan Kubernetes altyapısı.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-devops.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
-  <meta property="og:description" content="AlmaLinux üzerinde 3 Master Node, 2 Worker Node ve ayrı bir HAProxy yük dengeleyiciyle kurulan fiziksel küme.">
+  <meta property="og:description" content="AlmaLinux tabanlı altı fiziksel cihaz üzerinde, üç control plane düğümü, iki worker düğümü ve HAProxy yük dengeleyicisiyle kurulan Kubernetes altyapısı.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-devops.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-devops.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -41,9 +44,9 @@
     <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Staj · Altyapı projesi</p>
+        <p class="eyebrow">Staj · Altyapı vaka analizi</p>
         <h1 id="detail-title">Kubernetes HA Cluster</h1>
-        <p class="detail-intro">ALTAY Yazılım’daki uzun dönem stajımda, mentor eşliğinde fiziksel makineleri hazırlayarak çok düğümlü bir Kubernetes kümesinin uçtan uca kurulumunda görev aldım.</p>
+        <p class="detail-intro">ALTAY Yazılım’daki uzun dönem stajımda fiziksel Kubernetes altyapısının hazırlık, kurulum ve devreye alma adımlarını üstlendim.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
@@ -51,34 +54,41 @@
           <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
 <nav class="reading-nav" aria-label="Bu sayfada">
   <h2>Bu sayfada</h2>
-  <a href="#detail-section-1">Amaç ve fiziksel topoloji</a>
-  <a href="#detail-section-2">Linux ve ağ hazırlığı</a>
-  <a href="#detail-section-3">API uç noktası ve küme kurulumu</a>
-  <a href="#sinirlar">Kurulum sonucu ve erişilebilirlik sınırı</a>
+  <a href="#detail-section-1">Çalışmanın amacı ve sorumluluk</a>
+  <a href="#fiziksel-topoloji">Fiziksel altyapı ve topoloji</a>
+  <a href="#detail-section-2">Linux ve sistem hazırlığı</a>
+  <a href="#detail-section-3">Kubernetes kurulum süreci</a>
+  <a href="#sinirlar">Kurulum sonucu</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Amaç ve fiziksel topoloji</h2>
-            <p>Küme yönetimi üç Master Node arasında dağıtıldı. İki Worker Node uygulama iş yüklerini çalıştırdı. Ayrı bir fiziksel cihazdaki HAProxy, Kubernetes API trafiğini Master Node’lara yönlendirdi.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HAProxy, Kubernetes API trafiğini 3 Master Node arasında dağıtır. Uygulama iş yükleri 2 Worker Node üzerinde çalışır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Master Node ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">Worker Node ×2</text></svg></div><figcaption>Beş Kubernetes düğümü ve bir ayrı yük dengeleyici. Toplam altı fiziksel cihaz.</figcaption></figure>
+            <h2 id="detail-section-1">Çalışmanın amacı ve sorumluluk</h2>
+            <p>Mentor rehberliğinde, fiziksel cihazlar üzerinde yüksek erişilebilir control plane mimarisine sahip bir Kubernetes kümesinin uçtan uca kurulumunu gerçekleştirdim.</p>
+            <p>Kurulum kapsamı AlmaLinux sistem hazırlığı, düğümler arası ağ ve SSH erişimi, ortak API uç noktasının yapılandırılması ve düğümlerin kümeye alınmasıydı.</p>
+          </section>
+          <section aria-labelledby="fiziksel-topoloji">
+            <h2 id="fiziksel-topoloji">Fiziksel altyapı ve topoloji</h2>
+            <p>Altı fiziksel cihazın üçü Control Plane, ikisi Worker ve biri HAProxy için ayrıldı. Control Plane düğümleri kümenin yönetim bileşenlerini, Worker düğümleri uygulama iş yüklerini çalıştırdı. HAProxy istemcilere tek bir Kubernetes API adresi sundu.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl, ortak API adresine erişir. HAProxy tek fiziksel cihazdır ve TCP 6443 trafiğini üç Control Plane düğümüne dağıtır. İki Worker düğümü kümenin Flannel pod ağına katılır." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>Kesintisiz çizgi API istek yolunu, kesikli çizgi Flannel pod ağını gösterir. kubectl burada yönetim istemcisini temsil eder.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Linux ve ağ hazırlığı</h2>
-            <p>Mentor eşliğinde AlmaLinux kurulumuna, statik ağ ayarlarına ve SSH erişiminin hazırlanmasına katıldım. Düğümlerin birbirine erişebilmesi için ana makine eşlemeleri düzenlendi. Çalışma zamanı verileri için /var/lib, günlükler için /var/log ayrı bölümlere alındı.</p>
+            <h2 id="detail-section-2">Linux ve sistem hazırlığı</h2>
+            <p>Cihazlara AlmaLinux kurdum. Disk bölümlemesinde çalışma zamanı verileri için /var/lib, günlükler için /var/log ayrı bölümlere alındı. Statik ağ ayarları, düğüm adlarının çözümlenmesi için ana makine eşlemeleri ve SSH erişimi hazırlandı.</p>
+            <p>Küme kurulumu öncesinde işletim sistemi ön koşulları ve containerd servisi hazırlandı.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">API uç noktası ve küme kurulumu</h2>
-            <p>Containerd hazırlandıktan sonra ilk Master Node kubeadm ile başlatıldı. Ortak Kubernetes API adresi HAProxy üzerinden tanımlandı. Yük dengeleyici TCP 6443 isteklerini Master Node’lara iletiyordu. Diğer Master Node’lar ve Worker Node’lar bu uç nokta üzerinden kümeye katıldı. Flannel, düğümler arasındaki pod ağını sağladı.</p>
+            <h2 id="detail-section-3">Kubernetes kurulum süreci</h2>
+            <p>İlk Control Plane düğümünü kubeadm ile başlattım. HAProxy, ortak uç noktadaki TCP 6443 isteklerini Control Plane düğümlerine dağıtacak şekilde yapılandırıldı. Diğer Control Plane ve Worker düğümleri bu uç nokta üzerinden kümeye katıldı. Flannel CNI düğümler arası pod ağını sağladı.</p>
           </section>
           <section aria-labelledby="sinirlar">
-            <h2 id="sinirlar">Kurulum sonucu ve erişilebilirlik sınırı</h2>
-            <p>Kurulumda küme düğümleri ortak API adresine bağlandı ve küme kubectl ile yönetildi. HAProxy, API trafiğini üç Master Node arasında dağıtır. Tek HAProxy cihazı ise ortak API adresi için tek hata noktası olarak kalır. Arıza devri süreleri ve uçtan uca erişilebilirlik için belgelenmiş ölçüm bulunmuyor.</p>
+            <h2 id="sinirlar">Kurulum sonucu</h2>
+            <p>Beş Kubernetes düğümü ortak API uç noktası üzerinden çalıştı. Küme kubectl ile yönetildi ve HAProxy, API trafiğini üç Control Plane düğümüne dağıttı. Tek HAProxy cihazı, ortak API erişimi için tek hata noktası olarak kaldı.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

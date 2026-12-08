@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kubernetes HA Cluster | Furkan Yılmaz</title>
-  <meta name="description" content="A bare-metal AlmaLinux cluster with three Master Nodes, two Worker Nodes, and a dedicated HAProxy load balancer.">
+  <meta name="description" content="Kubernetes infrastructure on six physical AlmaLinux machines: three control plane nodes, two workers, and one HAProxy load balancer.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-devops.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="Kubernetes HA Cluster | Furkan Yılmaz">
-  <meta property="og:description" content="A bare-metal AlmaLinux cluster with three Master Nodes, two Worker Nodes, and a dedicated HAProxy load balancer.">
+  <meta property="og:description" content="Kubernetes infrastructure on six physical AlmaLinux machines: three control plane nodes, two workers, and one HAProxy load balancer.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-devops.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-devops.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -41,9 +44,9 @@
     <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Internship · Infrastructure project</p>
+        <p class="eyebrow">Internship · Infrastructure case study</p>
         <h1 id="detail-title">Kubernetes HA Cluster</h1>
-        <p class="detail-intro">During my long-term internship at ALTAY Yazılım, I worked with a mentor to prepare physical machines and set up a multi-node Kubernetes cluster end to end.</p>
+        <p class="detail-intro">During my long-term internship at ALTAY Yazılım, I prepared the physical machines, installed the cluster, and brought the Kubernetes infrastructure into service.</p>
       </header>
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
@@ -51,34 +54,41 @@
           <ul role="list"><li>AlmaLinux</li><li>kubeadm</li><li>containerd</li><li>HAProxy</li><li>Flannel</li></ul>
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
-  <a href="#detail-section-1">Goal and physical topology</a>
-  <a href="#detail-section-2">Linux and network preparation</a>
-  <a href="#detail-section-3">API endpoint and cluster setup</a>
-  <a href="#sinirlar">Setup outcome and availability boundary</a>
+  <a href="#detail-section-1">Project goal and responsibilities</a>
+  <a href="#fiziksel-topoloji">Physical infrastructure and topology</a>
+  <a href="#detail-section-2">Linux and system preparation</a>
+  <a href="#detail-section-3">Kubernetes setup</a>
+  <a href="#sinirlar">Setup outcome</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Goal and physical topology</h2>
-            <p>Three Master Nodes managed the cluster, and two Worker Nodes ran application workloads. HAProxy ran on a separate physical machine and distributed Kubernetes API traffic across the Master Nodes.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="HAProxy distributes Kubernetes API traffic across three Master Nodes. Two Worker Nodes run application workloads." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M215 55v19"/><rect class="diagram-node diagram-node-accent" x="4" y="18" width="102" height="36" rx="5"/><text x="55" y="36">HAProxy ×1</text><rect class="diagram-node" x="132" y="18" width="166" height="36" rx="5"/><text x="215" y="36">Master Node ×3</text><rect class="diagram-node" x="132" y="74" width="166" height="36" rx="5"/><text x="215" y="92">Worker Node ×2</text></svg></div><figcaption>Five Kubernetes nodes plus one dedicated load balancer, for six physical machines.</figcaption></figure>
+            <h2 id="detail-section-1">Project goal and responsibilities</h2>
+            <p>Under my mentor&#39;s guidance, I carried out the end-to-end setup of a Kubernetes cluster with a highly available control plane on physical hardware.</p>
+            <p>The work covered AlmaLinux preparation, network and SSH access between nodes, shared API endpoint configuration, and joining the nodes to the cluster.</p>
+          </section>
+          <section aria-labelledby="fiziksel-topoloji">
+            <h2 id="fiziksel-topoloji">Physical infrastructure and topology</h2>
+            <p>Of the six physical machines, three hosted the control plane, two ran worker workloads, and one ran HAProxy. The control plane nodes hosted the cluster management components. HAProxy provided clients with a shared Kubernetes API endpoint.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="kubectl accesses the shared API endpoint. One HAProxy appliance distributes TCP 6443 traffic to three control plane nodes. Two workers join the cluster’s Flannel pod network." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M79 30H96m-5-4 5 4-5 4"/><path class="diagram-line" d="M197 30H214m-5-4 5 4-5 4"/><path class="diagram-line diagram-secondary" d="M272 48V74"/><rect class="diagram-node" x="2" y="12" width="77" height="36" rx="5"/><text x="40.5" y="30">kubectl</text><rect class="diagram-node diagram-node-accent" x="98" y="12" width="99" height="36" rx="5"/><text x="147.5" y="30">HAProxy ×1</text><rect class="diagram-node" x="216" y="12" width="112" height="36" rx="5"/><text x="272" y="30">Control Plane ×3</text><rect class="diagram-node" x="216" y="74" width="112" height="36" rx="5"/><text x="272" y="92">Worker ×2</text><text class="diagram-note" x="147" y="64">TCP 6443</text><text class="diagram-note" x="204" y="62">Flannel</text></svg></div><figcaption>The solid line shows the API request path. The dashed line represents the Flannel pod network. kubectl denotes the management client.</figcaption></figure>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Linux and network preparation</h2>
-            <p>Working with a mentor, I helped install AlmaLinux, set static network configuration, and prepare SSH access. Host mappings gave the nodes consistent names for reaching one another. Runtime data under /var/lib and logs under /var/log were assigned separate partitions.</p>
+            <h2 id="detail-section-2">Linux and system preparation</h2>
+            <p>I installed AlmaLinux on the machines. Disk partitioning set aside separate volumes for runtime data under /var/lib and logs under /var/log. I configured static networking, host mappings for node names, and SSH access.</p>
+            <p>Before bootstrapping the cluster, the operating system prerequisites and the containerd service were prepared.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">API endpoint and cluster setup</h2>
-            <p>Once containerd was configured, kubeadm bootstrapped the first Master Node. HAProxy provided the shared Kubernetes API endpoint and forwarded TCP traffic on port 6443 to the Master Nodes. The remaining Master Nodes and Worker Nodes joined through that endpoint. Flannel provided the cross-node pod network.</p>
+            <h2 id="detail-section-3">Kubernetes setup</h2>
+            <p>I bootstrapped the first control plane node with kubeadm. HAProxy was configured to distribute TCP 6443 requests from the shared endpoint to the control plane nodes. The remaining control plane nodes and workers joined through that endpoint. Flannel CNI provided cross-node pod networking.</p>
           </section>
           <section aria-labelledby="sinirlar">
-            <h2 id="sinirlar">Setup outcome and availability boundary</h2>
-            <p>The nodes joined through the shared API endpoint, and the cluster was managed with kubectl. HAProxy has three Master Nodes available as API targets. The single HAProxy appliance remains a single point of failure for the shared endpoint. Failover timing and end-to-end availability figures were not recorded in the available documentation.</p>
+            <h2 id="sinirlar">Setup outcome</h2>
+            <p>Five Kubernetes nodes operated through the shared API endpoint. The cluster was managed with kubectl, and HAProxy distributed API traffic across three control plane nodes. The single HAProxy appliance remained a single point of failure for shared API access.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

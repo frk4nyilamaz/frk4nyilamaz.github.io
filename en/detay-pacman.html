@@ -19,16 +19,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-pacman.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -54,6 +57,7 @@
   <h2>On this page</h2>
   <a href="#detail-section-1">Three independent rendering approaches</a>
   <a href="#detail-section-2">Game state and timing</a>
+  <a href="#grafik-zamanlama">Rendering and timing</a>
   <a href="#detail-section-3">Build and verification scope</a>
 </nav>
         </aside>
@@ -72,17 +76,21 @@
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Game state and timing</h2>
-            <p>The maze is a 20 × 10 grid. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.</p>
+            <p>The game uses ten distinct 20 × 10 mazes. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.</p>
+          </section>
+          <section aria-labelledby="grafik-zamanlama">
+            <h2 id="grafik-zamanlama">Rendering and timing</h2>
+            <p>The terminal version uses POSIX termios for input and ANSI sequences to update the display. SDL2 draws the maze and game entities as colored shapes. The OpenGL version opens its window through SDL2 and renders 2D geometry, including the player’s animated mouth.</p>
             <p>The terminal version schedules ghost movement after every five processed gameplay inputs. The graphical versions attempt the same step every five gameplay frames, so the window loop affects timing.</p>
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Build and verification scope</h2>
-            <p>The README records separate Cygwin builds for all three versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.</p>
+            <p>The README records separate GCC builds under Cygwin for the terminal, SDL2, and OpenGL versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

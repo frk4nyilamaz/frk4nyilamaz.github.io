@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CarGallery — Oto galeri yönetimi | Furkan Yılmaz</title>
-  <meta name="description" content="ASP.NET MVC 5 ve SQL Server ile araç, alıcı ve satıcı kayıtları.">
+  <meta name="description" content="İlişkisel veri tabanı tasarımı, MVC mimarisi ve ORM tabanlı veri yönetimi üzerine geliştirilen akademik araç ve müşteri yönetim uygulaması.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-car-gallery.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="CarGallery — Oto galeri yönetimi | Furkan Yılmaz">
-  <meta property="og:description" content="ASP.NET MVC 5 ve SQL Server ile araç, alıcı ve satıcı kayıtları.">
+  <meta property="og:description" content="İlişkisel veri tabanı tasarımı, MVC mimarisi ve ORM tabanlı veri yönetimi üzerine geliştirilen akademik araç ve müşteri yönetim uygulaması.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-car-gallery.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-car-gallery.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -48,46 +51,56 @@
       <div class="detail-layout">
         <aside class="detail-meta" aria-labelledby="tech-title">
           <h2 id="tech-title">Teknolojiler</h2>
-          <ul role="list"><li>C#</li><li>ASP.NET MVC 5.2.9</li><li>.NET Framework 4.7.2</li><li>Entity Framework 5.0.0</li><li>SQL Server</li><li>Razor</li></ul>
+          <ul role="list"><li>C#</li><li>ASP.NET MVC 5.2.9</li><li>.NET Framework 4.7.2</li><li>Entity Framework 5.0.0</li><li>SQL Server</li><li>Razor 3.2.9</li></ul>
 <a href="https://github.com/frk4nyilamaz/auto-gallery-mvc" class="button button-primary">GitHub’da incele</a>
 <nav class="reading-nav" aria-label="Bu sayfada">
   <h2>Bu sayfada</h2>
   <a href="#detail-section-1">Araç ve müşteri işlemleri</a>
-  <a href="#detail-section-2">MVC ve Database-First veri erişimi</a>
-  <a href="#veri-modeli">İlişkisel veri modeli</a>
-  <a href="#detail-section-3">Stok yönetimi ve prototip kapsamı</a>
+  <a href="#detail-section-2">MVC mimarisi</a>
+  <a href="#veri-erisimi">ORM ve parametreli veri erişimi</a>
+  <a href="#veri-modeli">İlişkisel veri tabanı tasarımı</a>
+  <a href="#detail-section-3">Kayıt yönetimi ve iş kuralları</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
             <h2 id="detail-section-1">Araç ve müşteri işlemleri</h2>
-            <p>Araç listesi marka, model, fiyat, satış durumu ve ilgili müşteri kayıtlarını gösteriyor. Alıcı ve satıcı ekranları aynı kişi tablosunu role göre filtreliyor. Temel kayıt işlemleri ortak Razor düzeni üzerinden yürütülüyor.</p>
+            <p>Araç envanteri ve müşteri kayıtları ayrı ekranlarda oluşturuluyor, listeleniyor, düzenleniyor ve siliniyor. Araç listesi marka, model, fiyat, satış durumu ve ilgili kişileri gösteriyor. Alıcı ve satıcı ekranları aynı kişi tablosunu role göre filtreliyor.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">MVC ve Database-First veri erişimi</h2>
-            <p>ASP.NET MVC 5.2.9, .NET Framework 4.7.2 üzerinde çalışıyor. Entity Framework 5.0.0 modelini mevcut SQL Server şemasını tanımlayan Deneme.edmx dosyası üretiyor. Denetleyici, standart CRUD işlemlerinde DbContext’i, bazı sorgu ve güncellemelerde parametreli SQL’i kullanıyor.</p>
+            <h2 id="detail-section-2">MVC mimarisi</h2>
+            <p>HomeController gelen HTTP isteğini işliyor, modele erişiyor ve Razor View’a veri aktarıyor. Görünümler ortak bir arayüz düzeni kullanıyor. Kayıt işlemlerinde Post-Redirect-Get akışı, formun POST isteğinden sonra tarayıcıyı ilgili liste sayfasına yönlendiriyor.</p>
 <figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Razor arayüzünden gelen istekleri HomeController karşılar. SQL Server verisine Entity Framework ve parametreli SQL üzerinden erişilir." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Razor</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">HomeController</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">SQL Server</text></svg></div><figcaption>HomeController, görünüm ile Database-First veri modeli arasındaki istek akışını yönetiyor.</figcaption></figure>
           </section>
+          <section aria-labelledby="veri-erisimi">
+            <h2 id="veri-erisimi">ORM ve parametreli veri erişimi</h2>
+            <p>ASP.NET MVC 5.2.9, .NET Framework 4.7.2 üzerinde çalışıyor. Entity Framework 5.0.0 modelini mevcut SQL Server şemasını tanımlayan Deneme.edmx dosyası üretiyor. Denetleyici, standart CRUD işlemlerinde DbContext’i, bazı sorgu ve güncellemelerde parametreli SQL’i kullanıyor.</p>
+          </section>
           <section aria-labelledby="veri-modeli">
-            <h2 id="veri-modeli">İlişkisel veri modeli</h2>
+            <h2 id="veri-modeli">İlişkisel veri tabanı tasarımı</h2>
+            <p>People kaydı State üzerinden alıcı veya satıcı olarak sınıflandırılıyor. Cars tablosundaki BuyerId ve SellerId iki ayrı People kaydına başvurabiliyor. Transactions ve Sales tabloları araç ve taraf kimliklerini saklıyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="State, People kayıtlarının rolünü belirler. Cars ve Transactions alıcı ile satıcı için People tablosuna başvurur. Transactions ayrıca Cars tablosuna başvurur." viewBox="0 0 330 122" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M86 26H111"/><path class="diagram-line" d="M209 26H239"/><path class="diagram-line" d="M160 44V79"/><path class="diagram-line" d="M280 44V62H239V79"/><rect class="diagram-node" x="8" y="8" width="78" height="36" rx="5"/><text x="47" y="26">State</text><rect class="diagram-node diagram-node-accent" x="111" y="8" width="98" height="36" rx="5"/><text x="160" y="26">People</text><rect class="diagram-node" x="239" y="8" width="83" height="36" rx="5"/><text x="280.5" y="26">Cars</text><rect class="diagram-node" x="144" y="79" width="115" height="36" rx="5"/><text x="201.5" y="97">Transactions</text><text class="diagram-note" x="245" y="65">CarId</text></svg></div><figcaption>EDMX modelindeki ana ilişkiler. Cars ve Transactions tabloları alıcı ve satıcı için ayrı People referansları kullanır.</figcaption></figure>
 <table class="project-table" aria-labelledby="veri-modeli">
 <thead><tr><th scope="col">Tablo</th><th scope="col">Rol</th></tr></thead>
 <tbody>
   <tr><th scope="row">Cars</th><td>Araç envanteri ve alıcı ile satıcıya ayrı referanslar.</td></tr>
   <tr><th scope="row">People</th><td>Alıcılar ve satıcılar için ortak kişi kayıtları.</td></tr>
   <tr><th scope="row">State</th><td>Kişileri alıcı veya satıcı olarak sınıflandırır.</td></tr>
-  <tr><th scope="row">Transactions</th><td>Prototip satış akışının işlem kaydı.</td></tr>
+  <tr><th scope="row">Transactions</th><td>Araç, alıcı, satıcı, işlem tarihi ve fiyatı.</td></tr>
+  <tr><th scope="row">Sales</th><td>Modeldeki ayrı satış tablosu. Mevcut denetleyici bu tabloyu kullanmıyor.</td></tr>
+  <tr><th scope="row">Users</th><td>Giriş formunun sorguladığı hesap kayıtları.</td></tr>
 </tbody>
 </table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Stok yönetimi ve prototip kapsamı</h2>
+            <h2 id="detail-section-3">Kayıt yönetimi ve iş kuralları</h2>
+            <p>Araç ekleme işlemi kabul tarihini kaydediyor. Düzenlemede araç bilgileri ve fiyat güncellenebiliyor. Satış durumu satıldı olarak değişince satış tarihi atanıyor, satılmadı olarak işaretlenince temizleniyor. Müşteri rolü ayrı bir rol alanıyla yönetiliyor.</p>
             <p>Giriş formu kullanıcı kaydını sorguluyor. Yetkili oturum ve sayfa erişim kontrolü kurulmamış. Satış ve satın alma formlarındaki alan adları bazı denetleyici parametreleriyle uyuşmuyor. Yerel demo için SQL Server şeması README’deki modelden elle hazırlanıyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

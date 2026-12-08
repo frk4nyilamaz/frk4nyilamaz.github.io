@@ -9,10 +9,10 @@ export const network = [
     intro:l('Birden fazla terminal istemcisinin bağlanabildiği TCP sohbeti. Mesaj yönlendirme, ortak durumun kilitlerle korunması ve olay günlükleri Python standart kütüphanesiyle uygulanıyor.','A TCP chat application for multiple terminal clients. It uses the Python standard library for routing, locked shared state, and event logging.'),
     tech:['Python','socket','TCP','threading','Lock'],
     sections:[
-      {id:'detail-section-1',title:l('Bağlantı ve ortak durum','Connections and shared state'),paragraphs:[
+      {id:'detail-section-1',title:l('Bağlantı yönetimi ve eşzamanlılık','Connection management and concurrency'),paragraphs:[
         l('Sunucu her bağlantı için bir iş parçacığı ayırıyor. Kullanıcı listesi ve sayaçlar kilitlerle korunuyor. İstemci arka planda mesaj alırken kullanıcı terminale yazmaya devam edebiliyor. Bağlanma ve ayrılma olayları genel kanala bildiriliyor.','The server assigns a thread to each connection. Locks protect the user list and counters. A background receiver lets clients keep typing while messages arrive. Join and leave events are announced to the shared channel.')
       ]},
-      {id:'detail-section-2',title:l('Mesaj türleri ve komutlar','Messages and commands'),paragraphs:[
+      {id:'detail-section-2',title:l('Mesajlaşma protokolü ve komutlar','Messaging protocol and commands'),paragraphs:[
         l('Bir takma ad çakıştığında sunucu yeni bir ad atıyor. Hedef yazılmadığında mesaj genel sohbete gidiyor.','The server assigns a fresh nickname when a name is already taken. Messages without an explicit recipient go to public chat.')
       ],table:{columns:[l('Girdi','Input'),l('İşlem','Action')],rows:[
         [l('Genel metin','Plain text'),l('Bağlı kullanıcılara iletir.','Broadcasts to connected users.')],
@@ -20,9 +20,12 @@ export const network = [
         ['/listUsers',l('Çevrimiçi kullanıcıları listeler.','Lists online users.')],
         ['/help · /exit',l('Yardımı açar veya bağlantıyı kapatır.','Shows help or closes the connection.')]
       ]}},
-      {id:'detail-section-3',title:l('Mesaj sıklığı ve gözlem','Rate limits and monitoring'),paragraphs:[
-        l('Kullanıcı başına saniyede bir mesaj sınırı var. İlk iki ihlalde uyarı, üçüncü ihlalde bağlantının sonlandırılması uygulanıyor. Sunucu beş saniyede bir bağlı kullanıcıları, toplam mesaj sayısını ve gönderim istatistiklerini gösteriyor. Olaylar log.txt dosyasına yazılıyor.','Clients are limited to one message per second. The first two violations trigger warnings, and the third terminates the connection. Every five seconds the server reports connected users, total messages, and sender statistics. Events are written to log.txt.'),
-        l('Demo aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisiyle çalışacak şekilde belgelenmiş. Beş saniyelik çıktı uygulama etkinliğini özetliyor. Azami bağlantı kapasitesi için ölçüm paylaşılmamış.','The documented demo runs one server and several terminal clients on the same computer. The five-second output summarizes application activity. The project documents no maximum connection capacity.')
+      {id:'detail-section-3',title:l('Trafik yönetimi','Traffic management'),paragraphs:[
+        l('Sunucu her kullanıcı için son mesaj zamanını ve ihlal sayısını izliyor. Kullanıcı başına saniyede bir mesaj sınırı var. İlk iki ihlalde uyarı gönderiliyor, üçüncü ihlalde bağlantı sonlandırılıyor.','The server tracks each user’s last message time and violation count. Each user is limited to one message per second. The first two violations trigger warnings, and the third terminates the connection.'),
+      ]},
+    {id:'sistem-gozlemi',title:l('Sistem gözlemi','System monitoring'),paragraphs:[
+      l('Sunucu beş saniyede bir aktif kullanıcı sayısını, toplam mesaj sayısını ve kullanıcı bazında gönderim istatistiklerini gösteriyor. Bağlantı ve mesaj olayları zaman damgasıyla log.txt dosyasına yazılıyor.','Every five seconds, the server reports active users, total message count, and per-user sending activity. Connection and message events are written to log.txt with timestamps.'),
+      l('Demo aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisiyle çalışacak şekilde belgelenmiş. Beş saniyelik çıktı uygulama etkinliğini özetliyor. Azami bağlantı kapasitesi için ölçüm paylaşılmamış.','The documented demo runs one server and several terminal clients on the same computer. The five-second output summarizes application activity. The project documents no maximum connection capacity.')
       ]}
     ]
   },
@@ -47,7 +50,8 @@ export const network = [
         [l('Hata inceleme','Error review'),l('Günlükteki son beş eşleşen hata satırı.','The last five matching errors in the log.')]
       ]}},
       {id:'detail-section-2',previousId:'detail-section-3',title:l('Günlükler ve araç sınırları','Logs and platform boundaries'),paragraphs:[
-        l('Otomatik echo denemesi Windows Komut İstemi’ni ayrı süreç olarak açıyor. Soket zaman aşımı 10 saniye ve alım arabelleği 2.048 bayt olarak tanımlı. SNTP aracı saat farkını raporluyor. Sunucudan zaman alınamadığında günlükler yerel saati kullanıyor.','The automatic echo test opens Windows Command Prompt as a separate process. The socket timeout is 10 seconds and the receive buffer is 2,048 bytes. SNTP reports a clock difference. If the time server cannot be reached, logging falls back to local time.')
+        l('TCP echo gönderilen baytları geri gelen iletiyle karşılaştırıyor. IPv4 dönüştürücü noktalı adresi dört baytlık ikili gösterime çevirip onaltılık biçime yazıyor. SNTP ise ayrı bir UDP sorgusu üzerinden alınan zaman damgasını yerel saatle karşılaştırıyor. Bu işlemler soket ayarları ve hata inceleme modülleriyle aynı menüde bir araya geliyor.','TCP echo compares the sent bytes with the returned message. The IPv4 converter packs a dotted address into four bytes and formats them as hexadecimal. SNTP compares a timestamp obtained over a separate UDP query with the local clock. The same menu provides socket configuration checks and log inspection.'),
+      l('Otomatik echo denemesi Windows Komut İstemi’ni ayrı süreç olarak açıyor. Soket zaman aşımı 10 saniye ve alım arabelleği 2.048 bayt olarak tanımlı. SNTP aracı saat farkını raporluyor. Sunucudan zaman alınamadığında günlükler yerel saati kullanıyor.','The automatic echo test opens Windows Command Prompt as a separate process. The socket timeout is 10 seconds and the receive buffer is 2,048 bytes. SNTP reports a clock difference. If the time server cannot be reached, logging falls back to local time.')
       ]}
     ]
   },
@@ -61,22 +65,27 @@ export const network = [
     sections:[
       {id:'detail-section-1',title:l('Part A · Masaüstü ağ araçları','Part A · Desktop network tools'),paragraphs:[
         l('Ana menü altı bağımsız Tkinter penceresi açıyor. Araçların işlevleri, kullanılan protokole ve beklenen çıktıya göre ayrılıyor.','The main menu opens six separate Tkinter windows. Each tool has its own protocol and output.')
-      ],table:{columns:[l('Araç','Tool'),l('İşlev','Role')],rows:[
-        [l('TCP port taraması','TCP port checks'),l('Bağlantı denemesinin sonucunu raporlar.','Reports the outcome of connection attempts.')],
-        [l('Bağlantı çıkarma','Link extraction'),l('Bir web sayfasındaki bağlantıları dosyaya yazar.','Writes links extracted from a webpage to a file.')],
-        [l('TCP dosya aktarımı','TCP file transfer'),l('İstemci tarafından seçilen dosyayı özel bir başlıkla göndermeyi dener.','Attempts to send a client-selected file using a custom header.')],
-        ['Wikipedia API',l('Başlığı verilen maddenin girişini getirir.','Retrieves the introduction for a named article.')],
-        [l('Alt ağ ping','Subnet ping'),l('Seçilen adresler için ICMP tabanlı erişim kontrolü.','Uses ICMP to check reachability for selected addresses.')],
-        ['UDP broadcast',l('Sabit yayın adresine datagram gönderir ve yerel portu dinler.','Sends datagrams to a fixed broadcast address and listens on a local port.')]
+      ],table:{columns:[l('Modül','Module'),l('Protokol ve kütüphane','Protocol and library'),l('İşlev','Role')],rows:[
+        [l('TCP port taraması','TCP port checks'),'IPv4 TCP · socket, threading',l('TCP bağlantı denemelerinin sonucunu gösterir.','Reports TCP connection outcomes.')],
+        [l('Bağlantı çıkarma','Link extraction'),'HTTP/HTTPS · Requests, Beautiful Soup',l('Sayfadaki bağlantıları dosyaya yazar.','Writes links extracted from a webpage to a file.')],
+        [l('TCP dosya aktarım prototipi','TCP file-transfer prototype'),'TCP · socket, threading',l('Başlık ve dosya baytlarıyla istemciden sunucuya aktarımı dener.','Prototypes a client-to-server transfer with a header and file bytes.')],
+        ['Wikipedia API','HTTPS · Requests',l('Başlığı verilen maddenin girişini getirir.','Retrieves the introduction for a named article.')],
+        [l('Alt ağ ping','Subnet ping'),'ICMP · ping, ipaddress, ThreadPoolExecutor',l('Seçilen adreslere erişilebilirliği denetler.','Checks reachability for selected addresses.')],
+        ['UDP broadcast','IPv4 UDP · socket, threading',l('Sabit yayın adresine datagram gönderip yerel portu dinler.','Sends datagrams to a fixed broadcast address and listens on a local port.')]
       ]}},
       {id:'detail-section-2',title:l('Part B · HTTP ve WebSocket','Part B · HTTP and WebSocket'),paragraphs:[
-        l('Bir HTTP iş parçacığı tarayıcı arayüzünü sunuyor. Ayrı asyncio döngüsünde açılan WebSocket, sohbet mesajlarını bellekte takip edilen bağlantılara dağıtıyor. İleti, bağlı tarayıcıların yanında gönderene de dönüyor.','An HTTP thread serves the browser interface. A WebSocket running on a separate asyncio event loop broadcasts chat messages to connections tracked in memory. The sender also receives the broadcast.')
-      ],table:{columns:[l('Bağlantı','Connection'),l('Görev','Role')],rows:[
+        l('Bir HTTP iş parçacığı HTML, CSS ve JavaScript arayüzünü sunuyor. Ayrı asyncio döngüsünde açılan WebSocket, sohbet mesajlarını bellekte takip edilen bağlantılara dağıtıyor. İleti, bağlı tarayıcıların yanında gönderene de dönüyor.','An HTTP thread serves the HTML, CSS, and JavaScript interface. A WebSocket running on a separate asyncio event loop broadcasts chat messages to connections tracked in memory. The sender also receives the broadcast.')
+      ],diagram:{
+      label:l('Tarayıcı HTTP sunucusundan arayüzü alır. Aynı tarayıcı ayrı bir WebSocket bağlantısıyla sohbet mesajlarını alır ve gönderir.','The browser receives the interface from an HTTP server and sends and receives chat messages over a separate WebSocket connection.'),
+      caption:l('HTTP arayüzü teslim eder. WebSocket mesaj trafiğini asyncio döngüsü üzerinden bağlı tarayıcılarla taşır.','HTTP delivers the interface. The asyncio WebSocket loop carries chat traffic between connected browsers.'),
+      graph:{height:112,boxes:[[8,38,100,l('Tarayıcı','Browser')],[185,6,137,'HTTP :8000'],[185,70,137,'WebSocket :8765',true]],
+        edges:['M108 45H145V24H183m-5-4 5 4-5 4','M183 38H158V55H110m5-4-5 4 5 4','M108 67H145V88H183m-5-4 5 4-5 4','M183 97H115m5-4-5 4 5 4']}
+    },table:{columns:[l('Bağlantı','Connection'),l('Görev','Role')],rows:[
         ['HTTP · 8000',l('Arayüz dosyalarını sunar.','Serves the interface files.')],
         ['WebSocket · 8765',l('Loopback üzerinden sohbet mesajlarını taşır.','Carries chat messages over loopback.')]
       ]}},
       {id:'detail-section-3',title:l('Demo ve doğrulama kapsamı','Demo and verification scope'),paragraphs:[
-        l('WebSocket sunucusu ve istemci adresi aynı makinedeki tarayıcı sekmeleri için ayarlanmış. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.','The WebSocket server and browser client are configured for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.')
+        l('Yerel demoda arayüz http://localhost:8000 adresinden açılıyor. Tarayıcı mesajlaşmak için ws://localhost:8765 adresine bağlanıyor. Bu yapılandırma aynı bilgisayardaki tarayıcı sekmelerine yönelik. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.','The demo interface is served at http://localhost:8000 and the browser connects to ws://localhost:8765. The configuration is intended for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.')
       ]}
     ]
   }

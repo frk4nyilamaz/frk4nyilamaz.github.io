@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>objDetection — Gerçek zamanlı nesne tespiti | Furkan Yılmaz</title>
-  <meta name="description" content="Linux kamera yakalama, YOLOv8 CPU/CUDA çıkarımı ve Türkçe etiketleri birleştiren uygulama ve bağımsız USB kamera tanılama aracı.">
+  <meta name="description" content="Linux kamera yakalama, CPU/CUDA üzerinde YOLOv8 model karşılaştırması ve Türkçe nesne etiketleri. Bağımsız USB kamera tanılama aracı da içeriyor.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-donanim.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="objDetection — Gerçek zamanlı nesne tespiti | Furkan Yılmaz">
-  <meta property="og:description" content="Linux kamera yakalama, YOLOv8 CPU/CUDA çıkarımı ve Türkçe etiketleri birleştiren uygulama ve bağımsız USB kamera tanılama aracı.">
+  <meta property="og:description" content="Linux kamera yakalama, CPU/CUDA üzerinde YOLOv8 model karşılaştırması ve Türkçe nesne etiketleri. Bağımsız USB kamera tanılama aracı da içeriyor.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-donanim.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-donanim.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -41,7 +44,7 @@
     <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Çalışmalara dön</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Deneysel proje · Bilgisayarlı görü</p>
+        <p class="eyebrow">Bilgisayarlı görü · Gerçek zamanlı çıkarım</p>
         <h1 id="detail-title">objDetection — Gerçek zamanlı nesne tespiti</h1>
         <p class="detail-intro">Linux üzerinde kamera yakalama, ardışık YOLOv8 çıkarımı, ekrana çizim ve kayıt adımlarını birleştiren bilgisayarlı görü çalışması. Kamera özelliklerini inceleyen bağımsız bir tanılama betiği de içeriyor.</p>
       </header>
@@ -52,18 +55,25 @@
 <a href="https://github.com/frk4nyilamaz/realtime-object-detection" class="button button-primary">GitHub’da incele</a>
 <nav class="reading-nav" aria-label="Bu sayfada">
   <h2>Bu sayfada</h2>
-  <a href="#detail-section-1">Kamera yakalama ve aygıt seçenekleri</a>
+  <a href="#goruntu-hatti">Görüntü işleme hattı</a>
+  <a href="#detail-section-1">Kamera yakalama altyapısı</a>
   <a href="#kamera-profilleri">USB kamera profilleri</a>
   <a href="#cikarim">Model seçimi ve CPU/CUDA çıkarımı</a>
-  <a href="#detail-section-2">Etiketler ve kayıt</a>
-  <a href="#detail-section-3">Ölçüm, Android ve USB tanılama</a>
+  <a href="#detail-section-2">Etiketleme ve yerelleştirme</a>
+  <a href="#detail-section-3">Görüntüleme, kayıt ve performans takibi</a>
+  <a href="#android-kamera">Android kamera akışı</a>
+  <a href="#usb-diagnostic">USB Camera Diagnostic</a>
 </nav>
         </aside>
         <div class="detail-body">
+          <section aria-labelledby="goruntu-hatti">
+            <h2 id="goruntu-hatti">Görüntü işleme hattı</h2>
+            <p>Görüntü yakalama katmanı kameradan bir BGR kare alıyor. YOLOv8 nesne tahminleri üretiyor. Uygulama tahmin kutularını ve seçilen dildeki etiketleri kareye çiziyor. İşlenen kare canlı pencerede gösterilebiliyor ve istenirse dosyaya yazılıyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Kamera karesi OpenCV ile yakalanır, YOLOv8 ile işlenir, etiketlenir ve görüntülenir veya kaydedilir." viewBox="0 0 330 120" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M94 28H114m-5-4 5 4-5 4"/><path class="diagram-line" d="M210 28H230m-5-4 5 4-5 4"/><path class="diagram-line" d="M280 46V74m-4-5 4 5 4-5"/><path class="diagram-line" d="M232 94H212m5-4-5 4 5 4"/><rect class="diagram-node" x="2" y="10" width="92" height="36" rx="5"/><text x="48" y="28">Kamera</text><rect class="diagram-node" x="116" y="10" width="94" height="36" rx="5"/><text x="163" y="28">Kare yakalama</text><rect class="diagram-node diagram-node-accent" x="232" y="10" width="96" height="36" rx="5"/><text x="280" y="28">YOLOv8</text><rect class="diagram-node" x="232" y="76" width="96" height="36" rx="5"/><text x="280" y="94">Etiketleme</text><rect class="diagram-node" x="108" y="76" width="102" height="36" rx="5"/><text x="159" y="94"><tspan x="159" dy="-6">Görüntüleme</tspan><tspan x="159" dy="12">ve kayıt</tspan></text></svg></div><figcaption>Yakalama ve çizim OpenCV tarafında, model çıkarımı PyTorch tarafında yürür.</figcaption></figure>
+          </section>
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Kamera yakalama ve aygıt seçenekleri</h2>
+            <h2 id="detail-section-1">Kamera yakalama altyapısı</h2>
             <p>USB kamera OpenCV’nin CAP_GSTREAMER seçeneği veya doğrudan CAP_V4L2 arka ucu ile açılıyor. GStreamer hattı kaynak, çözme, renk dönüşümü ve uygulamaya kare teslimini birleştiriyor. Menüdeki “FFmpeg-like” doğrudan cihaz seçeneği, biçim ve çözünürlük isteklerini V4L2 özellikleriyle iletiyor.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="OpenCV kameradan kare alır, YOLOv8 nesneleri tespit eder ve uygulama sonuçları kareye çizer." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Kamera</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">YOLOv8</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Etiketli kare</text></svg></div><figcaption>Kamera yakalama OpenCV üzerinden, CPU/CUDA çıkarımı PyTorch üzerinden yürür.</figcaption></figure>
           </section>
           <section aria-labelledby="kamera-profilleri">
             <h2 id="kamera-profilleri">USB kamera profilleri</h2>
@@ -80,22 +90,30 @@
           <section aria-labelledby="cikarim">
             <h2 id="cikarim">Model seçimi ve CPU/CUDA çıkarımı</h2>
             <p>Başlangıç menüsünden YOLOv8n, YOLOv8s ya da karşılaştırma modu seçiliyor. Karşılaştırma iki modeli aynı karede sırayla çalıştırıp sonuçları ayrı pencerelerde gösteriyor. Aynı girdi görsel karşılaştırmayı kolaylaştırıyor, ardışık çağrılar ise toplam işlem süresine birlikte yansıyor.</p>
-            <p>Uygulama modeli PyTorch’un algıladığı CPU veya CUDA aygıtına gönderiyor. CUDA varsa e tuşu aygıtı değiştirebiliyor. Kamera ve çizim adımları OpenCV ile çalışıyor. Model çıkarımı PyTorch üzerinden yürütülüyor.</p>
+            <p>Uygulama modeli PyTorch’un algıladığı CPU veya CUDA aygıtına gönderiyor. CUDA varsa e tuşu aygıtı değiştirebiliyor. Kamera ve çizim adımları OpenCV ile çalışıyor. Model çıkarımı PyTorch üzerinden yürütülüyor. Tahminler 0,35 güven eşiğiyle filtreleniyor.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Etiketler ve kayıt</h2>
-            <p>Gözlenen nesne adları yerel kayıt kimliklerine bağlanıyor. Türkçe karşılıklar ayrı bir JSON dosyasında elle yönetiliyor. Eksik karşılıklar bekleyen çeviri olarak işaretleniyor. İşaretlenmiş kareler JPEG, video MJPG kodlamalı AVI olarak saklanabiliyor. Karşılaştırma modunda kayıt iki görüntüyü yan yana alıyor.</p>
+            <h2 id="detail-section-2">Etiketleme ve yerelleştirme</h2>
+            <p>Gözlenen nesne adları yerel kayıt kimliklerine bağlanıyor. Türkçe karşılıklar ayrı bir JSON dosyasında elle yönetiliyor ve eksik çeviriler beklemede olarak işaretleniyor. Kutu OpenCV ile çiziliyor. Türkçe karakterler için metin çizimi önce OpenCV FreeType, ardından uygun Unicode fontuyla Pillow kullanmayı deniyor.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Ölçüm, Android ve USB tanılama</h2>
+            <h2 id="detail-section-3">Görüntüleme, kayıt ve performans takibi</h2>
             <p>Ekrandaki FPS, en fazla 30 anlık örneğin ortalaması. Sayaç kamera okumasından nesne işaretlerinin çizimine kadar olan süreyi kapsıyor. Pencereye sunma, video dosyasına yazma ve klavye işleme bu kapsamın dışında. Karşılaştırma modunda iki modelin tahmin süresi birlikte hesaba katılıyor.</p>
+            <p>İşaretlenmiş kareler JPEG, kayıtlar MJPG kodlamalı AVI olarak yazılıyor. Karşılaştırma modunda iki modelin kareleri kayıt ve anlık görüntü için yan yana birleştiriliyor.</p>
+          </section>
+          <section aria-labelledby="android-kamera">
+            <h2 id="android-kamera">Android kamera akışı</h2>
             <p>Deneysel Android seçeneği daha önce açılmış bir V4L2 akışını GStreamer üzerinden okuyor. scrcpy ve v4l2loopback bu akışı haricen hazırlıyor. Android oturumunu başlatan yardımcı modül ana kamera döngüsüne bağlı değil.</p>
-            <p>Bağımsız USB tanılama betiği kameranın bildirdiği modları V4L2 üzerinden sorguluyor ve Markdown/CSV çıktıları üretiyor. Ham bant genişliği, ilan edilen kare hızı ve biçimden hesaplanan bir tahmin. Belgelenen kontrol statik inceleme ve dosya doğrulamasıyla sınırlı.</p>
+          </section>
+          <section aria-labelledby="usb-diagnostic">
+            <h2 id="usb-diagnostic">USB Camera Diagnostic</h2>
+            <p>Bağımsız tanılama aracı v4l2-ctl ile cihazın bildirdiği görüntü biçimlerini, çözünürlükleri ve kare hızı seçeneklerini sorguluyor. USB bağlantı bilgilerini Linux sisteminden alıyor. Sonuçlar terminalde gösteriliyor, Markdown ve CSV biçiminde dışa aktarılabiliyor.</p>
+            <p>Ham bant genişliği tahmini çözünürlük, kare hızı ve piksel başına nominal bit sayısına dayanıyor. Sıkıştırılmış MJPG için gerçek veri hızını görüntü içeriği ve sıkıştırma ayarları etkiliyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

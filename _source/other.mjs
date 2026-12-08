@@ -5,9 +5,9 @@ export const other = [
     file:'detay-car-gallery.html', anchor:'car-gallery', repo:'auto-gallery-mvc',
     name:l('CarGallery — Oto galeri yönetimi','CarGallery — Dealership management'),
     kind:l('Akademik web uygulaması','Academic web application'),
-    summary:l('ASP.NET MVC 5 ve SQL Server ile araç, alıcı ve satıcı kayıtları.','Vehicle, buyer, and seller records with ASP.NET MVC 5 and SQL Server.'),
+    summary:l('İlişkisel veri tabanı tasarımı, MVC mimarisi ve ORM tabanlı veri yönetimi üzerine geliştirilen akademik araç ve müşteri yönetim uygulaması.','An academic vehicle and customer management application built around relational database design, MVC, and ORM-based data access.'),
     intro:l('Araç envanterini ve müşteri kayıtlarını ilişkisel bir model üzerinden yöneten ders projesi. Razor arayüzü kayıtların listelenmesi, eklenmesi, düzenlenmesi ve silinmesini kapsıyor.','A course project for managing inventory and customer records with a relational data model. The Razor interface supports listing, creating, updating, and deleting records.'),
-    tech:['C#','ASP.NET MVC 5.2.9','.NET Framework 4.7.2','Entity Framework 5.0.0','SQL Server','Razor'],
+    tech:['C#','ASP.NET MVC 5.2.9','.NET Framework 4.7.2','Entity Framework 5.0.0','SQL Server','Razor 3.2.9'],
     cardTech:['C#','ASP.NET MVC 5','SQL Server'],
     preview:{
       nodes:['Razor','HomeController','SQL Server'],
@@ -16,18 +16,32 @@ export const other = [
     },
     sections:[
       {id:'detail-section-1',title:l('Araç ve müşteri işlemleri','Vehicle and customer records'),paragraphs:[
-        l('Araç listesi marka, model, fiyat, satış durumu ve ilgili müşteri kayıtlarını gösteriyor. Alıcı ve satıcı ekranları aynı kişi tablosunu role göre filtreliyor. Temel kayıt işlemleri ortak Razor düzeni üzerinden yürütülüyor.','The inventory lists make, model, price, sale status, and related customers. Buyer and seller views filter the same people table by role. Record management shares a Razor layout.')
+        l('Araç envanteri ve müşteri kayıtları ayrı ekranlarda oluşturuluyor, listeleniyor, düzenleniyor ve siliniyor. Araç listesi marka, model, fiyat, satış durumu ve ilgili kişileri gösteriyor. Alıcı ve satıcı ekranları aynı kişi tablosunu role göre filtreliyor.','Separate screens handle creation, listing, editing, and deletion of vehicle and customer records. The inventory shows make, model, price, sale status, and related people. Buyer and seller views filter a shared People table by role.')
       ]},
-      {id:'detail-section-2',title:l('MVC ve Database-First veri erişimi','MVC and Database-First data access'),paragraphs:[
-        l('ASP.NET MVC 5.2.9, .NET Framework 4.7.2 üzerinde çalışıyor. Entity Framework 5.0.0 modelini mevcut SQL Server şemasını tanımlayan Deneme.edmx dosyası üretiyor. Denetleyici, standart CRUD işlemlerinde DbContext’i, bazı sorgu ve güncellemelerde parametreli SQL’i kullanıyor.','ASP.NET MVC 5.2.9 runs on .NET Framework 4.7.2. The Entity Framework 5.0.0 model is generated from Deneme.edmx, which describes the existing SQL Server schema. The controller uses DbContext for standard CRUD and parameterized SQL for selected queries and updates.')
+      {id:'detail-section-2',title:l('MVC mimarisi','MVC request flow'),paragraphs:[
+        l('HomeController gelen HTTP isteğini işliyor, modele erişiyor ve Razor View’a veri aktarıyor. Görünümler ortak bir arayüz düzeni kullanıyor. Kayıt işlemlerinde Post-Redirect-Get akışı, formun POST isteğinden sonra tarayıcıyı ilgili liste sayfasına yönlendiriyor.','HomeController handles the HTTP request, accesses the model, and supplies data to a Razor view. The views share a common layout. Record operations use Post-Redirect-Get to take the browser back to the appropriate listing after a form POST.')
       ],diagram:true},
-      {id:'veri-modeli',title:l('İlişkisel veri modeli','Relational data model'),paragraphs:[],table:{columns:[l('Tablo','Table'),l('Rol','Role')],rows:[
+      {id:'veri-erisimi',title:l('ORM ve parametreli veri erişimi','ORM and parameterized data access'),paragraphs:[
+        l('ASP.NET MVC 5.2.9, .NET Framework 4.7.2 üzerinde çalışıyor. Entity Framework 5.0.0 modelini mevcut SQL Server şemasını tanımlayan Deneme.edmx dosyası üretiyor. Denetleyici, standart CRUD işlemlerinde DbContext’i, bazı sorgu ve güncellemelerde parametreli SQL’i kullanıyor.','ASP.NET MVC 5.2.9 runs on .NET Framework 4.7.2. The Entity Framework 5.0.0 model is generated from Deneme.edmx, which describes the existing SQL Server schema. The controller uses DbContext for standard CRUD and parameterized SQL for selected queries and updates.')
+      ]},
+      {id:'veri-modeli',title:l('İlişkisel veri tabanı tasarımı','Relational database design'),paragraphs:[
+        l('People kaydı State üzerinden alıcı veya satıcı olarak sınıflandırılıyor. Cars tablosundaki BuyerId ve SellerId iki ayrı People kaydına başvurabiliyor. Transactions ve Sales tabloları araç ve taraf kimliklerini saklıyor.','People entries are classified through State. BuyerId and SellerId in Cars may reference separate People records. Transactions and Sales store the vehicle ID and the IDs of the parties.')
+      ],diagram:{
+        label:l('State, People kayıtlarının rolünü belirler. Cars ve Transactions alıcı ile satıcı için People tablosuna başvurur. Transactions ayrıca Cars tablosuna başvurur.','State classifies people. Cars and Transactions reference People for buyers and sellers, and Transactions also references Cars.'),
+        caption:l('EDMX modelindeki ana ilişkiler. Cars ve Transactions tabloları alıcı ve satıcı için ayrı People referansları kullanır.','Main relationships in the EDMX model. Cars and Transactions use distinct People references for buyer and seller.'),
+        graph:{height:122,boxes:[[8,8,78,'State'],[111,8,98,'People',true],[239,8,83,'Cars'],[144,79,115,'Transactions']],
+          edges:['M86 26H111','M209 26H239','M160 44V79','M280 44V62H239V79'],
+          notes:[[245,65,'CarId']]}
+      },table:{columns:[l('Tablo','Table'),l('Rol','Role')],rows:[
         ['Cars',l('Araç envanteri ve alıcı ile satıcıya ayrı referanslar.','Inventory with separate buyer and seller references.')],
         ['People',l('Alıcılar ve satıcılar için ortak kişi kayıtları.','Shared person records for buyers and sellers.')],
         ['State',l('Kişileri alıcı veya satıcı olarak sınıflandırır.','Classifies people as buyers or sellers.')],
-        ['Transactions',l('Prototip satış akışının işlem kaydı.','Transaction data for the prototype sales flow.')]
+        ['Transactions',l('Araç, alıcı, satıcı, işlem tarihi ve fiyatı.','Vehicle, buyer, seller, transaction date, and price.')],
+        ['Sales',l('Modeldeki ayrı satış tablosu. Mevcut denetleyici bu tabloyu kullanmıyor.','Separate sales table in the model. The current controller does not use it.')],
+        ['Users',l('Giriş formunun sorguladığı hesap kayıtları.','Account records queried by the login form.')]
       ]}},
-      {id:'detail-section-3',title:l('Stok yönetimi ve prototip kapsamı','Inventory management and prototype scope'),paragraphs:[
+      {id:'detail-section-3',title:l('Kayıt yönetimi ve iş kuralları','Record management and business rules'),paragraphs:[
+        l('Araç ekleme işlemi kabul tarihini kaydediyor. Düzenlemede araç bilgileri ve fiyat güncellenebiliyor. Satış durumu satıldı olarak değişince satış tarihi atanıyor, satılmadı olarak işaretlenince temizleniyor. Müşteri rolü ayrı bir rol alanıyla yönetiliyor.','Creating a vehicle records its acceptance date. Editing updates vehicle attributes and price. Marking it as sold sets the sale date, and marking it as unsold clears that field. A separate role field controls customer classification.'),
         l('Giriş formu kullanıcı kaydını sorguluyor. Yetkili oturum ve sayfa erişim kontrolü kurulmamış. Satış ve satın alma formlarındaki alan adları bazı denetleyici parametreleriyle uyuşmuyor. Yerel demo için SQL Server şeması README’deki modelden elle hazırlanıyor.','The login form looks up a user record. Authenticated sessions and page authorization are not implemented. Field names in purchase and sale forms do not match some controller parameters. A local demo requires manually setting up the SQL Server schema described in the README.')
       ]}
     ]
@@ -52,11 +66,14 @@ export const other = [
         caption:l('Cygwin/X11 ortamında çalışan SDL2 sürümü.','SDL2 build running under Cygwin/X11.')
       }},
       {id:'detail-section-2',title:l('Oyun durumu ve zamanlama','Game state and timing'),paragraphs:[
-        l('Labirent 20 × 10 hücrelik bir ızgara. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.','The maze is a 20 × 10 grid. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.'),
-        l('Konsol sürümü hayalet hareketini işlenen her beş oyun girdisine bağlıyor. Grafik sürümleri aynı adımı her beş oyun karesinde deniyor. Pencere döngüsünün işleyişi grafik sürümlerinin hızını etkiliyor.','The terminal version schedules ghost movement after every five processed gameplay inputs. The graphical versions attempt the same step every five gameplay frames, so the window loop affects timing.')
+        l('Oyun on farklı 20 × 10 labirenti kullanıyor. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.','The game uses ten distinct 20 × 10 mazes. The player moves with W, A, S, and D; walls block movement. The ghost attempts a move in one of four directions. Dots add to the score, clearing a maze advances the level, and a collision restarts the current one.'),
+      ]},
+      {id:'grafik-zamanlama',title:l('Grafik ve zamanlama','Rendering and timing'),paragraphs:[
+      l('Konsol sürümünde POSIX termios klavye girdilerini işler ve ANSI dizileri ekranı günceller. SDL2 sürümü labirent ve oyun öğelerini renkli şekillerle çizer. OpenGL sürümü SDL2 üzerinden pencereyi açar, 2B geometriyle oyuncuyu ve hareketli ağız animasyonunu çizer.','The terminal version uses POSIX termios for input and ANSI sequences to update the display. SDL2 draws the maze and game entities as colored shapes. The OpenGL version opens its window through SDL2 and renders 2D geometry, including the player’s animated mouth.'),
+      l('Konsol sürümü hayalet hareketini işlenen her beş oyun girdisine bağlıyor. Grafik sürümleri aynı adımı her beş oyun karesinde deniyor. Pencere döngüsünün işleyişi grafik sürümlerinin hızını etkiliyor.','The terminal version schedules ghost movement after every five processed gameplay inputs. The graphical versions attempt the same step every five gameplay frames, so the window loop affects timing.')
       ]},
       {id:'detail-section-3',title:l('Derleme ve doğrulama kapsamı','Build and verification scope'),paragraphs:[
-        l('README, üç sürümün Cygwin’de ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.','The README records separate Cygwin builds for all three versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.')
+        l('README, konsol, SDL2 ve OpenGL sürümlerinin Cygwin ortamında GCC ile ayrı ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.','The README records separate GCC builds under Cygwin for the terminal, SDL2, and OpenGL versions. Terminal input and SDL2 gameplay were checked interactively. For OpenGL, the documented checks cover compilation and game logic without a graphics context. The score resets at each level transition.')
       ]}
     ]
   },
@@ -76,7 +93,7 @@ export const other = [
         [l('İçerik okuma ve yazma','Read and write'),'open, read, write, close']
       ]}},
       {id:'detail-section-3',title:l('Çalıştırma kapsamı','Running the utility'),paragraphs:[
-        l('POSIX uyumlu ortamda gcc main.c -o filesystem ile derleniyor. Yazma adımı “bitti” girdisiyle sonlanıyor. Dizin listeleme menüde yer alıyor, ancak mevcut kodda dosya içeriğini gösteren işleve bağlı.','Build in a POSIX environment with gcc main.c -o filesystem. Entering “bitti” ends text input. Directory listing appears in the menu, but the current option calls the file viewer.')
+        l('Menü, işlem için gereken kaynak veya hedef yolu terminalden alıyor. POSIX uyumlu ortamda gcc main.c -o filesystem ile derleniyor ve ./filesystem ile çalıştırılıyor. Yazma adımı “bitti” girdisiyle sonlanıyor. Dizin listeleme menüde yer alıyor, ancak mevcut kodda dosya içeriğini gösteren işleve bağlı.','The menu reads source or destination paths from the terminal. Build on a POSIX system with gcc main.c -o filesystem and run ./filesystem. Entering “bitti” ends text input. Directory listing appears in the menu, but the current option calls the file viewer.')
       ]}
     ]
   },
@@ -84,18 +101,22 @@ export const other = [
     file:'detay-web-automation.html', anchor:'web-automation', repo:'WebScrap',
     name:l('WebScrap — Selenium ile web otomasyonu','WebScrap — Browser automation with Selenium'),
     kind:l('Deneysel öğrenme çalışması','Experimental learning project'),
-    summary:l('Instagram Reels yorumlarını DOM üzerinden okuyup UTF-8 dosyalarına aktarmayı deneyen iki betik.','Two scripts that experiment with reading Instagram Reels comments from the DOM and writing UTF-8 files.'),
+    summary:l('Python ve Selenium kullanılarak geliştirilen, DOM tabanlı veri çıkarma ve tarayıcı otomasyonu üzerine deneysel çalışma.','An experimental project exploring browser automation and DOM-based data extraction using Python and Selenium.'),
     intro:l('Python, Selenium ve Chrome WebDriver ile video ve yorum arayüzünde gezinmeyi inceleyen geçmiş bir öğrenme çalışması. İki betik farklı başlangıç noktaları ve çıktı dosyaları kullanıyor.','An earlier Python learning project that explored navigating video and comment interfaces with Selenium and Chrome WebDriver. Two scripts use different entry points and output files.'),
     tech:['Python','Selenium','Chrome WebDriver','XPath'],
     sections:[
-      {id:'detail-section-1',previousId:'detail-section-2',title:l('Betikler ve çıktılar','Scripts and output'),paragraphs:[
-        l('Betikler DOM öğelerini XPath ile bulup görünen metni çalışma dizinindeki UTF-8 dosyalarına ekliyor. Yeniden çalıştırma aynı yorumun tekrar yazılmasına neden olabiliyor.','The scripts use XPath to locate DOM elements and append visible text to UTF-8 files in the working directory. Running a script again can duplicate comments.')
-      ],table:{columns:[l('Betik','Script'),l('Akış ve çıktı','Workflow and output')],rows:[
+      {id:'detail-section-1',title:l('Tarayıcı otomasyonu','Browser automation'),paragraphs:[
+        l('Selenium, Chrome WebDriver ile bir tarayıcı oturumu açıyor. Sürücü haricen verilmediğinde Selenium Manager yönetiyor. Betikler oturum içinden hedef profil veya Reels akışına gidip yorum arayüzünde geziniyor.','Selenium starts a Chrome WebDriver session. Selenium Manager handles the driver when one is not supplied. The scripts navigate to a target profile or the Reels feed and interact with the comment interface.')
+      ]},
+      {id:'dom-veri-isleme',title:l('DOM tabanlı veri işleme','DOM-based extraction'),paragraphs:[
+        l('XPath seçicileri yorum arayüzündeki DOM öğelerini buluyor. Betikler görünen metni okuyup çalışma dizinindeki UTF-8 dosyalarına ekliyor. Aynı sayfaları yeniden işlemek tekrarlı satırlara yol açabiliyor.','XPath selectors locate elements in the comment interface. The scripts read visible text and append it to UTF-8 files in the working directory. Processing the same pages again can produce duplicate lines.')
+      ]},
+      {id:'detail-section-2',title:l('Betiklerin teknik kapsamı','Script responsibilities and output'),paragraphs:[],table:{columns:[l('Betik','Script'),l('Akış ve çıktı','Workflow and output')],rows:[
         ['allPosts.py',l('Bir profilin Reels videolarını dolaşır. Yorumları NEW.txt dosyasına eklemeyi dener.','Visits a profile’s Reels and attempts to append comments to NEW.txt.')],
         ['instagramComments.py',l('Reels akışından yorum alanlarını ve yanıtları okumayı dener. Çıktılar generalComments2.txt ve Yanıtlar2.txt.','Attempts to read comment fields and replies from the Reels feed. Output files are generalComments2.txt and Yanıtlar2.txt.')]
       ]}},
       {id:'detail-section-3',title:l('Deneyin kapsamı','Experimental scope'),paragraphs:[
-        l('Selenium Manager, haricen sürücü belirtilmediğinde Chrome sürücüsünü yönetiyor. Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Son doğrulama statik inceleme ve sözdizimiyle sınırlı. Güncel Instagram arayüzünde çalışma durumu teyit edilmemiş.','Selenium Manager handles the Chrome driver if no driver is supplied. Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The latest checks were static review and syntax checks. Compatibility with the current Instagram interface has not been verified.')
+        l('Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Son doğrulama statik inceleme ve sözdizimiyle sınırlı. Güncel Instagram arayüzünde çalışma durumu teyit edilmemiş.','Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The latest checks were static review and syntax checks. Compatibility with the current Instagram interface has not been verified.')
       ]}
     ]
   }

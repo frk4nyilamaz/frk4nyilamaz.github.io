@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebScrap — Browser automation with Selenium | Furkan Yılmaz</title>
-  <meta name="description" content="Two scripts that experiment with reading Instagram Reels comments from the DOM and writing UTF-8 files.">
+  <meta name="description" content="An experimental project exploring browser automation and DOM-based data extraction using Python and Selenium.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-web-automation.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="WebScrap — Browser automation with Selenium | Furkan Yılmaz">
-  <meta property="og:description" content="Two scripts that experiment with reading Instagram Reels comments from the DOM and writing UTF-8 files.">
+  <meta property="og:description" content="An experimental project exploring browser automation and DOM-based data extraction using Python and Selenium.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-web-automation.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-web-automation.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -50,12 +53,26 @@
           <h2 id="tech-title">Technologies</h2>
           <ul role="list"><li>Python</li><li>Selenium</li><li>Chrome WebDriver</li><li>XPath</li></ul>
 <a href="https://github.com/frk4nyilamaz/WebScrap" class="button button-primary">View on GitHub</a>
+<nav class="reading-nav" aria-label="On this page">
+  <h2>On this page</h2>
+  <a href="#detail-section-1">Browser automation</a>
+  <a href="#dom-veri-isleme">DOM-based extraction</a>
+  <a href="#detail-section-2">Script responsibilities and output</a>
+  <a href="#detail-section-3">Experimental scope</a>
+</nav>
         </aside>
         <div class="detail-body">
-          <section id="detail-section-2" aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Scripts and output</h2>
-            <p>The scripts use XPath to locate DOM elements and append visible text to UTF-8 files in the working directory. Running a script again can duplicate comments.</p>
-<table class="project-table" aria-labelledby="detail-section-1">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Browser automation</h2>
+            <p>Selenium starts a Chrome WebDriver session. Selenium Manager handles the driver when one is not supplied. The scripts navigate to a target profile or the Reels feed and interact with the comment interface.</p>
+          </section>
+          <section aria-labelledby="dom-veri-isleme">
+            <h2 id="dom-veri-isleme">DOM-based extraction</h2>
+            <p>XPath selectors locate elements in the comment interface. The scripts read visible text and append it to UTF-8 files in the working directory. Processing the same pages again can produce duplicate lines.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Script responsibilities and output</h2>
+<table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Script</th><th scope="col">Workflow and output</th></tr></thead>
 <tbody>
   <tr><th scope="row">allPosts.py</th><td>Visits a profile’s Reels and attempts to append comments to NEW.txt.</td></tr>
@@ -65,12 +82,12 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Experimental scope</h2>
-            <p>Selenium Manager handles the Chrome driver if no driver is supplied. Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The latest checks were static review and syntax checks. Compatibility with the current Instagram interface has not been verified.</p>
+            <p>Absolute XPath selectors and fixed waits tie the scripts to the page structure they were written against. The latest checks were static review and syntax checks. Compatibility with the current Instagram interface has not been verified.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

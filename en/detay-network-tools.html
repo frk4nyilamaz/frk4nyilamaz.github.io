@@ -19,16 +19,19 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-network-tools.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -62,20 +65,21 @@
             <h2 id="detail-section-1">Part A · Desktop network tools</h2>
             <p>The main menu opens six separate Tkinter windows. Each tool has its own protocol and output.</p>
 <table class="project-table" aria-labelledby="detail-section-1">
-<thead><tr><th scope="col">Tool</th><th scope="col">Role</th></tr></thead>
+<thead><tr><th scope="col">Module</th><th scope="col">Protocol and library</th><th scope="col">Role</th></tr></thead>
 <tbody>
-  <tr><th scope="row">TCP port checks</th><td>Reports the outcome of connection attempts.</td></tr>
-  <tr><th scope="row">Link extraction</th><td>Writes links extracted from a webpage to a file.</td></tr>
-  <tr><th scope="row">TCP file transfer</th><td>Attempts to send a client-selected file using a custom header.</td></tr>
-  <tr><th scope="row">Wikipedia API</th><td>Retrieves the introduction for a named article.</td></tr>
-  <tr><th scope="row">Subnet ping</th><td>Uses ICMP to check reachability for selected addresses.</td></tr>
-  <tr><th scope="row">UDP broadcast</th><td>Sends datagrams to a fixed broadcast address and listens on a local port.</td></tr>
+  <tr><th scope="row">TCP port checks</th><td>IPv4 TCP · socket, threading</td><td>Reports TCP connection outcomes.</td></tr>
+  <tr><th scope="row">Link extraction</th><td>HTTP/HTTPS · Requests, Beautiful Soup</td><td>Writes links extracted from a webpage to a file.</td></tr>
+  <tr><th scope="row">TCP file-transfer prototype</th><td>TCP · socket, threading</td><td>Prototypes a client-to-server transfer with a header and file bytes.</td></tr>
+  <tr><th scope="row">Wikipedia API</th><td>HTTPS · Requests</td><td>Retrieves the introduction for a named article.</td></tr>
+  <tr><th scope="row">Subnet ping</th><td>ICMP · ping, ipaddress, ThreadPoolExecutor</td><td>Checks reachability for selected addresses.</td></tr>
+  <tr><th scope="row">UDP broadcast</th><td>IPv4 UDP · socket, threading</td><td>Sends datagrams to a fixed broadcast address and listens on a local port.</td></tr>
 </tbody>
 </table>
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Part B · HTTP and WebSocket</h2>
-            <p>An HTTP thread serves the browser interface. A WebSocket running on a separate asyncio event loop broadcasts chat messages to connections tracked in memory. The sender also receives the broadcast.</p>
+            <p>An HTTP thread serves the HTML, CSS, and JavaScript interface. A WebSocket running on a separate asyncio event loop broadcasts chat messages to connections tracked in memory. The sender also receives the broadcast.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="The browser receives the interface from an HTTP server and sends and receives chat messages over a separate WebSocket connection." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M108 45H145V24H183m-5-4 5 4-5 4"/><path class="diagram-line" d="M183 38H158V55H110m5-4-5 4 5 4"/><path class="diagram-line" d="M108 67H145V88H183m-5-4 5 4-5 4"/><path class="diagram-line" d="M183 97H115m5-4-5 4 5 4"/><rect class="diagram-node" x="8" y="38" width="100" height="36" rx="5"/><text x="58" y="56">Browser</text><rect class="diagram-node" x="185" y="6" width="137" height="36" rx="5"/><text x="253.5" y="24">HTTP :8000</text><rect class="diagram-node diagram-node-accent" x="185" y="70" width="137" height="36" rx="5"/><text x="253.5" y="88">WebSocket :8765</text></svg></div><figcaption>HTTP delivers the interface. The asyncio WebSocket loop carries chat traffic between connected browsers.</figcaption></figure>
 <table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Connection</th><th scope="col">Role</th></tr></thead>
 <tbody>
@@ -86,12 +90,12 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Demo and verification scope</h2>
-            <p>The WebSocket server and browser client are configured for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.</p>
+            <p>The demo interface is served at http://localhost:8000 and the browser connects to ws://localhost:8765. The configuration is intended for tabs on the same machine. The README documents desktop file-transfer edge cases, including incomplete transfers and connection shutdown. The latest recorded checks cover Python and JavaScript syntax.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

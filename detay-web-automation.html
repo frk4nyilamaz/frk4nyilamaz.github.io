@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebScrap — Selenium ile web otomasyonu | Furkan Yılmaz</title>
-  <meta name="description" content="Instagram Reels yorumlarını DOM üzerinden okuyup UTF-8 dosyalarına aktarmayı deneyen iki betik.">
+  <meta name="description" content="Python ve Selenium kullanılarak geliştirilen, DOM tabanlı veri çıkarma ve tarayıcı otomasyonu üzerine deneysel çalışma.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/detay-web-automation.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="WebScrap — Selenium ile web otomasyonu | Furkan Yılmaz">
-  <meta property="og:description" content="Instagram Reels yorumlarını DOM üzerinden okuyup UTF-8 dosyalarına aktarmayı deneyen iki betik.">
+  <meta property="og:description" content="Python ve Selenium kullanılarak geliştirilen, DOM tabanlı veri çıkarma ve tarayıcı otomasyonu üzerine deneysel çalışma.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/detay-web-automation.html">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-web-automation.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -50,12 +53,26 @@
           <h2 id="tech-title">Teknolojiler</h2>
           <ul role="list"><li>Python</li><li>Selenium</li><li>Chrome WebDriver</li><li>XPath</li></ul>
 <a href="https://github.com/frk4nyilamaz/WebScrap" class="button button-primary">GitHub’da incele</a>
+<nav class="reading-nav" aria-label="Bu sayfada">
+  <h2>Bu sayfada</h2>
+  <a href="#detail-section-1">Tarayıcı otomasyonu</a>
+  <a href="#dom-veri-isleme">DOM tabanlı veri işleme</a>
+  <a href="#detail-section-2">Betiklerin teknik kapsamı</a>
+  <a href="#detail-section-3">Deneyin kapsamı</a>
+</nav>
         </aside>
         <div class="detail-body">
-          <section id="detail-section-2" aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Betikler ve çıktılar</h2>
-            <p>Betikler DOM öğelerini XPath ile bulup görünen metni çalışma dizinindeki UTF-8 dosyalarına ekliyor. Yeniden çalıştırma aynı yorumun tekrar yazılmasına neden olabiliyor.</p>
-<table class="project-table" aria-labelledby="detail-section-1">
+          <section aria-labelledby="detail-section-1">
+            <h2 id="detail-section-1">Tarayıcı otomasyonu</h2>
+            <p>Selenium, Chrome WebDriver ile bir tarayıcı oturumu açıyor. Sürücü haricen verilmediğinde Selenium Manager yönetiyor. Betikler oturum içinden hedef profil veya Reels akışına gidip yorum arayüzünde geziniyor.</p>
+          </section>
+          <section aria-labelledby="dom-veri-isleme">
+            <h2 id="dom-veri-isleme">DOM tabanlı veri işleme</h2>
+            <p>XPath seçicileri yorum arayüzündeki DOM öğelerini buluyor. Betikler görünen metni okuyup çalışma dizinindeki UTF-8 dosyalarına ekliyor. Aynı sayfaları yeniden işlemek tekrarlı satırlara yol açabiliyor.</p>
+          </section>
+          <section aria-labelledby="detail-section-2">
+            <h2 id="detail-section-2">Betiklerin teknik kapsamı</h2>
+<table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Betik</th><th scope="col">Akış ve çıktı</th></tr></thead>
 <tbody>
   <tr><th scope="row">allPosts.py</th><td>Bir profilin Reels videolarını dolaşır. Yorumları NEW.txt dosyasına eklemeyi dener.</td></tr>
@@ -65,12 +82,12 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Deneyin kapsamı</h2>
-            <p>Selenium Manager, haricen sürücü belirtilmediğinde Chrome sürücüsünü yönetiyor. Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Son doğrulama statik inceleme ve sözdizimiyle sınırlı. Güncel Instagram arayüzünde çalışma durumu teyit edilmemiş.</p>
+            <p>Mutlak XPath seçicileri ve sabit beklemeler, betikleri geliştirildikleri sayfa düzenine bağlıyor. Son doğrulama statik inceleme ve sözdizimiyle sınırlı. Güncel Instagram arayüzünde çalışma durumu teyit edilmemiş.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

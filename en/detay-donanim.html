@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>objDetection — Real-time object detection | Furkan Yılmaz</title>
-  <meta name="description" content="A Linux camera pipeline with YOLOv8 CPU/CUDA inference, Turkish labels, and a standalone USB camera diagnostics tool.">
+  <meta name="description" content="Linux camera capture, YOLOv8 model comparison on CPU or CUDA, Turkish object labels, and a standalone USB camera diagnostics tool.">
   <meta name="theme-color" content="#f7f8f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#13211b" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://frk4nyilamaz.github.io/en/detay-donanim.html">
@@ -14,21 +14,24 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Furkan Yılmaz">
   <meta property="og:title" content="objDetection — Real-time object detection | Furkan Yılmaz">
-  <meta property="og:description" content="A Linux camera pipeline with YOLOv8 CPU/CUDA inference, Turkish labels, and a standalone USB camera diagnostics tool.">
+  <meta property="og:description" content="Linux camera capture, YOLOv8 model comparison on CPU or CUDA, Turkish object labels, and a standalone USB camera diagnostics tool.">
   <meta property="og:url" content="https://frk4nyilamaz.github.io/en/detay-donanim.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="tr_TR">
   <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="../assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#devops">Experience</a>
         <a href="index.html#projeler">Projects</a>
+        <a href="index.html#yetkinlikler">Skills</a>
+        <a href="index.html#iletisim">Contact</a>
       </nav>
 <nav class="language-selector" aria-label="Language switcher">
   <a href="../detay-donanim.html" hreflang="tr" aria-label="TR | Turkish version">TR</a>
@@ -41,7 +44,7 @@
     <a class="back-link" href="index.html#projeler"><span aria-hidden="true">←</span> Back to work</a>
     <article aria-labelledby="detail-title">
       <header class="detail-header">
-        <p class="eyebrow">Experimental project · Computer vision</p>
+        <p class="eyebrow">Computer vision · Real-time inference</p>
         <h1 id="detail-title">objDetection — Real-time object detection</h1>
         <p class="detail-intro">A computer vision project combining Linux camera capture, sequential YOLOv8 inference, overlays, and recording. It also includes a separate utility for inspecting USB camera capabilities.</p>
       </header>
@@ -52,18 +55,25 @@
 <a href="https://github.com/frk4nyilamaz/realtime-object-detection" class="button button-primary">View on GitHub</a>
 <nav class="reading-nav" aria-label="On this page">
   <h2>On this page</h2>
-  <a href="#detail-section-1">Capture and camera backends</a>
+  <a href="#goruntu-hatti">Image processing pipeline</a>
+  <a href="#detail-section-1">Camera capture infrastructure</a>
   <a href="#kamera-profilleri">USB camera presets</a>
   <a href="#cikarim">Model selection and CPU/CUDA inference</a>
-  <a href="#detail-section-2">Labels and recording</a>
-  <a href="#detail-section-3">Timing, Android, and USB diagnostics</a>
+  <a href="#detail-section-2">Annotation and localization</a>
+  <a href="#detail-section-3">Display, recording, and performance tracking</a>
+  <a href="#android-kamera">Android camera stream</a>
+  <a href="#usb-diagnostic">USB Camera Diagnostic</a>
 </nav>
         </aside>
         <div class="detail-body">
+          <section aria-labelledby="goruntu-hatti">
+            <h2 id="goruntu-hatti">Image processing pipeline</h2>
+            <p>The capture layer reads a BGR frame from the camera. YOLOv8 predicts objects, and the application draws bounding boxes and labels in the selected language. The processed frame is displayed live and can be saved.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="OpenCV captures a camera frame. YOLOv8 inference is followed by annotation, display, and optional recording." viewBox="0 0 330 120" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M94 28H114m-5-4 5 4-5 4"/><path class="diagram-line" d="M210 28H230m-5-4 5 4-5 4"/><path class="diagram-line" d="M280 46V74m-4-5 4 5 4-5"/><path class="diagram-line" d="M232 94H212m5-4-5 4 5 4"/><rect class="diagram-node" x="2" y="10" width="92" height="36" rx="5"/><text x="48" y="28">Camera</text><rect class="diagram-node" x="116" y="10" width="94" height="36" rx="5"/><text x="163" y="28">Frame capture</text><rect class="diagram-node diagram-node-accent" x="232" y="10" width="96" height="36" rx="5"/><text x="280" y="28">YOLOv8</text><rect class="diagram-node" x="232" y="76" width="96" height="36" rx="5"/><text x="280" y="94">Annotation</text><rect class="diagram-node" x="108" y="76" width="102" height="36" rx="5"/><text x="159" y="94"><tspan x="159" dy="-6">Display</tspan><tspan x="159" dy="12">and recording</tspan></text></svg></div><figcaption>OpenCV handles capture and overlay drawing. PyTorch runs inference.</figcaption></figure>
+          </section>
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Capture and camera backends</h2>
+            <h2 id="detail-section-1">Camera capture infrastructure</h2>
             <p>A USB camera opens through OpenCV’s CAP_GSTREAMER option or its direct CAP_V4L2 backend. The GStreamer pipeline combines the source, decoding, color conversion, and frame delivery. The menu option labeled “FFmpeg-like” requests format and resolution through V4L2 properties.</p>
-<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="OpenCV captures a frame, YOLOv8 detects objects, and the application draws the results onto the image." viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4"/><rect class="diagram-node" x="2" y="12" width="92" height="36" rx="5"/><text x="48" y="30">Camera</text><rect class="diagram-node diagram-node-accent" x="116" y="12" width="94" height="36" rx="5"/><text x="163" y="30">YOLOv8</text><rect class="diagram-node" x="232" y="12" width="96" height="36" rx="5"/><text x="280" y="30">Annotated frame</text></svg></div><figcaption>OpenCV handles capture. PyTorch handles CPU or CUDA inference.</figcaption></figure>
           </section>
           <section aria-labelledby="kamera-profilleri">
             <h2 id="kamera-profilleri">USB camera presets</h2>
@@ -80,22 +90,30 @@
           <section aria-labelledby="cikarim">
             <h2 id="cikarim">Model selection and CPU/CUDA inference</h2>
             <p>The startup menu offers YOLOv8n, YOLOv8s, and comparison mode. Comparison runs the two models sequentially on a single frame, then displays the outputs in separate windows. A shared input makes visual comparison easier, while both calls contribute to processing time.</p>
-            <p>The application sends inference to the CPU or CUDA device detected by PyTorch. When CUDA is available, the e key switches devices. OpenCV handles camera input and drawing, while PyTorch runs model inference.</p>
+            <p>The application sends inference to the CPU or CUDA device detected by PyTorch. When CUDA is available, the e key switches devices. OpenCV handles camera input and drawing, while PyTorch runs model inference. Predictions are filtered at a confidence threshold of 0.35.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Labels and recording</h2>
-            <p>Detected object names map to local registry IDs. Turkish translations are maintained manually in a separate JSON file, with missing entries marked as pending. Annotated snapshots can be saved as JPEG, and video as MJPG-encoded AVI. Comparison mode combines both views side by side for recording.</p>
+            <h2 id="detail-section-2">Annotation and localization</h2>
+            <p>Detected names map to local registry IDs. Turkish translations are maintained manually in a JSON file, with missing translations marked as pending. OpenCV draws the boxes. Text rendering first tries OpenCV FreeType, then Pillow with a Unicode-capable font for Turkish characters.</p>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Timing, Android, and USB diagnostics</h2>
+            <h2 id="detail-section-3">Display, recording, and performance tracking</h2>
             <p>The displayed FPS averages up to 30 instantaneous samples. Timing starts at camera read and ends after the detection overlay is drawn. Window presentation, video writing, and keyboard handling are outside that timing window. Comparison mode includes both model predictions.</p>
+            <p>Annotated snapshots are saved as JPEG and recordings as MJPG-encoded AVI. Comparison mode joins the two model views side by side for recordings and snapshots.</p>
+          </section>
+          <section aria-labelledby="android-kamera">
+            <h2 id="android-kamera">Android camera stream</h2>
             <p>The experimental Android option reads an existing V4L2 stream through GStreamer. scrcpy and v4l2loopback prepare that stream separately. The Android session helper is not wired into the main camera loop.</p>
-            <p>The standalone USB utility queries advertised V4L2 modes and produces Markdown and CSV reports. Raw bandwidth is an estimate based on the reported frame rate and format. The documented verification was limited to static review and file checks.</p>
+          </section>
+          <section aria-labelledby="usb-diagnostic">
+            <h2 id="usb-diagnostic">USB Camera Diagnostic</h2>
+            <p>The standalone diagnostics utility uses v4l2-ctl to enumerate advertised formats, resolutions, and frame rates. It reads USB connection information from Linux and produces terminal, Markdown, and CSV output.</p>
+            <p>The raw bandwidth estimate uses resolution, frame rate, and nominal bits per pixel. For compressed MJPG, actual bitrate depends on image content and compression settings.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profile links"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Back to top</a></div></footer>
 </body>
 </html>

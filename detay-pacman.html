@@ -19,16 +19,19 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-pacman.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -54,6 +57,7 @@
   <h2>Bu sayfada</h2>
   <a href="#detail-section-1">Üç bağımsız çizim yaklaşımı</a>
   <a href="#detail-section-2">Oyun durumu ve zamanlama</a>
+  <a href="#grafik-zamanlama">Grafik ve zamanlama</a>
   <a href="#detail-section-3">Derleme ve doğrulama kapsamı</a>
 </nav>
         </aside>
@@ -72,17 +76,21 @@
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Oyun durumu ve zamanlama</h2>
-            <p>Labirent 20 × 10 hücrelik bir ızgara. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.</p>
+            <p>Oyun on farklı 20 × 10 labirenti kullanıyor. Oyuncu W, A, S ve D ile hareket ediyor, duvarlar ilerlemeyi engelliyor. Hayalet dört yönden birini deniyor. Noktalar skor kazandırıyor; noktalar bitince bir sonraki labirent açılıyor ve çarpışma mevcut seviyeyi yeniden başlatıyor.</p>
+          </section>
+          <section aria-labelledby="grafik-zamanlama">
+            <h2 id="grafik-zamanlama">Grafik ve zamanlama</h2>
+            <p>Konsol sürümünde POSIX termios klavye girdilerini işler ve ANSI dizileri ekranı günceller. SDL2 sürümü labirent ve oyun öğelerini renkli şekillerle çizer. OpenGL sürümü SDL2 üzerinden pencereyi açar, 2B geometriyle oyuncuyu ve hareketli ağız animasyonunu çizer.</p>
             <p>Konsol sürümü hayalet hareketini işlenen her beş oyun girdisine bağlıyor. Grafik sürümleri aynı adımı her beş oyun karesinde deniyor. Pencere döngüsünün işleyişi grafik sürümlerinin hızını etkiliyor.</p>
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Derleme ve doğrulama kapsamı</h2>
-            <p>README, üç sürümün Cygwin’de ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.</p>
+            <p>README, konsol, SDL2 ve OpenGL sürümlerinin Cygwin ortamında GCC ile ayrı ayrı derlendiğini bildiriyor. Konsol girdisi ve SDL2 oynanışı etkileşimli olarak kontrol edilmiş. OpenGL için derleme ve grafik bağlamı açılmadan oyun mantığı kontrolü belgelenmiş. Seviye değişiminde skor sıfırlanıyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

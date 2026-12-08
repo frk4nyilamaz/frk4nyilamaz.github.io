@@ -19,16 +19,19 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-network-tools.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -62,20 +65,21 @@
             <h2 id="detail-section-1">Part A · Masaüstü ağ araçları</h2>
             <p>Ana menü altı bağımsız Tkinter penceresi açıyor. Araçların işlevleri, kullanılan protokole ve beklenen çıktıya göre ayrılıyor.</p>
 <table class="project-table" aria-labelledby="detail-section-1">
-<thead><tr><th scope="col">Araç</th><th scope="col">İşlev</th></tr></thead>
+<thead><tr><th scope="col">Modül</th><th scope="col">Protokol ve kütüphane</th><th scope="col">İşlev</th></tr></thead>
 <tbody>
-  <tr><th scope="row">TCP port taraması</th><td>Bağlantı denemesinin sonucunu raporlar.</td></tr>
-  <tr><th scope="row">Bağlantı çıkarma</th><td>Bir web sayfasındaki bağlantıları dosyaya yazar.</td></tr>
-  <tr><th scope="row">TCP dosya aktarımı</th><td>İstemci tarafından seçilen dosyayı özel bir başlıkla göndermeyi dener.</td></tr>
-  <tr><th scope="row">Wikipedia API</th><td>Başlığı verilen maddenin girişini getirir.</td></tr>
-  <tr><th scope="row">Alt ağ ping</th><td>Seçilen adresler için ICMP tabanlı erişim kontrolü.</td></tr>
-  <tr><th scope="row">UDP broadcast</th><td>Sabit yayın adresine datagram gönderir ve yerel portu dinler.</td></tr>
+  <tr><th scope="row">TCP port taraması</th><td>IPv4 TCP · socket, threading</td><td>TCP bağlantı denemelerinin sonucunu gösterir.</td></tr>
+  <tr><th scope="row">Bağlantı çıkarma</th><td>HTTP/HTTPS · Requests, Beautiful Soup</td><td>Sayfadaki bağlantıları dosyaya yazar.</td></tr>
+  <tr><th scope="row">TCP dosya aktarım prototipi</th><td>TCP · socket, threading</td><td>Başlık ve dosya baytlarıyla istemciden sunucuya aktarımı dener.</td></tr>
+  <tr><th scope="row">Wikipedia API</th><td>HTTPS · Requests</td><td>Başlığı verilen maddenin girişini getirir.</td></tr>
+  <tr><th scope="row">Alt ağ ping</th><td>ICMP · ping, ipaddress, ThreadPoolExecutor</td><td>Seçilen adreslere erişilebilirliği denetler.</td></tr>
+  <tr><th scope="row">UDP broadcast</th><td>IPv4 UDP · socket, threading</td><td>Sabit yayın adresine datagram gönderip yerel portu dinler.</td></tr>
 </tbody>
 </table>
           </section>
           <section aria-labelledby="detail-section-2">
             <h2 id="detail-section-2">Part B · HTTP ve WebSocket</h2>
-            <p>Bir HTTP iş parçacığı tarayıcı arayüzünü sunuyor. Ayrı asyncio döngüsünde açılan WebSocket, sohbet mesajlarını bellekte takip edilen bağlantılara dağıtıyor. İleti, bağlı tarayıcıların yanında gönderene de dönüyor.</p>
+            <p>Bir HTTP iş parçacığı HTML, CSS ve JavaScript arayüzünü sunuyor. Ayrı asyncio döngüsünde açılan WebSocket, sohbet mesajlarını bellekte takip edilen bağlantılara dağıtıyor. İleti, bağlı tarayıcıların yanında gönderene de dönüyor.</p>
+<figure class="flow-figure"><div class="diagram-panel"><svg class="engineering-svg" role="img" aria-label="Tarayıcı HTTP sunucusundan arayüzü alır. Aynı tarayıcı ayrı bir WebSocket bağlantısıyla sohbet mesajlarını alır ve gönderir." viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg"><path class="diagram-line" d="M108 45H145V24H183m-5-4 5 4-5 4"/><path class="diagram-line" d="M183 38H158V55H110m5-4-5 4 5 4"/><path class="diagram-line" d="M108 67H145V88H183m-5-4 5 4-5 4"/><path class="diagram-line" d="M183 97H115m5-4-5 4 5 4"/><rect class="diagram-node" x="8" y="38" width="100" height="36" rx="5"/><text x="58" y="56">Tarayıcı</text><rect class="diagram-node" x="185" y="6" width="137" height="36" rx="5"/><text x="253.5" y="24">HTTP :8000</text><rect class="diagram-node diagram-node-accent" x="185" y="70" width="137" height="36" rx="5"/><text x="253.5" y="88">WebSocket :8765</text></svg></div><figcaption>HTTP arayüzü teslim eder. WebSocket mesaj trafiğini asyncio döngüsü üzerinden bağlı tarayıcılarla taşır.</figcaption></figure>
 <table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Bağlantı</th><th scope="col">Görev</th></tr></thead>
 <tbody>
@@ -86,12 +90,12 @@
           </section>
           <section aria-labelledby="detail-section-3">
             <h2 id="detail-section-3">Demo ve doğrulama kapsamı</h2>
-            <p>WebSocket sunucusu ve istemci adresi aynı makinedeki tarayıcı sekmeleri için ayarlanmış. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.</p>
+            <p>Yerel demoda arayüz http://localhost:8000 adresinden açılıyor. Tarayıcı mesajlaşmak için ws://localhost:8765 adresine bağlanıyor. Bu yapılandırma aynı bilgisayardaki tarayıcı sekmelerine yönelik. Masaüstü dosya aktarımında aktarım bütünlüğü ve bağlantı kapanışı gibi sınır durumları README’de belgeleniyor. Son doğrulama Python ve JavaScript sözdizimi incelemesini kapsıyor.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

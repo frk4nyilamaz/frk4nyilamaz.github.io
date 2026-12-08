@@ -19,16 +19,19 @@
   <meta property="og:locale" content="tr_TR">
   <meta property="og:locale:alternate" content="en_US">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/common.css?v=b76c1ca16d">
+  <link rel="stylesheet" href="assets/common.css?v=9e8d418215">
 </head>
 <body>
   <a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="site-header">
+<header class="site-header" id="sayfa-basi">
   <div class="shell header-inner">
-    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
+    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> Furkan Yılmaz</a>
     <div class="header-links">
       <nav class="site-nav" aria-label="Ana menü">
+        <a href="index.html#devops">Deneyim</a>
         <a href="index.html#projeler">Projeler</a>
+        <a href="index.html#yetkinlikler">Yetkinlikler</a>
+        <a href="index.html#iletisim">İletişim</a>
       </nav>
 <nav class="language-selector" aria-label="Dil seçimi">
   <a href="detay-simple-chat.html" hreflang="tr" aria-label="TR | Türkçe sürüm" aria-current="page">TR</a>
@@ -52,18 +55,19 @@
 <a href="https://github.com/frk4nyilamaz/simpleChat" class="button button-primary">GitHub’da incele</a>
 <nav class="reading-nav" aria-label="Bu sayfada">
   <h2>Bu sayfada</h2>
-  <a href="#detail-section-1">Bağlantı ve ortak durum</a>
-  <a href="#detail-section-2">Mesaj türleri ve komutlar</a>
-  <a href="#detail-section-3">Mesaj sıklığı ve gözlem</a>
+  <a href="#detail-section-1">Bağlantı yönetimi ve eşzamanlılık</a>
+  <a href="#detail-section-2">Mesajlaşma protokolü ve komutlar</a>
+  <a href="#detail-section-3">Trafik yönetimi</a>
+  <a href="#sistem-gozlemi">Sistem gözlemi</a>
 </nav>
         </aside>
         <div class="detail-body">
           <section aria-labelledby="detail-section-1">
-            <h2 id="detail-section-1">Bağlantı ve ortak durum</h2>
+            <h2 id="detail-section-1">Bağlantı yönetimi ve eşzamanlılık</h2>
             <p>Sunucu her bağlantı için bir iş parçacığı ayırıyor. Kullanıcı listesi ve sayaçlar kilitlerle korunuyor. İstemci arka planda mesaj alırken kullanıcı terminale yazmaya devam edebiliyor. Bağlanma ve ayrılma olayları genel kanala bildiriliyor.</p>
           </section>
           <section aria-labelledby="detail-section-2">
-            <h2 id="detail-section-2">Mesaj türleri ve komutlar</h2>
+            <h2 id="detail-section-2">Mesajlaşma protokolü ve komutlar</h2>
             <p>Bir takma ad çakıştığında sunucu yeni bir ad atıyor. Hedef yazılmadığında mesaj genel sohbete gidiyor.</p>
 <table class="project-table" aria-labelledby="detail-section-2">
 <thead><tr><th scope="col">Girdi</th><th scope="col">İşlem</th></tr></thead>
@@ -76,14 +80,18 @@
 </table>
           </section>
           <section aria-labelledby="detail-section-3">
-            <h2 id="detail-section-3">Mesaj sıklığı ve gözlem</h2>
-            <p>Kullanıcı başına saniyede bir mesaj sınırı var. İlk iki ihlalde uyarı, üçüncü ihlalde bağlantının sonlandırılması uygulanıyor. Sunucu beş saniyede bir bağlı kullanıcıları, toplam mesaj sayısını ve gönderim istatistiklerini gösteriyor. Olaylar log.txt dosyasına yazılıyor.</p>
+            <h2 id="detail-section-3">Trafik yönetimi</h2>
+            <p>Sunucu her kullanıcı için son mesaj zamanını ve ihlal sayısını izliyor. Kullanıcı başına saniyede bir mesaj sınırı var. İlk iki ihlalde uyarı gönderiliyor, üçüncü ihlalde bağlantı sonlandırılıyor.</p>
+          </section>
+          <section aria-labelledby="sistem-gozlemi">
+            <h2 id="sistem-gozlemi">Sistem gözlemi</h2>
+            <p>Sunucu beş saniyede bir aktif kullanıcı sayısını, toplam mesaj sayısını ve kullanıcı bazında gönderim istatistiklerini gösteriyor. Bağlantı ve mesaj olayları zaman damgasıyla log.txt dosyasına yazılıyor.</p>
             <p>Demo aynı bilgisayarda bir sunucu ve birden fazla terminal istemcisiyle çalışacak şekilde belgelenmiş. Beş saniyelik çıktı uygulama etkinliğini özetliyor. Azami bağlantı kapasitesi için ölçüm paylaşılmamış.</p>
           </section>
         </div>
       </div>
     </article>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><nav aria-label="Profil bağlantıları"><a href="https://github.com/frk4nyilamaz">GitHub</a><a href="https://www.linkedin.com/in/furkancs">LinkedIn</a></nav></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><span>Furkan Yılmaz</span><span aria-hidden="true">·</span><a href="#sayfa-basi">Yukarı çık</a></div></footer>
 </body>
 </html>

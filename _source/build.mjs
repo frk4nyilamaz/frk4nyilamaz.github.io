@@ -40,14 +40,21 @@ function languageLinks(file, lang) {
 }
 
 function header(file, lang) {
-  if (file === 'index.html') return '';
-  return '<header class="site-header">\n' +
+  const homePage = file === 'index.html';
+  const target = homePage ? '' : 'index.html';
+  const sections = [
+    ['devops', ui.navExperience],
+    ['projeler', ui.navProjects],
+    ['yetkinlikler', ui.navSkills],
+    ['iletisim', ui.contact]
+  ];
+  return '<header class="site-header" id="sayfa-basi">\n' +
     '  <div class="shell header-inner">\n' +
-    '    <a href="index.html" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> ' + escape(site.name) + '</a>\n' +
+    (homePage ? '' : '    <a href="index.html#summary" class="wordmark"><span class="wordmark-symbol" aria-hidden="true">FY</span> ' + escape(site.name) + '</a>\n') +
     '    <div class="header-links">\n' +
     '      <nav class="site-nav" aria-label="' + content(ui.menu, lang) + '">\n' +
-    '        <a href="index.html#projeler">' + content(ui.featured, lang) + '</a>\n' +
-    '      </nav>\n' +
+    sections.map(([id, label]) => '        <a href="' + target + '#' + id + '">' + content(label, lang) + '</a>').join('\n') +
+    '\n      </nav>\n' +
     languageLinks(file, lang) + '\n' +
     '    </div>\n  </div>\n</header>\n';
 }
@@ -76,28 +83,46 @@ function page({file, lang, title, description, main, archived = false}) {
     '  <meta property="og:locale:alternate" content="' + (lang === 'tr' ? 'en_US' : 'tr_TR') + '">\n' +
     '  <link rel="icon" type="image/png" href="' + assets + 'favicon.png">\n' +
     '  <link rel="stylesheet" href="' + assets + 'common.css?v=' + cssVersion + '">\n' +
+    (site.email && file === 'index.html' ? '  <script defer src="' + assets + 'contact.js"></script>\n' : '') +
     '</head>\n<body>\n' +
     '  <a class="skip-link" href="#icerik">' + content(ui.skip, lang) + '</a>\n' +
     header(file, lang) + main + '\n' +
     '  <footer class="site-footer"><div class="shell footer-inner"><span>' + escape(site.name) + '</span>' +
-    '<nav aria-label="' + content(ui.links, lang) + '"><a href="' + site.github + '">GitHub</a><a href="' +
-    site.linkedin + '">LinkedIn</a></nav></div></footer>\n</body>\n</html>\n';
+    '<span aria-hidden="true">·</span>' + labeledLink(content(ui.top, lang), '#sayfa-basi') +
+    '</div></footer>\n</body>\n</html>\n';
 }
 
 function svgBox(x, y, width, label, accent = false) {
+  const center = x + width / 2;
+  const lines = Array.isArray(label) ? label : [label];
+  const text = lines.length === 1 ? lines[0] : lines.map((line, index) =>
+    '<tspan x="' + center + '" dy="' + (index ? 12 : -6) + '">' + line + '</tspan>').join('');
   return '<rect class="diagram-node' + (accent ? ' diagram-node-accent' : '') + '" x="' + x +
     '" y="' + y + '" width="' + width + '" height="36" rx="5"/>' +
-    '<text x="' + (x + width / 2) + '" y="' + (y + 18) + '">' + label + '</text>';
+    '<text x="' + center + '" y="' + (y + 18) + '">' + text + '</text>';
 }
 
 function diagram(data, lang) {
-  const labels = data.nodes.map(node => content(node, lang));
+  const labels = value => Array.isArray(value) ? value.map(line => content(line, lang)) : content(value, lang);
   const props = 'class="engineering-svg" role="img" aria-label="' + content(data.label, lang) + '"';
+  if (data.graph) {
+    const {height, edges, boxes, notes = []} = data.graph;
+    return '<svg ' + props + ' viewBox="0 0 330 ' + height + '" xmlns="http://www.w3.org/2000/svg">' +
+      edges.map(edge => {
+        const [path, dashed] = typeof edge === 'string' ? [edge, false] : edge;
+        return '<path class="diagram-line' + (dashed ? ' diagram-secondary' : '') + '" d="' + path + '"/>';
+      }).join('') +
+      boxes.map(([x, y, width, value, accent]) => svgBox(x, y, width, labels(value), accent)).join('') +
+      notes.map(([x, y, value]) => '<text class="diagram-note" x="' + x + '" y="' + y + '">' +
+        content(value, lang) + '</text>').join('') +
+      '</svg>';
+  }
+  const nodes = data.nodes.map(labels);
   if (data.type === 'cluster') {
     return '<svg ' + props + ' viewBox="0 0 330 112" xmlns="http://www.w3.org/2000/svg">' +
       '<path class="diagram-line" d="M106 36h24m-5-4 5 4-5 4"/>' +
       '<path class="diagram-line diagram-secondary" d="M215 55v19"/>' +
-      svgBox(4,18,102,labels[0],true) + svgBox(132,18,166,labels[1]) + svgBox(132,74,166,labels[2]) +
+      svgBox(4,18,102,nodes[0],true) + svgBox(132,18,166,nodes[1]) + svgBox(132,74,166,nodes[2]) +
       '</svg>';
   }
   const connectors = data.bidirectional
@@ -105,7 +130,7 @@ function diagram(data, lang) {
     : 'M96 30h18m-5-4 5 4-5 4M212 30h18m-5-4 5 4-5 4';
   return '<svg ' + props + ' viewBox="0 0 330 60" xmlns="http://www.w3.org/2000/svg">' +
     '<path class="diagram-line" d="' + connectors + '"/>' +
-    svgBox(2,12,92,labels[0]) + svgBox(116,12,94,labels[1],true) + svgBox(232,12,96,labels[2]) +
+    svgBox(2,12,92,nodes[0]) + svgBox(116,12,94,nodes[1],true) + svgBox(232,12,96,nodes[2]) +
     '</svg>';
 }
 
@@ -184,6 +209,12 @@ function contactLinks(lang, inProfile) {
     inProfile ? 'button ' + (index ? 'button-secondary' : 'button-primary') : ''
   ));
   if (!inProfile && publicCv) markup.push('<a href="' + escape(prefix + publicCv) + '" download>' + content(ui.cvDownload, lang) + '</a>');
+  if (!inProfile && site.email) {
+    markup.push('<span class="copy-email"><button type="button" class="button button-secondary" hidden data-copy-email="' +
+      escape(site.email) + '" data-copied="' + content(ui.copiedEmail, lang) + '" data-failed="' +
+      content(ui.copyFailed, lang) + '">' + content(ui.copyEmail, lang) +
+      '</button><span class="copy-message" role="status"></span></span>');
+  }
   return markup.join('\n');
 }
 
@@ -195,7 +226,7 @@ function home(lang) {
     main:[
       '  <main class="shell" id="icerik" tabindex="-1">',
       '    <section class="hero" id="summary" aria-labelledby="hero-title">',
-      '      <div class="profile-top"><p class="eyebrow">' + content(site.role, lang) + '</p>' + languageLinks('index.html', lang) + '</div>',
+      '      <p class="eyebrow">' + content(site.role, lang) + '</p>',
       '      <h1 id="hero-title">' + escape(site.name) + '</h1>',
       '      <p class="hero-description">' + content(site.profile, lang) + '</p>',
       '      <div class="hero-actions">' + contactLinks(lang, true) + '</div>',
@@ -206,6 +237,7 @@ function home(lang) {
       '        <p class="card-category">' + content(site.internship.role, lang) + '</p>',
       '        <h3>' + escape(site.internship.name) + '</h3>',
       '        <p>' + content(site.internship.summary, lang) + '</p>',
+      '        <p>' + content(site.clusterWork, lang) + '</p>',
       '      </div>' + labeledLink(content(ui.clusterSetup, lang), cluster.file, 'button button-secondary') + '</article>',
       '    </section>',
       '    <section class="home-section projects-section" id="projeler" aria-labelledby="featured-title">',
@@ -224,7 +256,8 @@ function home(lang) {
       '    <section class="home-section" id="yetkinlikler" aria-labelledby="skills-title">',
       '      <h2 id="skills-title">' + content(ui.skills, lang) + '</h2>',
       '      <dl class="skills-list">',
-      ...site.skills.map(([label, text, href]) => '<div><dt>' + labeledLink(content(label, lang), href) + '</dt><dd>' + content(text, lang) + '</dd></div>'),
+      ...site.skills.map(([label, text, links]) => '<div><dt>' + content(label, lang) + '</dt><dd>' + content(text, lang) +
+        '<div class="skill-links">' + links.map(([name, href]) => labeledLink(content(name, lang), href)).join('') + '</div></dd></div>'),
       '      </dl>',
       '    </section>',
       '    <section class="home-section contact-section" id="iletisim" aria-labelledby="contact-title">',
